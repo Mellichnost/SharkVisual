@@ -1,1 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SharkVisual — шейдеры и ресурспаки для Minecraft</title>
+<meta name="description" content="SharkVisual — витрина визуальных пакетов для Minecraft: шейдеры и ресурспаки с фильтрами по версии и производительности.">
 
+<!-- Шрифты: без засечек, с системным fallback -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ Переменные темы ============ */
+  :root{
+    --bg:#060d14;
+    --surface:#0c1822;
+    --surface-2:#112436;
+    --line:#1b3547;
+    --text:#dff1f7;
+    --muted:#7d9bad;
+    --accent:#22d3ee;         /* бирюза */
+    --accent-2:#2f7cf6;       /* синий */
+    --accent-soft:rgba(34,211,238,.12);
+    --low:#34d399;            /* низкая нагрузка */
+    --medium:#fbbf24;         /* средняя */
+    --high:#f472b6;           /* высокая */
+    --radius:14px;
+    --shadow:0 18px 40px -18px rgba(0,0,0,.9);
+    --maxw:1180px;
+  }
+
+  /* ============ База ============ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+  h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;line-height:1.15;letter-spacing:-.01em}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ============ Шапка ============ */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,13,20,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem}
+  .logo-mark{
+    width:34px;height:34px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    /* «плавниковый» срез угла */
+    clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);
+  }
+  .logo-mark svg{width:20px;height:20px}
+  .logo b{color:var(--accent)}
+
+  .nav{display:flex;align-items:center;gap:4px}
+  .nav a{
+    padding:8px 12px;border-radius:10px;font-size:.93rem;font-weight:500;
+    color:var(--muted);transition:color .2s,background .2s;
+  }
+  .nav a:hover,.nav a:focus-visible{color:var(--text);background:var(--accent-soft)}
+  .nav a.nav-discord{color:var(--accent)}
+
+  /* Кнопка мобильного меню */
+  .burger{
+    display:none;width:42px;height:42px;border:1px solid var(--line);
+    border-radius:10px;background:var(--surface);cursor:pointer;
+    align-items:center;justify-content:center;
+  }
+  .burger span{display:block;width:18px;height:2px;background:var(--text);position:relative}
+  .burger span::before,.burger span::after{
+    content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);
+    transition:transform .2s;
+  }
+  .burger span::before{top:-6px}
+  .burger span::after{top:6px}
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;
+    padding:96px 0 88px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  /* Свечение «из-под воды» + сетка блоков */
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;
+    background:
+      radial-gradient(60% 55% at 75% 0%,rgba(47,124,246,.22),transparent 70%),
+      radial-gradient(45% 45% at 15% 20%,rgba(34,211,238,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent 85%);
+    -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent 85%);
+  }
+  .hero-content{position:relative;z-index:1;max-width:720px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;margin-bottom:22px;
+    font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid rgba(34,211,238,.3);border-radius:999px;
+  }
+  .hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);margin-bottom:18px}
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);font-size:1.05rem;max-width:56ch;margin-bottom:32px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 24px;border:0;border-radius:12px;cursor:pointer;
+    font:inherit;font-weight:600;font-size:.97rem;
+    transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  }
+  .btn-primary{
+    color:#04121a;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    box-shadow:0 10px 28px -12px rgba(34,211,238,.8);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(34,211,238,.95)}
+  .btn-ghost{
+    color:var(--text);background:var(--surface);border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+  /* ============ Секции ============ */
+  section{padding:76px 0}
+  .section-head{margin-bottom:34px;max-width:60ch}
+  .section-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:10px}
+  .section-head p{color:var(--muted)}
+
+  /* ============ Фильтры ============ */
+  .filters{
+    display:flex;flex-wrap:wrap;gap:22px 32px;
+    padding:20px;margin-bottom:30px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .filter-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .filter-label{
+    font-size:.75rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);margin-right:4px;
+  }
+  .chip{
+    padding:7px 14px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.85rem;font-weight:500;
+    color:var(--muted);background:transparent;
+    border:1px solid var(--line);
+    transition:color .18s,border-color .18s,background .18s;
+  }
+  .chip:hover{color:var(--text);border-color:var(--accent)}
+  .chip[aria-pressed="true"]{
+    color:var(--accent);background:var(--accent-soft);
+    border-color:rgba(34,211,238,.55);
+  }
+
+  /* ============ Каталог ============ */
+  .grid{
+    display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
+  }
+  .card{
+    display:flex;flex-direction:column;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+    transition:transform .22s,border-color .22s,box-shadow .22s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5);box-shadow:var(--shadow)}
+
+  .card-media{position:relative;aspect-ratio:16/9;background:var(--surface-2)}
+  .card-media img{width:100%;height:100%;object-fit:cover}
+
+  .badges{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .badge{
+    padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:600;
+    letter-spacing:.02em;backdrop-filter:blur(6px);
+    background:rgba(6,13,20,.72);border:1px solid var(--line);color:var(--text);
+  }
+  .badge-type{color:var(--accent);border-color:rgba(34,211,238,.4)}
+  .badge-perf[data-perf="low"]{color:var(--low);border-color:rgba(52,211,153,.45)}
+  .badge-perf[data-perf="medium"]{color:var(--medium);border-color:rgba(251,191,36,.45)}
+  .badge-perf[data-perf="high"]{color:var(--high);border-color:rgba(244,114,182,.45)}
+
+  .card-body{display:flex;flex-direction:column;gap:12px;padding:18px;flex:1}
+  .card-body h3{font-size:1.08rem}
+  .card-meta{
+    display:flex;flex-wrap:wrap;gap:6px 14px;
+    font-size:.83rem;color:var(--muted);
+  }
+  .card-meta span{display:inline-flex;align-items:center;gap:6px}
+  .card-meta span::before{
+    content:"";width:5px;height:5px;border-radius:1px;
+    background:var(--accent-2);opacity:.85;
+  }
+  .btn-download{
+    margin-top:auto;width:100%;
+    color:var(--text);background:var(--surface-2);
+    border:1px solid var(--line);padding:11px 18px;
+  }
+  .btn-download:hover{
+    color:#04121a;border-color:transparent;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  }
+
+  /* Пустое состояние фильтров */
+  .empty{
+    grid-column:1/-1;padding:44px;text-align:center;
+    color:var(--muted);background:var(--surface);
+    border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  /* ============ Установка ============ */
+  .steps{
+    display:grid;gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  }
+  .step{
+    position:relative;padding:24px 22px 22px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .step-num{
+    display:grid;place-items:center;width:36px;height:36px;margin-bottom:14px;
+    font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.95rem;
+    color:#04121a;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);
+  }
+  .step h3{font-size:1rem;margin-bottom:8px}
+  .step p{font-size:.9rem;color:var(--muted)}
+
+  /* ============ FAQ ============ */
+  .faq{display:grid;gap:12px;max-width:820px}
+  .faq-item{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .faq-q{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    width:100%;padding:18px 20px;text-align:left;cursor:pointer;
+    font:inherit;font-size:.98rem;font-weight:600;color:var(--text);
+    background:transparent;border:0;transition:color .18s;
+  }
+  .faq-q:hover{color:var(--accent)}
+  .faq-icon{
+    flex:none;width:20px;height:20px;position:relative;
+    transition:transform .25s;
+  }
+  .faq-icon::before,.faq-icon::after{
+    content:"";position:absolute;inset:50% 0 auto 0;height:2px;
+    background:currentColor;border-radius:2px;transform:translateY(-50%);
+  }
+  .faq-icon::after{transform:translateY(-50%) rotate(90deg);transition:opacity .2s}
+  .faq-q[aria-expanded="true"] .faq-icon{transform:rotate(180deg)}
+  .faq-q[aria-expanded="true"] .faq-icon::after{opacity:0}
+  .faq-a{
+    max-height:0;overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .faq-a-inner{padding:0 20px 20px;font-size:.92rem;color:var(--muted)}
+
+  /* ============ Футер ============ */
+  .site-footer{
+    padding:56px 0 32px;border-top:1px solid var(--line);
+    background:linear-gradient(180deg,var(--bg),#03080d);
+  }
+  .footer-top{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;
+    padding-bottom:32px;border-bottom:1px solid var(--line);
+  }
+  .footer-brand{max-width:38ch}
+  .footer-brand .logo{margin-bottom:14px}
+  .footer-brand p{font-size:.88rem;color:var(--muted)}
+
+  .footer-cols{display:flex;flex-wrap:wrap;gap:32px}
+  .footer-col h4{
+    font-size:.75rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:12px;
+  }
+  .footer-col ul{list-style:none;display:grid;gap:8px}
+  .footer-col a{font-size:.9rem;color:var(--text);opacity:.85;transition:color .18s,opacity .18s}
+  .footer-col a:hover{color:var(--accent);opacity:1}
+
+  .footer-bottom{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+    padding-top:22px;font-size:.8rem;color:var(--muted);
+  }
+
+  /* ============ Мобильная версия ============ */
+  @media (max-width:820px){
+    .burger{display:inline-flex}
+    .nav{
+      position:absolute;left:0;right:0;top:66px;
+      flex-direction:column;align-items:stretch;gap:2px;
+      padding:12px 20px 18px;
+      background:var(--bg);border-bottom:1px solid var(--line);
+      transform:translateY(-8px);opacity:0;visibility:hidden;
+      transition:transform .2s,opacity .2s,visibility .2s;
+    }
+    .nav.is-open{transform:translateY(0);opacity:1;visibility:visible}
+    .nav a{padding:12px 10px;font-size:1rem}
+
+    section{padding:56px 0}
+    .hero{padding:64px 0 58px}
+    .filters{padding:16px;gap:16px}
+    .filter-group{width:100%}
+  }
+
+  @media (max-width:420px){
+    .grid{grid-template-columns:1fr}
+    .btn{width:100%}
+    .hero-actions{width:100%}
+  }
+
+  /* Уважение к настройкам пользователя */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ Шапка ============ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="SharkVisual — на главную">
+      <span class="logo-mark" aria-hidden="true">
+        <!-- Силуэт-плавник -->
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M2 20L14 4l3 6 5 2-6 3-4 5H2z" fill="#04121a"/>
+        </svg>
+      </span>
+      <span>Shark<b>Visual</b></span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <span></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#top">Главная</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#install">Установка</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-discord" href="https://discord.gg/" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="wrap hero-content">
+      <span class="eyebrow">Визуальные пакеты для Minecraft</span>
+      <h1>Глубже, чем <em>ваниль</em></h1>
+      <p>SharkVisual — витрина шейдеров и ресурспаков. Подбирай по версии и нагрузке, качай в один клик. Всё разложено по глубинам, чтобы не искать на дне форумов.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog">Смотреть каталог</a>
+        <a class="btn btn-ghost" href="#install">Как установить</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Каталог ============ -->
+  <section id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Каталог</h2>
+        <p>Фильтруй по типу и уровню производительности — от лёгких пакетов для слабых ПК до тяжёлых, но красивых.</p>
+      </div>
+
+      <!-- Фильтры -->
+      <div class="filters" role="group" aria-label="Фильтры каталога">
+        <div class="filter-group">
+          <span class="filter-label">Тип</span>
+          <button class="chip" data-filter="type" data-value="all" aria-pressed="true">Все</button>
+          <button class="chip" data-filter="type" data-value="shader" aria-pressed="false">Шейдеры</button>
+          <button class="chip" data-filter="type" data-value="resourcepack" aria-pressed="false">Ресурспаки</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Производительность</span>
+          <button class="chip" data-filter="perf" data-value="all" aria-pressed="true">Любая</button>
+          <button class="chip" data-filter="perf" data-value="low" aria-pressed="false">Низкая</button>
+          <button class="chip" data-filter="perf" data-value="medium" aria-pressed="false">Средняя</button>
+          <button class="chip" data-filter="perf" data-value="high" aria-pressed="false">Высокая</button>
+        </div>
+      </div>
+
+      <!-- Сетка карточек (рендерится из JS) -->
+      <div class="grid" id="catalog-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ Установка ============ -->
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Как установить</h2>
+        <p>Четыре шага — и в игре появляется новая картинка.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Скачай пакет</h3>
+          <p>Нажми «Скачать» в каталоге. Архив приходит в формате .zip — распаковывать его не нужно.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Открой папку игры</h3>
+          <p>В лаунчере: Настройки → Открыть папку сборки. Для ресурспаков зайди в <code>resourcepacks</code>.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Положи файл</h3>
+          <p>Перенеси .zip в <code>resourcepacks</code>, а шейдеры — в <code>shaderpacks</code> (нужен Iris или OptiFine).</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>Включи в игре</h3>
+          <p>Настройки → Наборы ресурсов / Шейдеры → выбери установленный пакет и нажми «Применить».</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Частые вопросы</h2>
+        <p>Коротко о том, что спрашивают чаще всего.</p>
+      </div>
+
+      <div class="faq" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Это официальный сайт Minecraft?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Нет. SharkVisual — независимый проект сообщества и никак не связан с Mojang Studios или Microsoft.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Нужен ли OptiFine для шейдеров?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Не обязательно: шейдеры работают и с Iris. OptiFine тоже поддерживается, но следи, чтобы версия совпадала с версией игры.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Игра стала тормозить — что делать?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Выбери пакет с низким уровнем производительности, снизь дальность прорисовки и отключи тени в настройках шейдеров.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Пакеты бесплатные?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Да, все материалы на витрине доступны бесплатно. Авторы указываются в описании и в файле лицензии внутри архива.
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Футер ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="SharkVisual — наверх">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M2 20L14 4l3 6 5 2-6 3-4 5H2z" fill="#04121a"/>
+            </svg>
+          </span>
+          <span>Shark<b>Visual</b></span>
+        </a>
+        <p>Витрина визуальных пакетов для Minecraft. Независимый проект сообщества.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Проект</h4>
+          <ul>
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#install">Установка</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ссылки</h4>
+          <ul>
+            <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://discord.gg/" target="_blank" rel="noopener">Discord</a></li>
+            <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> SharkVisual</span>
+      <span>Minecraft — товарный знак Mojang Studios. Сайт не является официальным.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   Данные каталога.
+   Меняй/добавляй объекты — карточки и фильтры обновятся сами.
+   type: 'shader' | 'resourcepack'
+   perf: 'low' | 'medium' | 'high'
+   ========================================================= */
+const catalog = [
+  { name:"Abyss Shaders",   version:"1.21",   type:"shader",       perf:"high",   c1:"#0e7490", c2:"#1e3a8a", link:"https://github.com/" },
+  { name:"Lagoon Lite",     version:"1.20.4", type:"shader",       perf:"low",    c1:"#0d9488", c2:"#0f766e", link:"https://github.com/" },
+  { name:"Tidewater RP",    version:"1.21",   type:"resourcepack", perf:"medium", c1:"#155e75", c2:"#312e81", link:"https://github.com/" },
+  { name:"FinCraft 32x",    version:"1.20.4", type:"resourcepack", perf:"low",    c1:"#0891b2", c2:"#164e63", link:"https://github.com/" },
+  { name:"Biolumine",       version:"1.21",   type:"shader",       perf:"medium", c1:"#1d4ed8", c2:"#0e7490", link:"https://github.com/" },
+  { name:"Deep Blue 64x",   version:"1.21",   type:"resourcepack", perf:"high",   c1:"#1e40af", c2:"#0c4a6e", link:"https://github.com/" },
+  { name:"Reef Clean",      version:"1.20.1", type:"resourcepack", perf:"low",    c1:"#0f766e", c2:"#1e3a8a", link:"https://github.com/" },
+  { name:"Trench Shadows",  version:"1.21",   type:"shader",       perf:"high",   c1:"#0c4a6e", c2:"#3730a3", link:"https://github.com/" }
+];
+
+/* Подписи для бейджей и мета-строк */
+const TYPE_LABEL = { shader:"Шейдер", resourcepack:"Ресурспак" };
+const PERF_LABEL = { low:"Низкая", medium:"Средняя", high:"Высокая" };
+
+/* Текущее состояние фильтров */
+const state = { type:"all", perf:"all" };
+
+/**
+ * Генерирует SVG-превью карточки как data-URI:
+ * градиент + пиксельная сетка в духе блочного мира.
+ */
+function makePreview(item){
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="${item.c1}"/>
+          <stop offset="1" stop-color="${item.c2}"/>
+        </linearGradient>
+        <pattern id="p" width="25" height="25" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="12.5" height="12.5" fill="#ffffff" opacity="0.07"/>
+          <rect x="12.5" y="12.5" width="12.5" height="12.5" fill="#ffffff" opacity="0.07"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="225" fill="url(#g)"/>
+      <rect width="400" height="225" fill="url(#p)"/>
+      <circle cx="330" cy="40" r="90" fill="#ffffff" opacity="0.06"/>
+    </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+}
+
+/* Рендер карточек с учётом фильтров */
+function renderCatalog(){
+  const grid = document.getElementById("catalog-grid");
+
+  const items = catalog.filter(item =>
+    (state.type === "all" || item.type === state.type) &&
+    (state.perf === "all" || item.perf === state.perf)
+  );
+
+  if (!items.length){
+    grid.innerHTML = '<p class="empty">Под эти фильтры ничего не нашлось. Попробуй сбросить один из них.</p>';
+    return;
+  }
+
+  grid.innerHTML = items.map(item => `
+    <article class="card">
+      <div class="card-media">
+        <img src="${makePreview(item)}" width="400" height="225" loading="lazy"
+             alt="Превью пакета ${item.name} для Minecraft ${item.version}">
+        <div class="badges">
+          <span class="badge badge-type">${TYPE_LABEL[item.type]}</span>
+          <span class="badge badge-perf" data-perf="${item.perf}">${PERF_LABEL[item.perf]}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>${item.name}</h3>
+        <div class="card-meta">
+          <span>Minecraft ${item.version}</span>
+          <span>${TYPE_LABEL[item.type]}</span>
+        </div>
+        <a class="btn btn-download" href="${item.link}" target="_blank" rel="noopener"
+           aria-label="Скачать ${item.name}">Скачать</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+/* ============ Фильтры ============ */
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const group = chip.dataset.filter;   // "type" или "perf"
+    state[group] = chip.dataset.value;
+
+    // Снимаем активность с соседей по группе
+    document.querySelectorAll(`.chip[data-filter="${group}"]`).forEach(c => {
+      c.setAttribute("aria-pressed", String(c === chip));
+    });
+
+    renderCatalog();
+  });
+});
+
+/* ============ Мобильное меню ============ */
+const burger = document.getElementById("burger");
+const nav = document.getElementById("nav");
+
+burger.addEventListener("click", () => {
+  const open = nav.classList.toggle("is-open");
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+});
+
+// Закрываем меню после перехода по ссылке
+nav.addEventListener("click", e => {
+  if (e.target.tagName === "A"){
+    nav.classList.remove("is-open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Открыть меню");
+  }
+});
+
+/* ============ FAQ-аккордеон ============ */
+document.querySelectorAll(".faq-q").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const isOpen = btn.getAttribute("aria-expanded") === "true";
+    const panel = btn.nextElementSibling;
+
+    // Закрываем остальные, чтобы открыт был только один пункт
+    document.querySelectorAll(".faq-q").forEach(other => {
+      if (other !== btn){
+        other.setAttribute("aria-expanded", "false");
+        other.nextElementSibling.style.maxHeight = null;
+      }
+    });
+
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    panel.style.maxHeight = isOpen ? null : panel.scrollHeight + "px";
+  });
+});
+
+/* ============ Год в футере ============ */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ============ Старт ============ */
+renderCatalog();
+</script>
+</body>
+</html>
