@@ -869,5 +869,41 @@ function closeChat(){document.getElementById('chatModal').classList.add('hidden'
 function renderChatMessages(){const c=document.getElementById('chatMessages');c.innerHTML='';chatMessages.forEach(m=>{if(m.isSystem)c.insertAdjacentHTML('beforeend',`<div class="chat-msg-system">${escHtml(m.text)}</div>`);else c.insertAdjacentHTML('beforeend',`<div class="chat-msg"><img src="avatar.png" data-owner="${escHtml(m.nick)}" class="chat-msg-avatar"><div class="chat-msg-body"><span class="chat-msg-nick">${escHtml(m.nick)}:</span><span class="chat-msg-text">${escHtml(m.text)}</span></div></div>`);if(!m.isSystem)c.lastElementChild.onclick=()=>openUserProfile(m.nick);});}
 // ===== ТУТ НУЖЕН ТВОЙ ХВОСТ =====
 </script>
+ <script>
+(function(){
+  var r=document.documentElement.style;
+  r.setProperty('--primary','#00a8ff');
+  r.setProperty('--primary-hover','#4dc3ff');
+  r.setProperty('--primary-bg','rgba(0,168,255,.15)');
+  var map={'#00ff66':'#00a8ff','#61ebaf':'#00a8ff','#33ff85':'#4dc3ff','#88ffca':'#4dc3ff',
+  '#58efaa17':'#00a8ff17','rgba(0,255,102,':'rgba(0,168,255,',
+  '#61ebaf33':'#00a8ff33','#61ebaf42':'#00a8ff42','#61ebaf36':'#00a8ff36','#61ebaf66':'#00a8ff66',
+  '#61ebaf77':'#00a8ff77','#61ebaf0c':'#00a8ff0c','#61ebaf15':'#00a8ff15','#61ebaf30':'#00a8ff30',
+  '#92f9d1':'#7fd4ff','#a1ffd2':'#7fc8ff','#3ed69c':'#1e8fff','#32cb89':'#1e7fff','#32cb8959':'#1e7fff59',
+  '#7dffbf46':'#4da8ff46','#82ffd512':'#4da8ff12','#a6ffd7':'#8fd4ff','#4cd38e':'#3d9eff',
+  '#afffda':'#9fd8ff','#cdf8e8':'#cfe9ff','#eafff1':'#e6f3ff','#9bffcf':'#8fd0ff','#bce6d6':'#c0dcf5',
+  '#103e35a6':'#0e2f4aa6','#12282b':'#0e1e2e','#111b20':'#0f1a24','#132522':'#122034',
+  '#132621':'#12203a','#10201f':'#101e30','#173f34':'#17304a','#1d4238':'#1d3450',
+  '#15372f':'#152f4a','#142325':'#14202e','#10181e':'#101822','#162d2b':'#162a3a'};
+  function fix(t){t=t.replace(/CobraVisual/g,'SharkVisuals').replace(/CobraChat/g,'SharkChat').replace(/cobraVisual/g,'sharkVisuals');
+    Object.keys(map).forEach(function(k){t=t.split(k).join(map[k])});return t}
+  document.querySelectorAll('style').forEach(function(el){el.textContent=fix(el.textContent)});
+  document.title=fix(document.title);
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n=[];
+  while(w.nextNode())n.push(w.currentNode);
+  n.forEach(function(x){if(x.nodeValue&&/Cobra|cobra/.test(x.nodeValue))x.nodeValue=fix(x.nodeValue)});
+  document.querySelectorAll('[alt],[title],[placeholder]').forEach(function(el){
+    ['alt','title','placeholder'].forEach(function(a){if(el.getAttribute(a))el.setAttribute(a,fix(el.getAttribute(a)))})});
+  document.querySelectorAll('img').forEach(function(i){
+    if(i.src.indexOf('portrait-green.png')>-1)i.src=i.src.replace('portrait-green.png','portrait-blue.png')});
+  var h=document.querySelector('.hero h1'); if(h)h.innerHTML='Shark<span>Visuals</span>';
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){
+    if(x.nodeType===3&&/Cobra|cobra/.test(x.nodeValue))x.nodeValue=fix(x.nodeValue);
+    if(x.nodeType===1){var ww=document.createTreeWalker(x,NodeFilter.SHOW_TEXT,null),nn=[];
+      while(ww.nextNode())nn.push(ww.currentNode);
+      nn.forEach(function(y){if(y.nodeValue&&/Cobra|cobra/.test(y.nodeValue))y.nodeValue=fix(y.nodeValue)})}})})})
+  .observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
