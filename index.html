@@ -1358,10 +1358,15 @@ if (heroArt){
   });
   heroArt.addEventListener("mouseleave", () => { svg.style.transform = ""; });
 }
-</script>
-  /* =========================================================
-   Каталог: изображения, рендер, фильтры
+
+/* =========================================================
+   Каталог: рендер / фильтры
    ========================================================= */
+const catalogGrid = document.getElementById("catalog-grid");
+const statVisible = document.getElementById("stat-visible");
+const searchInput = document.getElementById("search-input");
+const sortSelect = document.getElementById("sort-select");
+
 function makePlaceholder(c1, c2, name){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -1774,7 +1779,6 @@ async function initChat(){
 
   if (sb){
     try{
-      // ВАЖНО: таблица должна называться "messages"
       const { error } = await sb.from("messages").select("id").limit(1);
       if (error) throw error;
 
