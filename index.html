@@ -2534,91 +2534,157 @@ syncFilterChips();
     input.value = "";
   };
 })();
-</script><script>
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 (function(){
   const sb = supabase.createClient(
     "https://pmentofiqhesltvpragi.supabase.co",
     "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
   );
 
-  // ник: из аккаунта или гость
-  function nick(){
-    try{
-      const a = JSON.parse(localStorage.getItem("sharkvisuals_account_v1")||"null");
-      const s = JSON.parse(localStorage.getItem("sharkvisuals_session_v1")||"null");
-      if (a && s && a.nick) return a.nick;
-    }catch(e){}
-    let g = sessionStorage.getItem("nick");
-    if (!g){ g = "Гость-" + Math.random().toString(36).slice(2,6).toUpperCase(); sessionStorage.setItem("nick", g); }
-    return g;
-  }
+  // 1. Добавляем кнопку "Чат" в шапку между Каталог и Discord
+  const nav = document.getElementById("nav");
+  const discordLink = nav.querySelector(".nav-cta");
+  const chatBtn = document.createElement("button");
+  chatBtn.className = "nav-link";
+  chatBtn.type = "button";
+  chatBtn.id = "chat-nav-btn";
+  chatBtn.textContent = "Чат";
+  nav.insertBefore(chatBtn, discordLink);
 
-  // стили
-  const css = document.createElement("style");
-  css.textContent = `
-    #cfab{position:fixed;left:20px;bottom:20px;z-index:100;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,#0891b2,#2563eb);box-shadow:0 12px 26px -10px rgba(8,145,178,.65)}
-    #cpanel{position:fixed;left:20px;bottom:84px;z-index:100;width:min(340px,calc(100vw - 40px));height:min(480px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1px solid #ccc;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -18px rgba(0,0,0,.5)}
-    html[data-theme="dark"] #cpanel{background:#0b1824;border-color:#234;color:#e6f6fb}
-    #cpanel.open{display:flex}
-    #chead{padding:10px 14px;font-weight:700;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
-    html[data-theme="dark"] #chead{border-color:#234}
-    #chead button{background:none;border:0;font-size:1rem;cursor:pointer;color:inherit}
-    #cmsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-    .cm{max-width:85%;padding:7px 11px;border-radius:12px;background:#eef3f7;font-size:.88rem;word-wrap:break-word}
-    html[data-theme="dark"] .cm{background:#15263a}
-    .cm.own{align-self:flex-end;background:linear-gradient(120deg,#0891b2,#2563eb);color:#fff}
-    .cm b{font-size:.7rem;display:block;opacity:.7;font-weight:700;margin-bottom:2px}
-    #cform{display:flex;gap:6px;padding:8px;border-top:1px solid #ddd}
-    html[data-theme="dark"] #cform{border-color:#234}
-    #cform input{flex:1;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid #ccc;font:inherit;font-size:.9rem;background:transparent;color:inherit}
-    #cform button{padding:9px 14px;border-radius:9px;border:0;cursor:pointer;font-weight:700;color:#fff;background:linear-gradient(120deg,#0891b2,#2563eb)}
+  // 2. Стили окна чата (в цветах сайта)
+  const style = document.createElement("style");
+  style.textContent = `
+    .chat-backdrop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:var(--overlay-bg);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.2s}
+    .chat-backdrop.open{opacity:1;visibility:visible}
+    .chat-modal{width:100%;max-width:460px;height:540px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--modal-bg);border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+    .chat-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--profile-topbar-bg);font-weight:700}
+    .chat-top-left{display:flex;align-items:center;gap:8px}
+    .chat-status{width:8px;height:8px;border-radius:50%;background:#f59e0b}
+    .chat-status.ok{background:#10b981}
+    .chat-close{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface-solid);color:var(--text);cursor:pointer}
+    .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .chat-row{max-width:85%;padding:8px 11px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.9rem;word-break:break-word}
+    .chat-row.own{align-self:flex-end;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);border-color:transparent}
+    .chat-row b{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px}
+    .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+    .chat-input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font:inherit}
+    .chat-send{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);font-weight:700;cursor:pointer}
+    .chat-send:disabled{opacity:.5;cursor:not-allowed}
   `;
-  document.head.appendChild(css);
+  document.head.appendChild(style);
 
-  // html
+  // 3. Разметка окна
   document.body.insertAdjacentHTML("beforeend", `
-    <button id="cfab" aria-label="Чат">💬</button>
-    <div id="cpanel">
-      <div id="chead"><span>Чат</span><button id="cclose">✕</button></div>
-      <div id="cmsgs"></div>
-      <form id="cform" autocomplete="off">
-        <input id="cinput" maxlength="400" placeholder="Сообщение...">
-        <button type="submit">→</button>
-      </form>
+    <div class="chat-backdrop" id="chat-backdrop">
+      <div class="chat-modal">
+        <div class="chat-top">
+          <div class="chat-top-left">
+            <i class="chat-status" id="chat-status"></i>
+            <span>Чат SharkVisuals</span>
+          </div>
+          <button class="chat-close" id="chat-close" type="button">✕</button>
+        </div>
+        <div class="chat-msgs" id="chat-msgs"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <input class="chat-input" id="chat-input" maxlength="500" placeholder="Написать сообщение...">
+          <button class="chat-send" id="chat-send" type="submit">→</button>
+        </form>
+      </div>
     </div>
   `);
 
-  const fab = document.getElementById("cfab");
-  const panel = document.getElementById("cpanel");
-  const msgs = document.getElementById("cmsgs");
-  const form = document.getElementById("cform");
-  const input = document.getElementById("cinput");
+  const backdrop = document.getElementById("chat-backdrop");
+  const msgsBox = document.getElementById("chat-msgs");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("chat-send");
+  const statusDot = document.getElementById("chat-status");
 
-  const myNick = nick();
+  // Ник: из профиля или гость
+  function getNick(){
+    try{
+      const a = JSON.parse(localStorage.getItem("sharkvisuals_account_v1") || "null");
+      const s = JSON.parse(localStorage.getItem("sharkvisuals_session_v1") || "null");
+      if (a && s && a.nick) return a.nick;
+    }catch(e){}
+    let g = sessionStorage.getItem("shark_chat_nick");
+    if (!g){
+      g = "Гость-" + Math.random().toString(36).slice(2,6).toUpperCase();
+      sessionStorage.setItem("shark_chat_nick", g);
+    }
+    return g;
+  }
+  const myNick = getNick();
 
-  const ch = sb.channel("shark-chat", { config: { broadcast: { self: true } } });
-  ch.on("broadcast", { event: "m" }, ({ payload }) => add(payload))
-    .subscribe(s => console.log("chat:", s));
+  // Канал
+  const channel = sb.channel("shark-chat-room", {
+    config: { broadcast: { self: true } }
+  });
 
-  function add(m){
-    const d = document.createElement("div");
-    d.className = "cm" + (m.n === myNick ? " own" : "");
-    d.innerHTML = "<b></b>";
-    d.querySelector("b").textContent = m.n;
-    d.append(m.t);
-    msgs.appendChild(d);
-    msgs.scrollTop = msgs.scrollHeight;
+  sendBtn.disabled = true;
+
+  channel
+    .on("broadcast", { event: "msg" }, ({ payload }) => {
+      if (!payload || !payload.text) return;
+      addMsg(payload.nick, payload.text);
+    })
+    .subscribe((status) => {
+      console.log("Chat status:", status);
+      if (status === "SUBSCRIBED"){
+        statusDot.classList.add("ok");
+        sendBtn.disabled = false;
+      } else {
+        statusDot.classList.remove("ok");
+      }
+    });
+
+  function addMsg(nick, text){
+    const row = document.createElement("div");
+    row.className = "chat-row" + (nick === myNick ? " own" : "");
+    const b = document.createElement("b");
+    b.textContent = nick;
+    row.appendChild(b);
+    row.appendChild(document.createTextNode(text));
+    msgsBox.appendChild(row);
+    msgsBox.scrollTop = msgsBox.scrollHeight;
   }
 
-  fab.onclick = () => { panel.classList.toggle("open"); if (panel.classList.contains("open")) input.focus(); };
-  document.getElementById("cclose").onclick = () => panel.classList.remove("open");
-  form.onsubmit = e => {
+  function openChat(){
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => input.focus(), 50);
+    msgsBox.scrollTop = msgsBox.scrollHeight;
+    // закрываем мобильное меню, если открыто
+    document.getElementById("nav").classList.remove("is-open");
+    document.getElementById("burger").setAttribute("aria-expanded", "false");
+  }
+
+  function closeChat(){
+    backdrop.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  chatBtn.addEventListener("click", openChat);
+  document.getElementById("chat-close").addEventListener("click", closeChat);
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeChat(); });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeChat();
+  });
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const t = input.value.trim();
-    if (!t) return;
-    ch.send({ type: "broadcast", event: "m", payload: { n: myNick, t } });
+    const text = input.value.trim();
+    if (!text) return;
     input.value = "";
-  };
+    await channel.send({
+      type: "broadcast",
+      event: "msg",
+      payload: { nick: myNick, text }
+    });
+  });
 })();
 </script>
 </body>
