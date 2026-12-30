@@ -2414,7 +2414,6 @@ syncFilterChips();
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-  // чтобы не было двух клиентов, если где-то ещё создавался
   if (window.__svChatInit) return;
   window.__svChatInit = true;
 
@@ -2423,6 +2422,7 @@ syncFilterChips();
     "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
   );
 
+  // кнопка в шапке
   const nav = document.getElementById("nav");
   const discord = nav.querySelector(".nav-cta");
   const btn = document.createElement("button");
@@ -2431,6 +2431,7 @@ syncFilterChips();
   btn.textContent = "Чат";
   nav.insertBefore(btn, discord);
 
+  // стили (те же что были)
   const style = document.createElement("style");
   style.textContent = `
     #svChatBg{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:var(--overlay-bg);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.2s}
@@ -2453,7 +2454,7 @@ syncFilterChips();
     <div id="svChatBg">
       <div id="svChatWin">
         <div id="svChatTop">
-          <span>Чат <span id="svChatState">подключение...</span></span>
+          <span>Чат <span id="svChatState">загрузка...</span></span>
           <button id="svChatX" type="button">✕</button>
         </div>
         <div id="svChatList"></div>
@@ -2471,6 +2472,7 @@ syncFilterChips();
   const input = document.getElementById("svChatInput");
   const stateEl = document.getElementById("svChatState");
 
+  // ник
   let nick = sessionStorage.getItem("sv_chat_nick");
   if (!nick){
     try{
@@ -2482,28 +2484,59 @@ syncFilterChips();
     sessionStorage.setItem("sv_chat_nick", nick);
   }
 
-  const channel = sb.channel("shark-chat-v3", {
-    config: { broadcast: { self: true }, private: false }
-  });
+  const seen = new Set();
 
-  channel
-    .on("broadcast", { event: "msg" }, ({ payload }) => {
-      console.log("RECV:", payload);
-      if (!payload || !payload.text) return;
-      const row = document.createElement("div");
-      row.className = "svRow" + (payload.nick === nick ? " own" : "");
-      const b = document.createElement("b");
-      b.textContent = payload.nick;
-      row.appendChild(b);
-      row.appendChild(document.createTextNode(payload.text));
-      list.appendChild(row);
-      list.scrollTop = list.scrollHeight;
-    })
+  function addRow(m){
+    if (!m || !m.text) return;
+    if (m.id != null){
+      if (seen.has(m.id)) return;
+      seen.add(m.id);
+    }
+    const row = document.createElement("div");
+    row.className = "svRow" + (m.nick === nick ? " own" : "");
+    const b = document.createElement("b");
+    b.textContent = m.nick;
+    row.appendChild(b);
+    row.appendChild(document.createTextNode(m.text));
+    list.appendChild(row);
+  }
+
+  // 1) загрузка истории при открытии страницы
+  (async () => {
+    const { data, error } = await sb
+      .from("chat_messages")
+      .select("id,nick,text")
+      .order("id", { ascending: true })
+      .limit(100);
+    if (error){
+      console.error("history:", error);
+      stateEl.textContent = "🔴 " + error.message;
+      return;
+    }
+    data.forEach(addRow);
+    list.scrollTop = list.scrollHeight;
+  })();
+
+  // 2) live-подписка на новые
+  const channel = sb
+    .channel("shark-chat-db")
+    .on("postgres_changes",
+      { event: "INSERT", schema: "public", table: "chat_messages" },
+      ({ new: row }) => {
+        addRow(row);
+        list.scrollTop = list.scrollHeight;
+      }
+    )
     .subscribe((status) => {
       console.log("SVCHAT:", status);
-      stateEl.textContent = status === "SUBSCRIBED" ? "🟢 онлайн" : "🔴 " + status;
+      if (status === "SUBSCRIBED"){
+        if (!stateEl.textContent.startsWith("🔴")) stateEl.textContent = "🟢 онлайн";
+      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT"){
+        stateEl.textContent = "🔴 " + status;
+      }
     });
 
+  // открытие
   btn.addEventListener("click", () => {
     bg.classList.add("open");
     setTimeout(() => input.focus(), 50);
@@ -2511,13 +2544,17 @@ syncFilterChips();
   document.getElementById("svChatX").addEventListener("click", () => bg.classList.remove("open"));
   bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
 
-  form.addEventListener("submit", (e) => {
+  // 3) отправка в базу (после вставки realtime сам пришлёт всем)
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
-    console.log("SEND:", { nick, text });
-    channel.send({ type: "broadcast", event: "msg", payload: { nick, text } });
+    const { error } = await sb.from("chat_messages").insert({ nick, text });
+    if (error){
+      console.error("send:", error);
+      stateEl.textContent = "🔴 " + error.message;
+    }
   });
 })();
 </script>
