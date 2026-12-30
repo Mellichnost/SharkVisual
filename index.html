@@ -12,7 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-  /* ============ Светлая тема (по умолчанию) ============ */
   :root,
   html[data-theme="light"]{
     --bg:#eef8fb;
@@ -72,7 +71,6 @@
     --toast-bg:#ffffff;
   }
 
-  /* ============ Тёмная тема ============ */
   html[data-theme="dark"]{
     --bg:#03080f;
     --bg-grad-1:#03080f;
@@ -186,7 +184,6 @@
     outline-offset:2px;
   }
 
-  /* ============ Шапка ============ */
   .header-shell{
     position:sticky;top:14px;z-index:60;
     padding:0 16px;
@@ -303,7 +300,6 @@
   .burger span::before{top:-6px}
   .burger span::after{top:6px}
 
-  /* ============ Экраны ============ */
   .view{display:none}
   .view.is-active{display:block;animation:viewIn .25s ease}
   @keyframes viewIn{
@@ -311,7 +307,6 @@
     to{opacity:1;transform:translateY(0)}
   }
 
-  /* ============ Hero ============ */
   .hero{padding:60px 0 42px;position:relative}
   .hero-grid{
     display:grid;
@@ -397,7 +392,6 @@
     will-change:transform;
   }
 
-  /* ============ Bento ============ */
   .bento-section{padding:14px 0 54px}
   .bento{
     display:grid;
@@ -463,7 +457,6 @@
   .tile-arrow{color:var(--accent);font-size:1.1rem;flex:none;transition:transform .2s}
   .bento-tile:hover .tile-arrow{transform:translate(2px,-2px)}
 
-  /* ============ Экран каталога ============ */
   .catalog-view{padding:44px 0 64px}
   .catalog-topbar{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
@@ -545,7 +538,6 @@
     background:linear-gradient(120deg, #ec4899, #f43f5e);
   }
 
-  /* ============ Сетка карточек ============ */
   .grid{
     display:grid;gap:20px;
     grid-template-columns:repeat(auto-fill, minmax(276px, 1fr));
@@ -635,7 +627,6 @@
   }
   .empty button{margin-top:14px}
 
-  /* ============ Модалки ============ */
   .modal-backdrop{
     position:fixed;inset:0;z-index:90;
     display:grid;place-items:center;padding:18px;
@@ -681,7 +672,6 @@
   .modal-actions{display:flex;flex-wrap:wrap;gap:10px}
   .modal-actions .btn{flex:1}
 
-  /* ============ Модалка авторизации ============ */
   .auth-modal{
     width:100%;max-width:430px;
     background:var(--modal-bg);border:1px solid var(--line-strong);
@@ -723,7 +713,6 @@
   .auth-submit{width:100%}
   .auth-hint{font-size:.78rem;color:var(--muted);margin-top:12px;text-align:center}
 
-  /* ============ Модалка профиля ============ */
   .profile-modal{
     width:100%;max-width:960px;
     background:var(--modal-bg);border:1px solid var(--line-strong);
@@ -903,7 +892,6 @@
     display:flex;justify-content:flex-end;
   }
 
-  /* ============ Футер ============ */
   .site-footer{
     padding:48px 0 32px;margin-top:20px;
     border-top:1px solid var(--line);
@@ -936,7 +924,6 @@
     padding-top:20px;font-size:.78rem;color:var(--muted);
   }
 
-  /* ============ Тост ============ */
   .toast{
     position:fixed;right:20px;bottom:20px;z-index:120;
     max-width:360px;padding:13px 16px;border-radius:12px;
@@ -948,7 +935,6 @@
   }
   .toast.is-visible{opacity:1;transform:translateY(0)}
 
-  /* ============ Адаптив ============ */
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr}
     .hero-art{min-height:280px;order:-1}
@@ -1003,7 +989,6 @@
 
 <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-<!-- ============ Шапка ============ -->
 <div class="header-shell">
   <header class="navbar" aria-label="Главная навигация">
     <a class="logo" href="#" id="logo-home" aria-label="SharkVisuals — на главную">
@@ -1050,9 +1035,6 @@
 
 <main>
 
-  <!-- =====================================================
-       ЭКРАН 1: ГЛАВНАЯ
-       ===================================================== -->
   <section class="view is-active" id="view-home">
     <div class="hero">
       <div class="wrap hero-grid">
@@ -1135,7 +1117,6 @@
       </div>
     </div>
 
-    <!-- Bento -->
     <div class="bento-section" aria-label="Разделы шейдеров, ресурспаков и лаунчера">
       <div class="wrap">
         <div class="bento">
@@ -1223,9 +1204,6 @@
     </div>
   </section>
 
-  <!-- =====================================================
-       ЭКРАН 2: КАТАЛОГ
-       ===================================================== -->
   <section class="view catalog-view" id="view-catalog">
     <div class="wrap">
       <div class="catalog-topbar">
@@ -1284,7 +1262,6 @@
 
 </main>
 
-<!-- ============ Модалка пакета ============ -->
 <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
   <div class="modal">
     <div class="modal-media">
@@ -1304,7 +1281,6 @@
   </div>
 </div>
 
-<!-- ============ Модалка регистрации / входа ============ -->
 <div class="modal-backdrop" id="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true">
   <div class="auth-modal">
     <div class="auth-head">
@@ -1341,7 +1317,6 @@
   </div>
 </div>
 
-<!-- ============ Модалка профиля ============ -->
 <div class="modal-backdrop" id="profile-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-title" aria-hidden="true">
   <div class="profile-modal">
     <div class="profile-topbar">
@@ -1437,7 +1412,6 @@
   </div>
 </div>
 
-<!-- ============ Футер ============ -->
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
@@ -1509,7 +1483,7 @@ themeToggleBtn.addEventListener("click", () => {
 });
 
 /* =========================================================
-   Каталог: реальные проекты с Modrinth
+   Каталог
    ========================================================= */
 const catalog = [
   {
@@ -1583,7 +1557,6 @@ const state = {
   sort: "default"
 };
 
-/* localStorage */
 const FAV_KEY = "sharkvisuals_favorites_v1";
 const ACCOUNT_KEY = "sharkvisuals_account_v1";
 const SESSION_KEY = "sharkvisuals_session_v1";
@@ -1624,7 +1597,6 @@ function saveSession(){
   }catch(e){}
 }
 
-/* ============ SPA-экраны ============ */
 function showView(name){
   state.view = name;
   document.querySelectorAll(".view").forEach(v => v.classList.remove("is-active"));
@@ -1644,7 +1616,6 @@ function showView(name){
   if (name === "catalog") renderCatalog();
 }
 
-/* ============ Превью ============ */
 function makePreview(item){
   const isShader = item.type === "shader";
   const svg = isShader ? `
@@ -1822,7 +1793,6 @@ function openCatalogType(typeVal){
   showView("catalog");
 }
 
-/* ============ Открытие Modrinth ============ */
 function openModrinth(item){
   if (!item || !item.modrinthUrl){
     showToast("Ссылка на Modrinth пока не добавлена.");
@@ -1832,7 +1802,6 @@ function openModrinth(item){
   showToast(`Открываю «${item.name}» на Modrinth…`);
 }
 
-/* ============ Скачивание лаунчера (демо) ============ */
 function downloadLauncher(){
   const content =
 `SharkVisuals — SharkInstaller.exe (демо-манифест)
@@ -1869,7 +1838,6 @@ function showToast(msg){
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3400);
 }
 
-/* ============ Модалка пакета ============ */
 const modalBackdrop = document.getElementById("modal-backdrop");
 const modalImg = document.getElementById("modal-img");
 const modalTitle = document.getElementById("modal-title");
@@ -1892,7 +1860,7 @@ function openModal(item){
     <span class="modal-tag">${item.resolution}</span>
     <span class="modal-tag">${item.loader}</span>
     <span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]}</span>
-    <span class="modal-tag">~${item.size}</span>
+    <span class="modal-tag">${item.size}</span>
   `;
   modalNote.textContent = "Кнопка ниже откроет страницу проекта на Modrinth — там можно выбрать версию и скачать файл.";
   updateModalFavButton();
@@ -1928,7 +1896,6 @@ function toggleFavorite(id){
   updateModalFavButton();
 }
 
-/* ============ Авторизация и профиль ============ */
 const authBackdrop = document.getElementById("auth-backdrop");
 const profileBackdrop = document.getElementById("profile-backdrop");
 const authForm = document.getElementById("auth-form");
@@ -2060,7 +2027,8 @@ function renderProfile(){
   document.getElementById("stats-nick").textContent = account.nick;
   document.getElementById("profile-sub").textContent = "Бесплатный доступ";
   document.getElementById("profile-date").textContent = formatDate(account.createdAt);
-  document.getElementById("profile-role").textContent = "Игрок";
+  document.getElementById("profile-role").textContent =
+    String(account.nick || "").toLowerCase() === "mellik" ? "Администратор" : "Игрок";
   document.getElementById("stats-visits").textContent = account.visits || 0;
 
   const mcInput = document.getElementById("mc-nick");
@@ -2114,7 +2082,6 @@ function completeLogin(){
 
   session = { active: true, startAt: Date.now() };
   saveSession();
-  if (window.__svSignOutAdmin) window.__svSignOutAdmin();
 
   updateHeaderAccount();
   renderProfile();
@@ -2132,6 +2099,8 @@ function logout(){
 
   session = null;
   saveSession();
+  if (window.__svSignOutAdmin) window.__svSignOutAdmin();
+
   updateHeaderAccount();
   closeProfile();
   stopProfileTimers();
@@ -2238,7 +2207,6 @@ document.addEventListener("keydown", e => {
   if (profileBackdrop.classList.contains("is-open")) closeProfile();
 });
 
-/* ============ Модалка пакета: события ============ */
 document.getElementById("modal-close").addEventListener("click", closeModal);
 modalBackdrop.addEventListener("click", e => {
   if (e.target === modalBackdrop) closeModal();
@@ -2250,7 +2218,6 @@ modalFav.addEventListener("click", () => {
   if (activeModalItem) toggleFavorite(activeModalItem.id);
 });
 
-/* ============ Интерфейс ============ */
 document.querySelectorAll("[data-view]").forEach(btn => {
   btn.addEventListener("click", () => showView(btn.dataset.view));
 });
@@ -2284,7 +2251,6 @@ document.querySelectorAll("[data-go-home]").forEach(btn => {
   btn.addEventListener("click", () => showView("home"));
 });
 
-/* Поиск и сортировка */
 document.getElementById("search-input").addEventListener("input", e => {
   state.query = e.target.value;
   renderCatalog();
@@ -2295,7 +2261,6 @@ document.getElementById("sort-select").addEventListener("change", e => {
   renderCatalog();
 });
 
-/* Фильтры-чипы */
 document.querySelectorAll(".chip").forEach(chip => {
   chip.addEventListener("click", () => {
     const filter = chip.dataset.filter;
@@ -2314,7 +2279,6 @@ document.querySelectorAll(".chip").forEach(chip => {
   });
 });
 
-/* Делегирование кликов по сетке */
 document.getElementById("catalog-grid").addEventListener("click", e => {
   const favBtn = e.target.closest("[data-fav]");
   if (favBtn){
@@ -2337,11 +2301,9 @@ document.getElementById("catalog-grid").addEventListener("click", e => {
   }
 });
 
-/* Кнопки лаунчера */
 document.getElementById("download-launcher-btn").addEventListener("click", downloadLauncher);
 document.getElementById("bento-launcher-btn").addEventListener("click", downloadLauncher);
 
-/* Бургер */
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
 burger.addEventListener("click", () => {
@@ -2349,19 +2311,14 @@ burger.addEventListener("click", () => {
   burger.setAttribute("aria-expanded", String(open));
 });
 
-/* Год и счётчики */
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("stat-total").textContent = catalog.length;
 
-/* Загрузка аккаунта */
 loadAccount();
 loadSession();
 updateHeaderAccount();
 syncFilterChips();
 
-/* =========================================================
-   Ambient canvas
-   ========================================================= */
 (function initAmbient(){
   const canvas = document.getElementById("ambient-canvas");
   if (!canvas) return;
@@ -2412,13 +2369,14 @@ syncFilterChips();
   requestAnimationFrame(tick);
 })();
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   if (window.__svChatInit) return;
   window.__svChatInit = true;
 
-  const ADMIN_NICK = "mellik"; // сравнение без учёта регистра
+  const ADMIN_NICK = "mellik";
 
   const sb = supabase.createClient(
     "https://pmentofiqhesltvpragi.supabase.co",
@@ -2433,6 +2391,28 @@ syncFilterChips();
       }
     }
   );
+
+  /* ============ Онлайн-счётчик ============ */
+  const heroStats = document.querySelector("#view-home .hero-stats");
+  if (heroStats && !document.getElementById("online-chip")) {
+    const chip = document.createElement("span");
+    chip.className = "stat-chip";
+    chip.id = "online-chip";
+    chip.innerHTML = 'Сейчас на сайте: <b id="online-count">0</b>';
+    heroStats.appendChild(chip);
+  }
+
+  const onlineChannel = sb.channel("sharkvisuals-online", {
+    config: { presence: { key: "tab-" + Math.random().toString(36).slice(2) } }
+  });
+  onlineChannel
+    .on("presence", { event: "sync" }, () => {
+      const el = document.getElementById("online-count");
+      if (el) el.textContent = Object.keys(onlineChannel.presenceState()).length;
+    })
+    .subscribe(async (status) => {
+      if (status === "SUBSCRIBED") await onlineChannel.track({ at: Date.now() });
+    });
 
   /* ============ СТИЛИ ============ */
   const style = document.createElement("style");
@@ -2508,7 +2488,7 @@ syncFilterChips();
     </div>
   `);
 
-  /* ============ НИК + АДМИН-ПРОВЕРКА ============ */
+  /* ============ НИК ============ */
   let nick = sessionStorage.getItem("sv_chat_nick");
   if (!nick){
     try{
@@ -2554,8 +2534,6 @@ syncFilterChips();
   const chatInput = document.getElementById("svChatInput");
   const chatState = document.getElementById("svChatState");
   const chatSendBtn = document.getElementById("svChatSend");
-
-  if (isAdmin()) chatList.classList.add("admin");
 
   const seen = new Set();
 
@@ -2689,228 +2667,232 @@ syncFilterChips();
     } finally {
       chatSendBtn.disabled = false;
     }
+  });
+
   /* ============ АДМИН-ПАНЕЛЬ ============ */
-const adminBg = document.getElementById("svAdminBg");
-const adminBody = document.getElementById("svAdminBody");
-const adminTabs = document.querySelectorAll(".svTab");
-let adminTab = "mutes";
+  const adminBg = document.getElementById("svAdminBg");
+  const adminBody = document.getElementById("svAdminBody");
+  const adminTabs = document.querySelectorAll(".svTab");
+  let adminTab = "mutes";
 
-async function isRealAdmin(){
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) return false;
-  const { data, error } = await sb.rpc("is_admin");
-  if (error){ console.error("is_admin:", error); return false; }
-  return data === true;
-}
-
-async function refreshRealAdmin(){
-  const real = await isRealAdmin();
-  chatList.classList.toggle("admin", real && isAdmin());
-}
-
-refreshRealAdmin();
-sb.auth.onAuthStateChange(() => refreshRealAdmin());
-
-window.__svSignOutAdmin = async () => {
-  try { await sb.auth.signOut(); } catch(e){}
-  chatList.classList.remove("admin");
-};
-
-async function openAdmin(){
-  adminBg.classList.add("open");
-  if (await isRealAdmin()){
-    adminTabs.forEach(t => t.style.display = "");
-    renderAdmin();
-  } else {
-    showAdminLogin();
+  async function isRealAdmin(){
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return false;
+    const { data, error } = await sb.rpc("is_admin");
+    if (error){ console.error("is_admin:", error); return false; }
+    return data === true;
   }
-}
 
-if (adminBtn) adminBtn.addEventListener("click", openAdmin);
-document.getElementById("svAdminX").addEventListener("click", () => adminBg.classList.remove("open"));
-adminBg.addEventListener("click", e => { if (e.target === adminBg) adminBg.classList.remove("open"); });
+  async function refreshRealAdmin(){
+    const real = await isRealAdmin();
+    chatList.classList.toggle("admin", real && isAdmin());
+  }
 
-adminTabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    adminTab = tab.dataset.tab;
-    adminTabs.forEach(t => t.classList.toggle("is-active", t.dataset.tab === adminTab));
-    renderAdmin();
-  });
-});
+  refreshRealAdmin();
+  sb.auth.onAuthStateChange(() => refreshRealAdmin());
 
-function showAdminLogin(){
-  adminTabs.forEach(t => t.style.display = "none");
-  adminBody.innerHTML = `
-    <div class="svField">
-      <label>Email админа</label>
-      <input class="svInput" id="svAdminEmail" type="email" placeholder="mellik@example.com">
-    </div>
-    <div class="svField">
-      <label>Пароль</label>
-      <input class="svInput" id="svAdminPass" type="password">
-    </div>
-    <button class="svBtn" id="svAdminLoginBtn" type="button">Войти</button>
-    <div id="svAdminLoginErr" class="svMuted"></div>
-  `;
-  document.getElementById("svAdminLoginBtn").addEventListener("click", async () => {
-    const email = document.getElementById("svAdminEmail").value.trim();
-    const password = document.getElementById("svAdminPass").value;
-    const errEl = document.getElementById("svAdminLoginErr");
-    errEl.textContent = "Вход...";
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error){ errEl.textContent = "Ошибка: " + error.message; return; }
-    const ok = await isRealAdmin();
-    if (!ok){
-      await sb.auth.signOut();
-      errEl.textContent = "Это не админ-аккаунт";
-      return;
+  window.__svSignOutAdmin = async () => {
+    try { await sb.auth.signOut(); } catch(e){}
+    chatList.classList.remove("admin");
+  };
+
+  async function openAdmin(){
+    adminBg.classList.add("open");
+    if (await isRealAdmin()){
+      adminTabs.forEach(t => t.style.display = "");
+      renderAdmin();
+    } else {
+      showAdminLogin();
     }
-    adminTabs.forEach(t => t.style.display = "");
-    renderAdmin();
-  });
-}
+  }
 
-function renderAdmin(){
-  if (adminTab === "mutes") renderMutes();
-  else renderMessages();
-}
+  if (adminBtn) adminBtn.addEventListener("click", openAdmin);
+  document.getElementById("svAdminX").addEventListener("click", () => adminBg.classList.remove("open"));
+  adminBg.addEventListener("click", e => { if (e.target === adminBg) adminBg.classList.remove("open"); });
 
-/* --- Таб «Мьюты» --- */
-function renderMutes(){
-  adminBody.innerHTML = `
-    <div class="svField">
-      <label>Ник для мьюта</label>
-      <input class="svInput" id="svMuteNick" placeholder="Например, Гость-ABCD">
-    </div>
-    <div class="svField">
-      <label>Длительность</label>
-      <select class="svSelect" id="svMuteDur">
-        <option value="5">5 минут</option>
-        <option value="30">30 минут</option>
-        <option value="60">1 час</option>
-        <option value="1440" selected>1 день</option>
-        <option value="10080">7 дней</option>
-        <option value="43200">30 дней</option>
-      </select>
-    </div>
-    <div class="svField">
-      <label>Причина (необязательно)</label>
-      <input class="svInput" id="svMuteReason" placeholder="Спам / оскорбления / флуд">
-    </div>
-    <button class="svBtn" id="svMuteApply" type="button">Замутить</button>
-    <div class="svField">
-      <label>Активные мьюты</label>
-      <div id="svMuteList" class="svMuted">Загрузка...</div>
-    </div>
-  `;
-
-  document.getElementById("svMuteApply").addEventListener("click", async () => {
-    const mNick = document.getElementById("svMuteNick").value.trim();
-    const mins = parseInt(document.getElementById("svMuteDur").value, 10);
-    const reason = document.getElementById("svMuteReason").value.trim();
-    if (!mNick) return alert("Введи ник");
-
-    const until = new Date(Date.now() + mins * 60000).toISOString();
-    const { error } = await sb.from("chat_mutes").insert({
-      nick: mNick, muted_until: until, reason, muted_by: "Mellik"
+  adminTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      adminTab = tab.dataset.tab;
+      adminTabs.forEach(t => t.classList.toggle("is-active", t.dataset.tab === adminTab));
+      renderAdmin();
     });
-    if (error){ alert("Ошибка: " + error.message); return; }
-    document.getElementById("svMuteNick").value = "";
-    document.getElementById("svMuteReason").value = "";
+  });
+
+  function showAdminLogin(){
+    adminTabs.forEach(t => t.style.display = "none");
+    adminBody.innerHTML = `
+      <div class="svField">
+        <label>Email админа</label>
+        <input class="svInput" id="svAdminEmail" type="email" placeholder="mellik@example.com">
+      </div>
+      <div class="svField">
+        <label>Пароль</label>
+        <input class="svInput" id="svAdminPass" type="password">
+      </div>
+      <button class="svBtn" id="svAdminLoginBtn" type="button">Войти</button>
+      <div id="svAdminLoginErr" class="svMuted"></div>
+    `;
+    document.getElementById("svAdminLoginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("svAdminEmail").value.trim();
+      const password = document.getElementById("svAdminPass").value;
+      const errEl = document.getElementById("svAdminLoginErr");
+      errEl.textContent = "Вход...";
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error){ errEl.textContent = "Ошибка: " + error.message; return; }
+      const ok = await isRealAdmin();
+      if (!ok){
+        await sb.auth.signOut();
+        errEl.textContent = "Это не админ-аккаунт";
+        return;
+      }
+      adminTabs.forEach(t => t.style.display = "");
+      renderAdmin();
+    });
+  }
+
+  function renderAdmin(){
+    if (adminTab === "mutes") renderMutes();
+    else renderMessages();
+  }
+
+  /* --- Мьюты --- */
+  function renderMutes(){
+    adminBody.innerHTML = `
+      <div class="svField">
+        <label>Ник для мьюта</label>
+        <input class="svInput" id="svMuteNick" placeholder="Например, Гость-ABCD">
+      </div>
+      <div class="svField">
+        <label>Длительность</label>
+        <select class="svSelect" id="svMuteDur">
+          <option value="5">5 минут</option>
+          <option value="30">30 минут</option>
+          <option value="60">1 час</option>
+          <option value="1440" selected>1 день</option>
+          <option value="10080">7 дней</option>
+          <option value="43200">30 дней</option>
+        </select>
+      </div>
+      <div class="svField">
+        <label>Причина (необязательно)</label>
+        <input class="svInput" id="svMuteReason" placeholder="Спам / оскорбления / флуд">
+      </div>
+      <button class="svBtn" id="svMuteApply" type="button">Замутить</button>
+      <div class="svField">
+        <label>Активные мьюты</label>
+        <div id="svMuteList" class="svMuted">Загрузка...</div>
+      </div>
+    `;
+
+    document.getElementById("svMuteApply").addEventListener("click", async () => {
+      const mNick = document.getElementById("svMuteNick").value.trim();
+      const mins = parseInt(document.getElementById("svMuteDur").value, 10);
+      const reason = document.getElementById("svMuteReason").value.trim();
+      if (!mNick) return alert("Введи ник");
+
+      const until = new Date(Date.now() + mins * 60000).toISOString();
+      const { error } = await sb.from("chat_mutes").insert({
+        nick: mNick, muted_until: until, reason, muted_by: "Mellik"
+      });
+      if (error){ alert("Ошибка: " + error.message); return; }
+      document.getElementById("svMuteNick").value = "";
+      document.getElementById("svMuteReason").value = "";
+      loadMuteList();
+    });
+
     loadMuteList();
-  });
+  }
 
-  loadMuteList();
-}
+  async function loadMuteList(){
+    const el = document.getElementById("svMuteList");
+    if (!el) return;
+    const { data, error } = await sb
+      .from("chat_mutes")
+      .select("id,nick,muted_until,reason")
+      .gt("muted_until", new Date().toISOString())
+      .order("muted_until", { ascending: false });
+    if (error){ el.textContent = "Ошибка: " + error.message; return; }
+    if (!data.length){ el.textContent = "Активных мьютов нет"; return; }
 
-async function loadMuteList(){
-  const el = document.getElementById("svMuteList");
-  if (!el) return;
-  const { data, error } = await sb
-    .from("chat_mutes")
-    .select("id,nick,muted_until,reason")
-    .gt("muted_until", new Date().toISOString())
-    .order("muted_until", { ascending: false });
-  if (error){ el.textContent = "Ошибка: " + error.message; return; }
-  if (!data.length){ el.textContent = "Активных мьютов нет"; return; }
-
-  el.innerHTML = "";
-  data.forEach(m => {
-    const line = document.createElement("div");
-    line.className = "svRowLine";
-    const until = new Date(m.muted_until).toLocaleString();
-    line.innerHTML = "<span><b>" + esc(m.nick) + "</b> до " + until +
-      (m.reason ? " — " + esc(m.reason) : "") + "</span>";
-    const btn = document.createElement("button");
-    btn.className = "svBtn svBtn-ghost";
-    btn.type = "button";
-    btn.textContent = "Размутить";
-    btn.style.padding = "6px 10px";
-    btn.style.fontSize = ".8rem";
-    btn.addEventListener("click", async () => {
-      const { error } = await sb.from("chat_mutes").delete().eq("id", m.id);
-      if (error) alert("Ошибка: " + error.message);
-      else loadMuteList();
+    el.innerHTML = "";
+    data.forEach(m => {
+      const line = document.createElement("div");
+      line.className = "svRowLine";
+      const until = new Date(m.muted_until).toLocaleString();
+      line.innerHTML = "<span><b>" + esc(m.nick) + "</b> до " + until +
+        (m.reason ? " — " + esc(m.reason) : "") + "</span>";
+      const btn = document.createElement("button");
+      btn.className = "svBtn svBtn-ghost";
+      btn.type = "button";
+      btn.textContent = "Размутить";
+      btn.style.padding = "6px 10px";
+      btn.style.fontSize = ".8rem";
+      btn.addEventListener("click", async () => {
+        const { error } = await sb.from("chat_mutes").delete().eq("id", m.id);
+        if (error) alert("Ошибка: " + error.message);
+        else loadMuteList();
+      });
+      line.appendChild(btn);
+      el.appendChild(line);
     });
-    line.appendChild(btn);
-    el.appendChild(line);
-  });
-}
+  }
 
-/* --- Таб «Сообщения» --- */
-function renderMessages(){
-  adminBody.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-      <span class="svMuted">Последние 50 сообщений</span>
-      <button class="svBtn svBtn-danger" id="svClearChat" type="button">Очистить весь чат</button>
-    </div>
-    <div id="svAdminMsgList" class="svMuted">Загрузка...</div>
-  `;
+  /* --- Сообщения --- */
+  function renderMessages(){
+    adminBody.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span class="svMuted">Последние 50 сообщений</span>
+        <button class="svBtn svBtn-danger" id="svClearChat" type="button">Очистить весь чат</button>
+      </div>
+      <div id="svAdminMsgList" class="svMuted">Загрузка...</div>
+    `;
 
-  document.getElementById("svClearChat").addEventListener("click", async () => {
-    if (!confirm("Точно удалить ВСЕ сообщения чата? Это необратимо.")) return;
-    const { error } = await sb.from("chat_messages").delete().neq("id", 0);
-    if (error){ alert("Ошибка: " + error.message); return; }
-    chatList.innerHTML = "";
-    seen.clear();
+    document.getElementById("svClearChat").addEventListener("click", async () => {
+      if (!confirm("Точно удалить ВСЕ сообщения чата? Это необратимо.")) return;
+      const { error } = await sb.from("chat_messages").delete().neq("id", 0);
+      if (error){ alert("Ошибка: " + error.message); return; }
+      chatList.innerHTML = "";
+      seen.clear();
+      loadAdminMessages();
+    });
+
     loadAdminMessages();
-  });
+  }
 
-  loadAdminMessages();
-}
+  async function loadAdminMessages(){
+    const el = document.getElementById("svAdminMsgList");
+    if (!el) return;
+    const { data, error } = await sb
+      .from("chat_messages")
+      .select("id,nick,text")
+      .order("id", { ascending: false })
+      .limit(50);
+    if (error){ el.textContent = "Ошибка: " + error.message; return; }
+    if (!data.length){ el.textContent = "Сообщений нет"; return; }
 
-async function loadAdminMessages(){
-  const el = document.getElementById("svAdminMsgList");
-  if (!el) return;
-  const { data, error } = await sb
-    .from("chat_messages")
-    .select("id,nick,text")
-    .order("id", { ascending: false })
-    .limit(50);
-  if (error){ el.textContent = "Ошибка: " + error.message; return; }
-  if (!data.length){ el.textContent = "Сообщений нет"; return; }
-
-  el.innerHTML = "";
-  data.forEach(m => {
-    const line = document.createElement("div");
-    line.className = "svMsgLine";
-    line.innerHTML = "<span class='meta'>" + esc(m.nick) + "</span><span class='text'>" + esc(m.text) + "</span>";
-    const btn = document.createElement("button");
-    btn.className = "svBtn svBtn-danger";
-    btn.type = "button";
-    btn.textContent = "Удалить";
-    btn.style.padding = "6px 10px";
-    btn.style.fontSize = ".8rem";
-    btn.style.alignSelf = "flex-start";
-    btn.addEventListener("click", async () => {
-      const { error } = await sb.from("chat_messages").delete().eq("id", m.id);
-      if (error) alert("Ошибка: " + error.message);
-      else { removeRowById(m.id); loadAdminMessages(); }
+    el.innerHTML = "";
+    data.forEach(m => {
+      const line = document.createElement("div");
+      line.className = "svMsgLine";
+      line.innerHTML = "<span class='meta'>" + esc(m.nick) + "</span><span class='text'>" + esc(m.text) + "</span>";
+      const btn = document.createElement("button");
+      btn.className = "svBtn svBtn-danger";
+      btn.type = "button";
+      btn.textContent = "Удалить";
+      btn.style.padding = "6px 10px";
+      btn.style.fontSize = ".8rem";
+      btn.style.alignSelf = "flex-start";
+      btn.addEventListener("click", async () => {
+        const { error } = await sb.from("chat_messages").delete().eq("id", m.id);
+        if (error) alert("Ошибка: " + error.message);
+        else { removeRowById(m.id); loadAdminMessages(); }
+      });
+      line.appendChild(btn);
+      el.appendChild(line);
     });
-    line.appendChild(btn);
-    el.appendChild(line);
-  });
-}
+  }
+
+})();
 </script>
 </body>
 </html>
