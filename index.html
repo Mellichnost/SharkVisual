@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SharkVisual — шейдеры и ресурспаки для Minecraft</title>
-<meta name="description" content="SharkVisual — витрина шейдеров и ресурспаков для Minecraft и лаунчер SharkInstaller.exe. Подбор по нагрузке, поиск, профиль и установка в один клик.">
+<title>SharkVisuals - начни все сначало!</title>
+<meta name="description" content="SharkVisuals — витрина шейдеров и ресурспаков для Minecraft и лаунчер SharkInstaller.exe. Подбор по нагрузке, поиск, профиль и установка в один клик.">
 <meta name="color-scheme" content="light dark">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,6 @@
     --glow:0 0 28px -6px rgba(8, 145, 178, .35);
     --maxw:1220px;
 
-    /* Bento и Hero переменные */
     --bento-bg-1:#d7f3fa;
     --bento-bg-2:#b9e6f4;
     --bento-bg-3:#e8f8fd;
@@ -254,7 +253,6 @@
   }
   .pill-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 
-  /* Кнопка переключения темы */
   .theme-toggle{
     width:38px;height:38px;flex:none;
     display:grid;place-items:center;
@@ -1013,13 +1011,13 @@
 <!-- ============ Шапка ============ -->
 <div class="header-shell">
   <header class="navbar" aria-label="Главная навигация">
-    <a class="logo" href="#" id="logo-home" aria-label="SharkVisual — на главную">
+    <a class="logo" href="#" id="logo-home" aria-label="SharkVisuals — на главную">
       <span class="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
           <path d="M2 20L14 4l3 6 5 2-6 3-4 5H2z" fill="#ffffff"/>
         </svg>
       </span>
-      <span>Shark<b>Visual</b></span>
+      <span>Shark<b>Visuals</b></span>
     </a>
 
     <nav class="nav" id="nav" aria-label="Разделы">
@@ -1033,13 +1031,10 @@
         <i class="pill-dot" aria-hidden="true"></i> 1.21+
       </span>
 
-      <!-- Кнопка переключения светлой / тёмной темы -->
       <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
-        <!-- Луна (видна в светлой теме — переключение на тёмную) -->
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
         </svg>
-        <!-- Солнце (видно в тёмной теме — переключение на светлую) -->
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
@@ -1072,7 +1067,7 @@
             Minecraft Java Edition <span>• 1.21</span>
           </div>
 
-          <h1>Shark<em>Visual</em></h1>
+          <h1>Shark<em>Visuals</em></h1>
 
           <p class="hero-lead">
             Шейдеры и ресурспаки для Minecraft в одном месте. Выбирай по версии и нагрузке, а <strong>SharkInstaller.exe</strong> сам скачает и подключит выбранные пакеты — без ручного переноса архивов.
@@ -1097,7 +1092,6 @@
           </div>
         </div>
 
-        <!-- Адаптивная сцена Hero -->
         <div class="hero-art" id="hero-art" aria-hidden="true">
           <svg viewBox="0 0 460 420" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1319,7 +1313,7 @@
 <div class="modal-backdrop" id="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true">
   <div class="auth-modal">
     <div class="auth-head">
-      <h3 id="auth-title">Вход в SharkVisual</h3>
+      <h3 id="auth-title">Вход в SharkVisuals</h3>
       <button class="profile-close" id="auth-close" type="button" aria-label="Закрыть">✕</button>
     </div>
 
@@ -1330,7 +1324,7 @@
 
     <form id="auth-form" novalidate>
       <div class="form-field">
-        <label for="auth-nick">Ник в SharkVisual</label>
+        <label for="auth-nick">Ник в SharkVisuals</label>
         <input class="form-input" id="auth-nick" type="text" autocomplete="username" placeholder="Например, SharkPlayer" maxlength="24" required>
       </div>
 
@@ -1347,7 +1341,7 @@
       <div class="form-error" id="auth-error" role="alert"></div>
 
       <button class="btn btn-primary auth-submit" type="submit" id="auth-submit">Зарегистрироваться</button>
-      <p class="auth-hint" id="auth-hint">После регистрации откроется профиль SharkVisual.</p>
+      <p class="auth-hint" id="auth-hint">После регистрации откроется профиль SharkVisuals.</p>
     </form>
   </div>
 </div>
@@ -1389,7 +1383,7 @@
 
           <div class="profile-card">
             <h5>Подписка</h5>
-            <div class="row"><span id="profile-sub">—</span><b>—</b></div>
+            <div class="row"><span id="profile-sub">Бесплатный доступ</span><b>∞</b></div>
           </div>
 
           <div class="profile-card">
@@ -1414,7 +1408,7 @@
           </div>
 
           <div class="stats-timer" id="stats-total">00:00:00</div>
-          <div class="stats-sub">всего наиграно в SharkVisual</div>
+          <div class="stats-sub">всего наиграно в SharkVisuals</div>
 
           <div class="stats-boxes">
             <div class="stats-box">
@@ -1454,13 +1448,13 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="#" id="footer-logo" aria-label="SharkVisual — наверх">
+        <a class="logo" href="#" id="footer-logo" aria-label="SharkVisuals — наверх">
           <span class="logo-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M2 20L14 4l3 6 5 2-6 3-4 5H2z" fill="#ffffff"/>
             </svg>
           </span>
-          <span>Shark<b>Visual</b></span>
+          <span>Shark<b>Visuals</b></span>
         </a>
         <p>Витрина шейдеров и ресурспаков для Minecraft и лаунчер SharkInstaller.exe. Независимый проект сообщества.</p>
 
@@ -1474,7 +1468,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> SharkVisual</span>
+      <span>© <span id="year"></span> SharkVisuals</span>
       <span>Minecraft — товарный знак Mojang Studios. Сайт не является официальным.</span>
     </div>
   </div>
@@ -1486,7 +1480,7 @@
 /* =========================================================
    Тема: светлая / тёмная
    ========================================================= */
-const THEME_KEY = "sharkvisual_theme_v1";
+const THEME_KEY = "sharkvisuals_theme_v1";
 const themeToggleBtn = document.getElementById("theme-toggle");
 const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
 
@@ -1521,7 +1515,7 @@ themeToggleBtn.addEventListener("click", () => {
 });
 
 /* =========================================================
-   Каталог: ТОЛЬКО шейдеры и ресурспаки.
+   Каталог: только шейдеры и ресурспаки
    ========================================================= */
 const catalog = [
   {
@@ -1588,9 +1582,9 @@ const state = {
 };
 
 /* localStorage */
-const FAV_KEY = "sharkvisual_favorites_v1";
-const ACCOUNT_KEY = "sharkvisual_account_v1";
-const SESSION_KEY = "sharkvisual_session_v1";
+const FAV_KEY = "sharkvisuals_favorites_v1";
+const ACCOUNT_KEY = "sharkvisuals_account_v1";
+const SESSION_KEY = "sharkvisuals_session_v1";
 
 let favorites = new Set();
 try{
@@ -1788,6 +1782,18 @@ function renderCatalog(){
   }).join("");
 }
 
+function syncFilterChips(){
+  document.querySelectorAll('.chip[data-filter="type"]').forEach(c => {
+    c.setAttribute("aria-pressed", String(c.dataset.value === state.type));
+  });
+  document.querySelectorAll('.chip[data-filter="perf"]').forEach(c => {
+    c.setAttribute("aria-pressed", String(c.dataset.value === state.perf));
+  });
+  document.querySelectorAll('.chip[data-filter="fav"]').forEach(c => {
+    c.setAttribute("aria-pressed", String(state.favOnly));
+  });
+}
+
 function resetFilters(){
   state.type = "all";
   state.perf = "all";
@@ -1797,24 +1803,27 @@ function resetFilters(){
 
   document.getElementById("search-input").value = "";
   document.getElementById("sort-select").value = "default";
-
-  document.querySelectorAll('.chip[data-filter="type"]').forEach(c => {
-    c.setAttribute("aria-pressed", String(c.dataset.value === "all"));
-  });
-  document.querySelectorAll('.chip[data-filter="perf"]').forEach(c => {
-    c.setAttribute("aria-pressed", String(c.dataset.value === "all"));
-  });
-  document.querySelectorAll('.chip[data-filter="fav"]').forEach(c => {
-    c.setAttribute("aria-pressed", "false");
-  });
-
+  syncFilterChips();
   renderCatalog();
+}
+
+function openCatalogType(typeVal){
+  state.type = typeVal || "all";
+  state.perf = "all";
+  state.favOnly = false;
+  state.query = "";
+  state.sort = "default";
+
+  document.getElementById("search-input").value = "";
+  document.getElementById("sort-select").value = "default";
+  syncFilterChips();
+  showView("catalog");
 }
 
 /* ============ Скачивание ============ */
 function downloadPreset(item){
   const content =
-`SharkVisual — пресет для SharkInstaller.exe
+`SharkVisuals — пресет для SharkInstaller.exe
 ===========================================
 Название: ${item.name}
 Тип: ${TYPE_LABEL[item.type]}
@@ -1830,7 +1839,7 @@ function downloadPreset(item){
 2. Открой раздел «Пресеты» → «Импорт»
 3. Выбери этот файл — лаунчер сам скачает пакет и подключит его.
 
-SharkVisual — независимый проект сообщества.
+SharkVisuals — независимый проект сообщества.
 Minecraft — товарный знак Mojang Studios.`;
 
   triggerDownload(content, `${item.id}.sharkpreset.txt`);
@@ -1839,7 +1848,7 @@ Minecraft — товарный знак Mojang Studios.`;
 
 function downloadLauncher(){
   const content =
-`SharkVisual — SharkInstaller.exe (демо-манифест)
+`SharkVisuals — SharkInstaller.exe (демо-манифест)
 ================================================
 Это заглушка для локального теста кнопки.
 Чтобы отдавать реальный лаунчер на GitHub Pages:
@@ -1964,13 +1973,13 @@ function setAuthMode(mode){
   });
 
   if (mode === "register"){
-    authTitle.textContent = "Регистрация в SharkVisual";
+    authTitle.textContent = "Регистрация в SharkVisuals";
     authSubmit.textContent = "Зарегистрироваться";
-    authHint.textContent = "После регистрации откроется профиль SharkVisual.";
+    authHint.textContent = "После регистрации откроется профиль SharkVisuals.";
     fieldEmail.style.display = "";
     authPass.setAttribute("autocomplete", "new-password");
   } else {
-    authTitle.textContent = "Вход в SharkVisual";
+    authTitle.textContent = "Вход в SharkVisuals";
     authSubmit.textContent = "Войти";
     authHint.textContent = "Введите ник и пароль, указанные при регистрации.";
     fieldEmail.style.display = "none";
@@ -2062,7 +2071,7 @@ function renderProfile(){
   document.getElementById("profile-avatar").textContent = getNickInitial(account.nick);
   document.getElementById("profile-nick").textContent = account.nick;
   document.getElementById("stats-nick").textContent = account.nick;
-  document.getElementById("profile-sub").textContent = "—";
+  document.getElementById("profile-sub").textContent = "Бесплатный доступ";
   document.getElementById("profile-date").textContent = formatDate(account.createdAt);
   document.getElementById("profile-role").textContent = "Игрок";
   document.getElementById("stats-visits").textContent = account.visits || 0;
@@ -2241,6 +2250,18 @@ document.addEventListener("keydown", e => {
   if (profileBackdrop.classList.contains("is-open")) closeProfile();
 });
 
+/* ============ Модалка пакета: события ============ */
+document.getElementById("modal-close").addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", e => {
+  if (e.target === modalBackdrop) closeModal();
+});
+modalDownload.addEventListener("click", () => {
+  if (activeModalItem) downloadPreset(activeModalItem);
+});
+modalFav.addEventListener("click", () => {
+  if (activeModalItem) toggleFavorite(activeModalItem.id);
+});
+
 /* ============ Интерфейс ============ */
 document.querySelectorAll("[data-view]").forEach(btn => {
   btn.addEventListener("click", () => showView(btn.dataset.view));
@@ -2261,29 +2282,7 @@ document.querySelectorAll("[data-open-catalog]").forEach(el => {
 });
 
 document.querySelectorAll("[data-open-catalog-type]").forEach(el => {
-  const handler = () => {
-    const typeVal = el.dataset.openCatalogType;
-    state.type = typeVal;
-    state.perf = "all";
-    state.favOnly = false;
-    state.query = "";
-    state.sort = "default";
-    document.getElementById("search-input").value = "";
-    document.getElementById("sort-select").value = "default";
-
-    document.querySelectorAll('.chip[data-filter="type"]').forEach(c => {
-      c.setAttribute("aria-pressed", String(c.dataset.value === typeVal));
-    });
-    document.querySelectorAll('.chip[data-filter="perf"]').forEach(c => {
-      c.setAttribute("aria-pressed", String(c.dataset.value === "all"));
-    });
-    document.querySelectorAll('.chip[data-filter="fav"]').forEach(c => {
-      c.setAttribute("aria-pressed", "false");
-    });
-
-    showView("catalog");
-  };
-
+  const handler = () => openCatalogType(el.dataset.openCatalogType);
   el.addEventListener("click", handler);
   el.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " "){
@@ -2297,9 +2296,37 @@ document.querySelectorAll("[data-go-home]").forEach(btn => {
   btn.addEventListener("click", () => showView("home"));
 });
 
-document.getElementById("download-launcher-btn").addEventListener("click", downloadLauncher);
-document.getElementById("bento-launcher-btn").addEventListener("click", downloadLauncher);
+/* Поиск и сортировка */
+document.getElementById("search-input").addEventListener("input", e => {
+  state.query = e.target.value;
+  renderCatalog();
+});
 
+document.getElementById("sort-select").addEventListener("change", e => {
+  state.sort = e.target.value;
+  renderCatalog();
+});
+
+/* Фильтры-чипы */
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const filter = chip.dataset.filter;
+    const value = chip.dataset.value;
+
+    if (filter === "type"){
+      state.type = value;
+    } else if (filter === "perf"){
+      state.perf = value;
+    } else if (filter === "fav"){
+      state.favOnly = chip.getAttribute("aria-pressed") !== "true";
+    }
+
+    syncFilterChips();
+    renderCatalog();
+  });
+});
+
+/* Делегирование кликов по сетке */
 document.getElementById("catalog-grid").addEventListener("click", e => {
   const favBtn = e.target.closest("[data-fav]");
   if (favBtn){
@@ -2318,162 +2345,84 @@ document.getElementById("catalog-grid").addEventListener("click", e => {
   if (openEl){
     const item = catalog.find(x => x.id === openEl.dataset.open);
     if (item) openModal(item);
+    return;
   }
 });
 
-document.getElementById("modal-close").addEventListener("click", closeModal);
-modalBackdrop.addEventListener("click", e => {
-  if (e.target === modalBackdrop) closeModal();
-});
-modalDownload.addEventListener("click", () => {
-  if (activeModalItem) downloadPreset(activeModalItem);
-});
-modalFav.addEventListener("click", () => {
-  if (activeModalItem) toggleFavorite(activeModalItem.id);
-});
+/* Кнопки лаунчера */
+document.getElementById("download-launcher-btn").addEventListener("click", downloadLauncher);
+document.getElementById("bento-launcher-btn").addEventListener("click", downloadLauncher);
 
-document.querySelectorAll(".chip").forEach(chip => {
-  chip.addEventListener("click", () => {
-    const group = chip.dataset.filter;
-
-    if (group === "fav"){
-      state.favOnly = !state.favOnly;
-      chip.setAttribute("aria-pressed", String(state.favOnly));
-      renderCatalog();
-      return;
-    }
-
-    state[group] = chip.dataset.value;
-    document.querySelectorAll(`.chip[data-filter="${group}"]`).forEach(c => {
-      c.setAttribute("aria-pressed", String(c === chip));
-    });
-    renderCatalog();
-  });
-});
-
-document.getElementById("search-input").addEventListener("input", e => {
-  state.query = e.target.value;
-  renderCatalog();
-});
-document.getElementById("sort-select").addEventListener("change", e => {
-  state.sort = e.target.value;
-  renderCatalog();
-});
-
+/* Бургер */
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
-
 burger.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   burger.setAttribute("aria-expanded", String(open));
-  burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
 });
 
-nav.addEventListener("click", e => {
-  if (e.target.closest("a, button")){
-    nav.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-label", "Открыть меню");
-  }
-});
-
-const heroArt = document.getElementById("hero-art");
-const heroSvg = heroArt.querySelector("svg");
-
-heroArt.addEventListener("mousemove", e => {
-  const rect = heroArt.getBoundingClientRect();
-  const x = (e.clientX - rect.left) / rect.width - 0.5;
-  const y = (e.clientY - rect.top) / rect.height - 0.5;
-  heroSvg.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(8px)`;
-});
-heroArt.addEventListener("mouseleave", () => {
-  heroSvg.style.transform = "";
-});
-
+/* Год и счётчики */
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("stat-total").textContent = catalog.length;
 
-/* Частицы, адаптированные к текущей теме */
-(function initParticles(){
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) return;
+/* Загрузка аккаунта */
+loadAccount();
+loadSession();
+updateHeaderAccount();
+syncFilterChips();
 
+/* =========================================================
+   Ambient canvas
+   ========================================================= */
+(function initAmbient(){
   const canvas = document.getElementById("ambient-canvas");
+  if (!canvas) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  let w = 0, h = 0, particles = [];
-
-  function getColorPair(){
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    return dark ? ["34, 224, 197", "56, 189, 248"] : ["8, 145, 178", "37, 99, 235"];
-  }
+  let w = 0, h = 0;
+  let particles = [];
+  const COUNT = 32;
 
   function resize(){
-    w = canvas.width = window.innerWidth * window.devicePixelRatio;
-    h = canvas.height = window.innerHeight * window.devicePixelRatio;
-    canvas.style.width = window.innerWidth + "px";
-    canvas.style.height = window.innerHeight + "px";
-
-    const [c1] = getColorPair();
-    const count = Math.min(34, Math.floor(window.innerWidth / 44));
-    particles = Array.from({length: count}, () => ({
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    particles = Array.from({ length: COUNT }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: (Math.random() * 2.4 + 1) * window.devicePixelRatio,
-      vx: (Math.random() - 0.5) * 0.18 * window.devicePixelRatio,
-      vy: -(Math.random() * 0.22 + 0.06) * window.devicePixelRatio,
-      alpha: Math.random() * 0.32 + 0.16,
-      color: Math.random() > 0.5 ? c1 : getColorPair()[1]
+      r: Math.random() * 2 + 1,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: (Math.random() - 0.5) * 0.18
     }));
   }
 
   function tick(){
     ctx.clearRect(0, 0, w, h);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    ctx.fillStyle = isDark ? "rgba(125,211,252,.22)" : "rgba(8,145,178,.16)";
 
     for (const p of particles){
       p.x += p.vx;
       p.y += p.vy;
-
-      if (p.y < -10) p.y = h + 10;
-      if (p.x < -10) p.x = w + 10;
-      if (p.x > w + 10) p.x = -10;
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
       ctx.fill();
     }
 
     requestAnimationFrame(tick);
   }
 
-  themeToggleBtn.addEventListener("click", () => {
-    const [c1, c2] = getColorPair();
-    particles.forEach(p => {
-      p.color = Math.random() > 0.5 ? c1 : c2;
-    });
-  });
-
   window.addEventListener("resize", resize);
   resize();
-  tick();
+  requestAnimationFrame(tick);
 })();
-
-/* ============ Инициализация ============ */
-loadAccount();
-loadSession();
-
-if (account && session){
-  session = { active: true, startAt: Date.now() };
-  saveSession();
-  updateHeaderAccount();
-} else {
-  updateHeaderAccount();
-}
-
-renderCatalog();
-showView("home");
 </script>
 </body>
 </html>
