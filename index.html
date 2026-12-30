@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SharkVisuals - начни все сначало!</title>
-<meta name="description" content="SharkVisuals — визуальный клиент для Minecraft от создателей SharkGrief: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, чат сообщества и админ-панель">
+<meta name="description" content="SharkVisuals — визуальный клиент для Minecraft от создателей SharkGrief: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, роли админа и медиа, чат сообщества">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root,html[data-theme="light"]{--bg:#eef8fb;--bg-grad-1:#f4fbfd;--bg-grad-2:#eaf6fa;--bg-grad-3:#e0f2f8;--grid-color:rgba(8,145,178,.06);--surface:rgba(255,255,255,.84);--surface-solid:#fff;--surface-2:#ddf0f6;--surface-muted:#f7fcfe;--input-bg:rgba(255,255,255,.88);--modal-bg:#fff;--line:rgba(14,116,144,.16);--line-strong:rgba(8,145,178,.48);--text:#0d2533;--text-strong:#0a1e2b;--muted:#496b7c;--accent:#0891b2;--accent-2:#2563eb;--accent-deep:#0e7490;--accent-soft:rgba(8,145,178,.11);--btn-primary-text:#fff;--badge-bg:rgba(255,255,255,.86);--overlay-bg:rgba(13,37,51,.38);--low:#059669;--medium:#d97706;--high:#db2777;--radius:18px;--shadow:0 22px 48px -22px rgba(9,54,78,.26);--glow:0 0 28px -6px rgba(8,145,178,.35);--maxw:1220px;--bento-bg-1:#d7f3fa;--bento-bg-2:#b9e6f4;--bento-bg-3:#e8f8fd;--bento-block-1:#a5dceb;--bento-block-2:#9bd6e7;--bento-block-3:#8ecde0;--bento-overlay-bg:rgba(238,248,251,.92);--hero-ring-1:rgba(8,145,178,.22);--hero-ring-2:rgba(37,99,235,.24);--hero-ring-3:rgba(8,145,178,.12);--profile-banner-1:#e6f7fb;--profile-banner-2:#b9e6f2;--profile-banner-t1:#eaf3ff;--profile-banner-t2:#c3dcff;--profile-banner-t3:#f2efff;--profile-banner-t4:#d8cffc;--profile-topbar-bg:#f3fafd;--toast-bg:#fff}
-  html[data-theme="dark"]{--bg:#03080f;--bg-grad-1:#03080f;--bg-grad-2:#050e17;--bg-grad-3:#02060a;--grid-color:rgba(125,211,252,.045);--surface:rgba(10,22,34,.78);--surface-solid:#0b1824;--surface-2:#102436;--surface-muted:#0d1e2e;--input-bg:rgba(3,8,15,.72);--modal-bg:#0a1825;--line:rgba(125,211,252,.14);--line-strong:rgba(34,224,197,.45);--text:#e6f6fb;--text-strong:#f0faff;--muted:#7d9eb2;--accent:#22e0c5;--accent-2:#38bdf8;--accent-deep:#5eead4;--accent-soft:rgba(34,224,197,.12);--btn-primary-text:#03141a;--badge-bg:rgba(4,10,16,.8);--overlay-bg:rgba(2,7,12,.78);--low:#34d399;--medium:#fbbf24;--high:#f472b6;--shadow:0 24px 60px -20px rgba(0,0,0,.9);--glow:0 0 38px -6px rgba(34,224,197,.42);--bento-bg-1:#0c2d42;--bento-bg-2:#071d2c;--bento-bg-3:#030b12;--bento-block-1:#0f2d42;--bento-block-2:#0d273b;--bento-block-3:#0a2032;--bento-overlay-bg:rgba(4,10,16,.9);--hero-ring-1:rgba(125,211,252,.16);--hero-ring-2:rgba(34,224,197,.22);--hero-ring-3:rgba(125,211,252,.08);--profile-banner-1:#06111a;--profile-banner-2:#08202a;--profile-banner-t1:#06111a;--profile-banner-t2:#0a1c33;--profile-banner-t3:#07111a;--profile-banner-t4:#161033;--profile-topbar-bg:#091622;--toast-bg:#0c2030}
+  :root,html[data-theme="light"]{--bg:#eef8fb;--bg-grad-1:#f4fbfd;--bg-grad-2:#eaf6fa;--bg-grad-3:#e0f2f8;--grid-color:rgba(8,145,178,.06);--surface:rgba(255,255,255,.84);--surface-solid:#fff;--surface-2:#ddf0f6;--surface-muted:#f7fcfe;--input-bg:rgba(255,255,255,.88);--modal-bg:#fff;--line:rgba(14,116,144,.16);--line-strong:rgba(8,145,178,.48);--text:#0d2533;--text-strong:#0a1e2b;--muted:#496b7c;--accent:#0891b2;--accent-2:#2563eb;--accent-deep:#0e7490;--accent-soft:rgba(8,145,178,.11);--btn-primary-text:#fff;--badge-bg:rgba(255,255,255,.86);--overlay-bg:rgba(13,37,51,.38);--low:#059669;--medium:#d97706;--high:#db2777;--violet:#7c3aed;--violet-2:#8b5cf6;--radius:18px;--shadow:0 22px 48px -22px rgba(9,54,78,.26);--glow:0 0 28px -6px rgba(8,145,178,.35);--maxw:1220px;--bento-bg-1:#d7f3fa;--bento-bg-2:#b9e6f4;--bento-bg-3:#e8f8fd;--bento-block-1:#a5dceb;--bento-block-2:#9bd6e7;--bento-block-3:#8ecde0;--bento-overlay-bg:rgba(238,248,251,.92);--hero-ring-1:rgba(8,145,178,.22);--hero-ring-2:rgba(37,99,235,.24);--hero-ring-3:rgba(8,145,178,.12);--profile-banner-1:#e6f7fb;--profile-banner-2:#b9e6f2;--profile-banner-t1:#eaf3ff;--profile-banner-t2:#c3dcff;--profile-banner-t3:#f2efff;--profile-banner-t4:#d8cffc;--profile-topbar-bg:#f3fafd;--toast-bg:#fff}
+  html[data-theme="dark"]{--bg:#03080f;--bg-grad-1:#03080f;--bg-grad-2:#050e17;--bg-grad-3:#02060a;--grid-color:rgba(125,211,252,.045);--surface:rgba(10,22,34,.78);--surface-solid:#0b1824;--surface-2:#102436;--surface-muted:#0d1e2e;--input-bg:rgba(3,8,15,.72);--modal-bg:#0a1825;--line:rgba(125,211,252,.14);--line-strong:rgba(34,224,197,.45);--text:#e6f6fb;--text-strong:#f0faff;--muted:#7d9eb2;--accent:#22e0c5;--accent-2:#38bdf8;--accent-deep:#5eead4;--accent-soft:rgba(34,224,197,.12);--btn-primary-text:#03141a;--badge-bg:rgba(4,10,16,.8);--overlay-bg:rgba(2,7,12,.78);--low:#34d399;--medium:#fbbf24;--high:#f472b6;--violet:#a78bfa;--violet-2:#8b5cf6;--shadow:0 24px 60px -20px rgba(0,0,0,.9);--glow:0 0 38px -6px rgba(34,224,197,.42);--bento-bg-1:#0c2d42;--bento-bg-2:#071d2c;--bento-bg-3:#030b12;--bento-block-1:#0f2d42;--bento-block-2:#0d273b;--bento-block-3:#0a2032;--bento-overlay-bg:rgba(4,10,16,.9);--hero-ring-1:rgba(125,211,252,.16);--hero-ring-2:rgba(34,224,197,.22);--hero-ring-3:rgba(125,211,252,.08);--profile-banner-1:#06111a;--profile-banner-2:#08202a;--profile-banner-t1:#06111a;--profile-banner-t2:#0a1c33;--profile-banner-t3:#07111a;--profile-banner-t4:#161033;--profile-topbar-bg:#091622;--toast-bg:#0c2030}
   *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
   ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:8px;border:2px solid transparent;background-clip:content-box}
   html{scroll-behavior:smooth}
@@ -75,6 +75,8 @@
   .btn-danger{color:#be123c;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.32)}
   html[data-theme="dark"] .btn-danger{color:#fecdd3;background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.42)}
   .btn-danger:hover{background:rgba(244,63,94,.18);border-color:#e11d48}
+  .btn-media{color:#fff;background:linear-gradient(120deg,#8b5cf6,#6d28d9);box-shadow:0 12px 26px -10px rgba(139,92,246,.55)}
+  .btn-media:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(139,92,246,.7)}
   .btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important}
   .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
   .stat-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
@@ -136,6 +138,7 @@
   .badge{padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--badge-bg);border:1px solid var(--line);color:var(--text);backdrop-filter:blur(6px)}
   .badge-type{color:var(--accent-deep);border-color:var(--line-strong)}
   .badge-price{color:var(--btn-primary-text);border-color:transparent;background:linear-gradient(120deg,var(--accent),var(--accent-2));font-weight:800}
+  .badge-media{color:var(--violet);border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.12)}
   .badge-perf[data-perf="low"]{color:var(--low);border-color:rgba(5,150,105,.4)}
   .badge-perf[data-perf="medium"]{color:var(--medium);border-color:rgba(217,119,6,.42)}
   .badge-perf[data-perf="high"]{color:var(--high);border-color:rgba(219,39,119,.4)}
@@ -225,6 +228,8 @@
   .profile-card .row b{color:var(--text);font-weight:700}
   .role-pill{padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--text);background:var(--surface-solid);border:1px solid var(--line)}
   html[data-theme="dark"] .role-pill{background:rgba(255,255,255,.05)}
+  .role-pill.role-admin{color:var(--accent-deep);border-color:var(--line-strong);background:var(--accent-soft)}
+  .role-pill.role-media{color:var(--violet);border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.12)}
   .profile-stats{padding:20px;border-radius:16px;background:var(--surface-muted);border:1px solid var(--line);display:grid;gap:14px;align-content:start}
   .stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .stats-head-left{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -269,7 +274,7 @@
   .chat-header-btn:hover{border-color:var(--accent);color:var(--accent-deep);transform:translateY(-1px)}
   .chat-header-btn svg{width:18px;height:18px}
   .chat-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#f43f5e;color:#fff;font-size:.62rem;font-weight:700;display:grid;place-items:center;line-height:1;box-shadow:0 0 10px rgba(244,63,94,.55)}
-  #chat-backdrop{z-index:92}#auth-backdrop{z-index:96}#admin-backdrop{z-index:94}
+  #chat-backdrop{z-index:92}#auth-backdrop{z-index:96}#admin-backdrop{z-index:94}#media-backdrop{z-index:95}
   .chat-modal{width:100%;max-width:900px;height:min(820px,calc(100vh - 40px));background:var(--modal-bg);border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;box-shadow:0 28px 68px -24px rgba(9,54,78,.48);display:flex;flex-direction:column;transform:translateY(12px) scale(.98);transition:transform .22s,background .25s}
   .modal-backdrop.is-open .chat-modal{transform:translateY(0) scale(1)}
   .chat-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--profile-topbar-bg);border-bottom:1px solid var(--line);flex:none}
@@ -287,12 +292,14 @@
   .chat-msg{position:relative;max-width:78%;padding:10px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;box-shadow:0 8px 18px -16px rgba(9,54,78,.3)}
   .chat-msg.is-self{align-self:flex-end;background:linear-gradient(120deg,rgba(8,145,178,.18),rgba(37,99,235,.16));border-color:var(--line-strong)}
   .chat-msg.is-admin{border-color:rgba(244,63,94,.42)}
+  .chat-msg.is-media-msg{border-color:rgba(139,92,246,.45)}
   .chat-msg.is-system{align-self:center;max-width:92%;text-align:center;background:transparent;border:1px dashed var(--line-strong);color:var(--muted);font-size:.8rem;padding:7px 12px;border-radius:999px;box-shadow:none}
   .chat-msg.is-pending{opacity:.65}
   .chat-msg.is-failed{border-color:rgba(244,63,94,.5);opacity:1}
   .chat-msg-head{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--muted);margin-bottom:4px}
   .chat-msg-head b{color:var(--accent-deep);font-size:.8rem}
   .chat-role{padding:2px 7px;border-radius:999px;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:linear-gradient(120deg,#ec4899,#f43f5e)}
+  .chat-role.is-media{background:linear-gradient(120deg,#8b5cf6,#6d28d9)}
   .chat-msg-time{font-size:.7rem;color:var(--muted);opacity:.85}
   .chat-msg-text{color:var(--text);word-break:break-word;white-space:pre-wrap}
   .chat-msg.is-system .chat-msg-time{margin-right:4px;opacity:.7}
@@ -329,7 +336,7 @@
   .admin-tab.is-active{color:var(--btn-primary-text);background:linear-gradient(120deg,var(--accent),var(--accent-2));box-shadow:0 8px 18px -10px rgba(8,145,178,.6)}
   .admin-scroll{flex:1;overflow-y:auto;padding:20px}
   .admin-pane{display:none}.admin-pane.is-active{display:block;animation:viewIn .2s ease}
-  .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
   .admin-stat{padding:15px 16px;border-radius:14px;background:var(--surface-muted);border:1px solid var(--line)}
   .admin-stat span{display:block;font-size:.74rem;color:var(--muted);margin-bottom:6px}
   .admin-stat b{font-family:"Space Grotesk",sans-serif;font-size:1.4rem;color:var(--text);line-height:1.1}
@@ -344,7 +351,7 @@
   .admin-count{font-size:.78rem;color:var(--muted);font-weight:600}
   .admin-updated{font-size:.72rem;color:var(--muted)}
   .admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface-muted)}
-  .admin-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:680px}
+  .admin-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:720px}
   .admin-table th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:11px 12px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:1}
   .admin-table td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--muted)}
   .admin-table tr:last-child td{border-bottom:0}
@@ -357,10 +364,10 @@
   .mini-btn.warn{color:var(--medium);border-color:rgba(217,119,6,.38)}
   .mini-btn.danger{color:#e11d48;border-color:rgba(244,63,94,.36)}
   html[data-theme="dark"] .mini-btn.danger{color:#fb7185}
+  .mini-btn.violet{color:var(--violet);border-color:rgba(139,92,246,.45)}
   .mini-btn:disabled{opacity:.5;cursor:not-allowed}
   .mini-btn.star{color:var(--medium)}
   .mini-btn.star.on{color:#fff;background:linear-gradient(120deg,#f59e0b,#f97316);border-color:transparent}
-  .role-pill.role-admin{color:var(--accent-deep);border-color:var(--line-strong);background:var(--accent-soft)}
   .status-muted{color:#e11d48;font-weight:700}
   html[data-theme="dark"] .status-muted{color:#fb7185}
   .status-ban{color:#9333ea;font-weight:700}
@@ -383,8 +390,24 @@
   .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
   .cat-grid .form-input{padding:9px 11px;font-size:.86rem}
   .cat-grid input[type="color"]{padding:4px;height:40px;cursor:pointer}
-  @media (max-width:820px){.chat-modal,.admin-modal{height:calc(100vh - 40px);max-width:100%;border-radius:16px}.chat-msg{max-width:88%}}
-  @media (max-width:520px){.chat-input-row{grid-template-columns:1fr}.chat-send{width:100%}.chat-composer{padding:12px}.chat-topbar,.admin-topbar{padding:12px 14px}.admin-scroll{padding:14px}}
+  /* MEDIA PANEL */
+  .media-modal{width:100%;max-width:760px;height:min(760px,calc(100vh - 40px));background:var(--modal-bg);border:1px solid rgba(139,92,246,.55);border-radius:20px;overflow:hidden;box-shadow:0 28px 68px -24px rgba(76,29,149,.55);display:flex;flex-direction:column;transform:translateY(12px) scale(.98);transition:transform .22s,background .25s}
+  .modal-backdrop.is-open .media-modal{transform:translateY(0) scale(1)}
+  .media-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:linear-gradient(120deg,rgba(139,92,246,.16),rgba(109,40,217,.10));border-bottom:1px solid rgba(139,92,246,.4);flex:none}
+  .media-topbar-left{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.98rem;color:var(--text);flex-wrap:wrap}
+  .media-topbar-left svg{width:19px;height:19px;color:var(--violet)}
+  .media-who{padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--violet);background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.5)}
+  .media-scroll{flex:1;overflow-y:auto;padding:20px;display:grid;gap:14px;align-content:start}
+  .media-rules{display:grid;gap:8px}
+  .media-rule{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:12px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.35);font-size:.82rem;color:var(--text)}
+  .media-rule b{color:var(--violet);flex:none}
+  .media-own{padding:14px 16px;border-radius:14px;background:var(--surface-muted);border:1px solid rgba(139,92,246,.4);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .media-own-info{font-size:.88rem;color:var(--muted)}
+  .media-own-info b{color:var(--text)}
+  .media-error{min-height:18px;font-size:.8rem;color:#e11d48}
+  html[data-theme="dark"] .media-error{color:#fb7185}
+  @media (max-width:820px){.chat-modal,.admin-modal,.media-modal{height:calc(100vh - 40px);max-width:100%;border-radius:16px}.chat-msg{max-width:88%}}
+  @media (max-width:520px){.chat-input-row{grid-template-columns:1fr}.chat-send{width:100%}.chat-composer{padding:12px}.chat-topbar,.admin-topbar,.media-topbar{padding:12px 14px}.admin-scroll,.media-scroll{padding:14px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -428,7 +451,7 @@
         <div class="hero-content">
           <div class="hero-badge"><i aria-hidden="true"></i> Minecraft Java Edition <span>• 1.21</span></div>
           <h1>Shark<em>Visuals</em></h1>
-          <p class="hero-lead"><strong>SharkVisuals</strong> — визуальный клиент для Minecraft от создателей mc.SharkGrief.pw: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, чат сообщества и различные дополнительные функции.</p>
+          <p class="hero-lead"><strong>SharkVisuals</strong> — визуальный клиент для Minecraft от создателей mc.SharkGrief.pw: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, роли админа и медиа, чат сообщества.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" id="download-launcher-btn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
@@ -491,7 +514,7 @@
             <div class="bento-overlay">
               <div class="bento-kicker">01 / Конфигурации</div>
               <h3>Готовые конфиги под PvP и FPS</h3>
-              <p>От лёгких сборок для стабильного FPS до про-конфигов под арену: цена, состав и покупка через FunPay в один клик.</p>
+              <p>От команды SharkVisuals и проверенных медиа-авторов: цена, состав и покупка через FunPay в один клик.</p>
             </div>
           </div>
           <div class="bento-side">
@@ -526,7 +549,7 @@
       <div class="section-head">
         <div class="kicker">// Каталог</div>
         <h2>Конфигурации SharkVisuals</h2>
-        <p>Готовые конфиги от команды: PvP, FPS, под сервер и визуальные. Оплата и получение товара — через FunPay: после покупки приходит архив с настройками и инструкция.</p>
+        <p>Конфиги от команды и медиа-авторов проекта. Оплата и получение товара — через FunPay: после покупки приходит архив с настройками и инструкция.</p>
       </div>
       <div class="catalog-toolbar">
         <div class="search-box">
@@ -646,6 +669,10 @@
         </div>
       </div>
       <div class="profile-footer-actions">
+        <button class="btn btn-media" type="button" id="media-panel-btn" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l14-6v14L3 13v-2z"/><path d="M17 8a4 4 0 010 8"/><path d="M7 13v6h4v-6"/></svg>
+          Медиа-панель
+        </button>
         <button class="btn btn-ghost" type="button" id="admin-panel-btn" hidden>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
           Админ-панель
@@ -676,6 +703,51 @@
         <button class="btn btn-primary chat-send" type="button" id="chat-send">Отправить</button>
       </div>
       <div class="chat-hint" id="chat-hint">За отправку сторонних ссылок — мут 15 минут.</div>
+    </div>
+  </div>
+</div>
+
+<!-- МЕДИА-ПАНЕЛЬ -->
+<div class="modal-backdrop" id="media-backdrop" role="dialog" aria-modal="true" aria-labelledby="media-title" aria-hidden="true">
+  <div class="media-modal">
+    <div class="media-topbar">
+      <div class="media-topbar-left" id="media-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l14-6v14L3 13v-2z"/><path d="M17 8a4 4 0 010 8"/><path d="M7 13v6h4v-6"/></svg>
+        <span>Медиа-панель</span><span class="media-who" id="media-who"></span>
+      </div>
+      <button class="profile-close" id="media-close" type="button" aria-label="Закрыть медиа-панель">✕</button>
+    </div>
+    <div class="media-scroll">
+      <div class="media-rules">
+        <div class="media-rule"><b>1 конфиг</b><span>У медиа-автора может быть только один конфиг в витрине одновременно.</span></div>
+        <div class="media-rule"><b>до 30 ₽</b><span>Максимальная цена медиа-конфига — 30 рублей.</span></div>
+        <div class="media-rule"><b>только FunPay</b><span>Ссылка на товар принимается исключительно с домена funpay.com.</span></div>
+      </div>
+      <div class="media-own" id="media-own" hidden>
+        <div class="media-own-info" id="media-own-info"></div>
+        <button class="mini-btn danger" type="button" id="media-delete-own">Удалить мой конфиг</button>
+      </div>
+      <div class="admin-block">
+        <h4 id="media-form-title">Мой конфиг</h4>
+        <div class="cat-grid">
+          <input class="form-input" id="med-f-name" placeholder="Название*" maxlength="60">
+          <select class="form-input" id="med-f-type"><option value="pvp">PvP-конфиг</option><option value="fps">FPS-конфиг</option><option value="server">Под сервер</option><option value="visual">Визуальный</option></select>
+          <select class="form-input" id="med-f-perf"><option value="low">Нагрузка: низкая</option><option value="medium">Нагрузка: средняя</option><option value="high">Нагрузка: высокая</option></select>
+          <input class="form-input" id="med-f-price" type="number" min="0" max="30" step="1" placeholder="Цена, ₽ (0–30)">
+          <input class="form-input" id="med-f-funpay" placeholder="Ссылка на лот FunPay* (funpay.com/...)">
+          <input class="form-input" id="med-f-version" placeholder="Версия MC (1.21)">
+          <input class="form-input" id="med-f-client" placeholder="Клиент (Vanilla / Sodium)">
+          <input class="form-input" id="med-f-extra" placeholder="Состав (12 файлов)">
+          <input class="form-input" id="med-f-img" placeholder="URL аватарки/скриншота">
+          <input class="form-input" id="med-f-c1" type="color" value="#8b5cf6" title="Цвет заглушки 1">
+          <input class="form-input" id="med-f-c2" type="color" value="#6d28d9" title="Цвет заглушки 2">
+        </div>
+        <textarea class="admin-textarea" id="med-f-desc" rows="3" maxlength="300" placeholder="Описание для карточки" style="margin-top:10px"></textarea>
+        <div class="media-error" id="med-error" role="alert"></div>
+        <div class="admin-actions-row">
+          <button class="btn btn-media" type="button" id="med-save">Сохранить мой конфиг</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -744,7 +816,7 @@
             <input class="form-input" id="cat-f-name" placeholder="Название*" maxlength="60">
             <select class="form-input" id="cat-f-type"><option value="pvp">PvP-конфиг</option><option value="fps">FPS-конфиг</option><option value="server">Под сервер</option><option value="visual">Визуальный</option></select>
             <select class="form-input" id="cat-f-perf"><option value="low">Нагрузка: низкая</option><option value="medium">Нагрузка: средняя</option><option value="high">Нагрузка: высокая</option></select>
-            <input class="form-input" id="cat-f-price" type="number" min="0" step="1" placeholder="Цена, ₽ (0 = бесплатно)">
+            <input class="form-input" id="cat-f-price" type="number" min="0" step="1" placeholder="Цена, ₽">
             <input class="form-input" id="cat-f-funpay" placeholder="Ссылка на лот FunPay*">
             <input class="form-input" id="cat-f-version" placeholder="Версия MC (1.21)">
             <input class="form-input" id="cat-f-client" placeholder="Клиент (Vanilla / Sodium)">
@@ -761,7 +833,7 @@
         </div>
         <div class="admin-table-wrap" style="margin-top:12px">
           <table class="admin-table">
-            <thead><tr><th>Конфиг</th><th>Тип</th><th>Цена</th><th>Действия</th></tr></thead>
+            <thead><tr><th>Конфиг</th><th>Тип</th><th>Цена</th><th>Автор</th><th>Действия</th></tr></thead>
             <tbody id="admin-cat-table"></tbody>
           </table>
         </div>
@@ -786,6 +858,7 @@
           <div class="admin-field"><label for="admin-set-minutes">Длительность мута (минут)</label><input class="form-input" id="admin-set-minutes" type="number" min="1" max="240" step="1" value="15"></div>
           <div class="admin-field"><label for="admin-set-slow">Слоу-режим (секунд между сообщениями, 0 = выкл)</label><input class="form-input" id="admin-set-slow" type="number" min="0" max="120" step="1" value="0"></div>
           <label class="admin-check"><input type="checkbox" id="admin-set-lock"><span>Полностью закрыть чат (писать могут только админы)</span></label>
+          <p class="admin-muted">Медиа-авторам в чате разрешены только ссылки funpay.com — это правило встроенное и не отключается.</p>
         </div>
         <div class="admin-block">
           <h4>Анонс на сайте</h4>
@@ -793,7 +866,6 @@
           <textarea class="admin-textarea" id="admin-set-announce" rows="2" maxlength="200" placeholder="Например: новые конфиги под 1.21 уже в каталоге"></textarea>
         </div>
         <div class="admin-actions-row"><button class="btn btn-primary" type="button" id="admin-save-settings">Сохранить настройки</button></div>
-        <p class="admin-muted" style="margin-top:12px">Настройки общие для всех пользователей сайта.</p>
       </section>
 
       <section class="admin-pane" id="admin-pane-log" role="tabpanel">
@@ -840,6 +912,9 @@ let sb = null;
 try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { console.warn("Supabase init error:", e); }
 let remoteUsers=false, remoteChat=false, remoteSettings=false, remoteModlog=false, remoteCatalog=false;
 const SETUP_TEST_PREFIX = "sv-setup-check ";
+const MEDIA_MAX_PRICE = 30;
+function isFunpayUrl(u){ return /^https?:\/\/([\w-]+\.)*funpay\.com(\/|$)/i.test(String(u||"").trim()); }
+function extractUrls(t){ return String(t||"").match(/(https?:\/\/[^\s]+|www\.[^\s]+)/gi) || []; }
 
 /* ============ ТЕМА ============ */
 const THEME_KEY="sharkvisuals_theme_v1";
@@ -852,14 +927,15 @@ themeToggleBtn.addEventListener("click",()=>{const c=document.documentElement.ge
 /* ============ DOM ============ */
 const $=id=>document.getElementById(id);
 const modalBackdrop=$("modal-backdrop"),modalImg=$("modal-img"),modalTitle=$("modal-title"),modalTags=$("modal-tags"),modalDesc=$("modal-desc"),modalNote=$("modal-note"),modalDownload=$("modal-download"),modalFav=$("modal-fav");
-const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop");
+const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop");
 const authForm=$("auth-form"),authNick=$("auth-nick"),authEmail=$("auth-email"),authPass=$("auth-pass"),authError=$("auth-error"),authSubmit=$("auth-submit"),authHint=$("auth-hint"),authTitle=$("auth-title"),fieldEmail=$("field-email"),authTabs=document.querySelectorAll(".auth-tab"),authClose=$("auth-close");
 const chatScroll=$("chat-scroll"),chatMessagesEl=$("chat-messages"),chatInput=$("chat-input"),chatSendBtn=$("chat-send"),chatMuteNote=$("chat-mute-note"),chatBadge=$("chat-badge"),chatCount=$("chat-count"),chatStatusEl=$("chat-status"),chatStatusText=$("chat-status-text"),chatNewPill=$("chat-new-pill"),chatHint=$("chat-hint"),toastEl=$("toast");
 const accountBtn=$("account-btn"),accountAvatar=$("account-avatar"),accountName=$("account-name");
-const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn");
+const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn"),mediaPanelBtn=$("media-panel-btn");
 const statsNick=$("stats-nick"),statsVisits=$("stats-visits"),statsTotal=$("stats-total"),statsSession=$("stats-session"),statsStatus=$("stats-status"),statsDot=$("stats-dot"),mcNick=$("mc-nick"),mcSave=$("mc-save");
 const chatOpenBtn=$("chat-open-btn"),chatClose=$("chat-close");
 const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin-mode-note"),adminUsersTable=$("admin-users-table"),adminUsersCount=$("admin-users-count"),adminUsersUpdated=$("admin-users-updated"),adminUserSearch=$("admin-user-search"),adminLogEl=$("admin-log"),adminClose=$("admin-close");
+const mediaWho=$("media-who"),mediaOwn=$("media-own"),mediaOwnInfo=$("media-own-info"),mediaDeleteOwn=$("media-delete-own"),mediaFormTitle=$("media-form-title"),medError=$("med-error");
 const announceBar=$("announce-bar"),announceText=$("announce-text");
 
 /* ============ УТИЛИТЫ ============ */
@@ -879,20 +955,20 @@ function showToast(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.class
 async function hashPass(nick,pass){const data=new TextEncoder().encode("sv1:"+String(nick).toLowerCase()+":"+pass);try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",data);return"s:"+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}}catch(e){}let h=0x811c9dc5;for(const b of data){h^=b;h=Math.imul(h,0x01000193)>>>0}return"f:"+h.toString(16)}
 function downloadJson(filename,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
-/* ============ КАТАЛОГ КОНФИГОВ ============ */
+/* ============ КАТАЛОГ ============ */
 const TYPE_LABEL={pvp:"PvP-конфиг",fps:"FPS-конфиг",server:"Под сервер",visual:"Визуальный"};
 const PERF_LABEL={low:"Низкая",medium:"Средняя",high:"Высокая"};
 const PERF_WEIGHT={low:1,medium:2,high:3};
 const SEED_CONFIGS=[
-  {id:"shark-pvp-config",name:"Shark PvP Config 1.21",type:"pvp",perf:"low",version:"1.21",client:"Vanilla / Sodium",extra:"12 файлов",price:299,funpayUrl:"https://funpay.com/",c1:"#0e7490",c2:"#1e3a8a",image:"",desc:"Тайминги, профиль CPS, бинды и чувствительность под арену-PvP. Собрано и протестировано на 1.21."},
-  {id:"shark-fps-boost",name:"FPS Boost Ultra",type:"fps",perf:"low",version:"1.16–1.21",client:"Sodium / Iris",extra:"8 файлов",price:199,funpayUrl:"https://funpay.com/",c1:"#0d9488",c2:"#0f766e",image:"",desc:"Оптимальные настройки графики и чанков: +40–70% FPS на слабых ПК без потери видимости врагов."},
-  {id:"shark-grief-server",name:"Конфиг под mc.SharkGrief.pw",type:"server",perf:"medium",version:"1.21",client:"Vanilla",extra:"15 файлов",price:349,funpayUrl:"https://funpay.com/",c1:"#0891b2",c2:"#164e63",image:"",desc:"Готовый комплект под наш сервер: совместимые с анти-читом настройки, хотбар и макросы без нарушения правил."},
-  {id:"shark-visual-clear",name:"Visual Clear Config",type:"visual",perf:"medium",version:"1.21",client:"Iris",extra:"10 файлов",price:249,funpayUrl:"https://funpay.com/",c1:"#155e75",c2:"#312e81",image:"",desc:"Чистая картинка для PvP: прозрачная листва, ровный свет и аккуратные хитбоксы без шейдерной тяжести."}
+  {id:"shark-pvp-config",name:"Shark PvP Config 1.21",type:"pvp",perf:"low",version:"1.21",client:"Vanilla / Sodium",extra:"12 файлов",price:299,funpayUrl:"https://funpay.com/",c1:"#0e7490",c2:"#1e3a8a",image:"",ownerId:"",ownerNick:"",desc:"Тайминги, профиль CPS, бинды и чувствительность под арену-PvP. Собрано и протестировано на 1.21."},
+  {id:"shark-fps-boost",name:"FPS Boost Ultra",type:"fps",perf:"low",version:"1.16–1.21",client:"Sodium / Iris",extra:"8 файлов",price:199,funpayUrl:"https://funpay.com/",c1:"#0d9488",c2:"#0f766e",image:"",ownerId:"",ownerNick:"",desc:"Оптимальные настройки графики и чанков: +40–70% FPS на слабых ПК без потери видимости врагов."},
+  {id:"shark-grief-server",name:"Конфиг под mc.SharkGrief.pw",type:"server",perf:"medium",version:"1.21",client:"Vanilla",extra:"15 файлов",price:349,funpayUrl:"https://funpay.com/",c1:"#0891b2",c2:"#164e63",image:"",ownerId:"",ownerNick:"",desc:"Готовый комплект под наш сервер: совместимые с анти-читом настройки, хотбар и макросы без нарушения правил."},
+  {id:"shark-visual-clear",name:"Visual Clear Config",type:"visual",perf:"medium",version:"1.21",client:"Iris",extra:"10 файлов",price:249,funpayUrl:"https://funpay.com/",c1:"#155e75",c2:"#312e81",image:"",ownerId:"",ownerNick:"",desc:"Чистая картинка для PvP: прозрачная листва, ровный свет и аккуратные хитбоксы без шейдерной тяжести."}
 ];
 let catalog=[];
 const state={view:"home",type:"all",perf:"all",favOnly:false,query:"",sort:"default"};
-function normCatItem(r){return{id:r.id,name:r.name||"",type:r.type||"pvp",perf:r.perf||"medium",version:r.version||"",client:r.client||"",extra:r.extra||"",price:Number(r.price)||0,funpayUrl:r.funpay_url||r.funpayUrl||"",c1:r.c1||"#0891b2",c2:r.c2||"#2563eb",image:r.image_url||r.image||"",desc:r.descr||r.desc||""}}
-function catToRow(i){return{id:i.id,name:i.name,type:i.type,perf:i.perf,version:i.version||"",client:i.client||"",extra:i.extra||"",price:Number(i.price)||0,descr:i.desc||"",funpay_url:i.funpayUrl||"",c1:i.c1||"#0891b2",c2:i.c2||"#2563eb",image_url:i.image||"",updated_at:new Date().toISOString()}}
+function normCatItem(r){return{id:r.id,name:r.name||"",type:r.type||"pvp",perf:r.perf||"medium",version:r.version||"",client:r.client||"",extra:r.extra||"",price:Number(r.price)||0,funpayUrl:r.funpay_url||r.funpayUrl||"",c1:r.c1||"#0891b2",c2:r.c2||"#2563eb",image:r.image_url||r.image||"",ownerId:r.owner_id||r.ownerId||"",ownerNick:r.owner_nick||r.ownerNick||"",desc:r.descr||r.desc||""}}
+function catToRow(i){return{id:i.id,name:i.name,type:i.type,perf:i.perf,version:i.version||"",client:i.client||"",extra:i.extra||"",price:Number(i.price)||0,descr:i.desc||"",funpay_url:i.funpayUrl||"",c1:i.c1||"#0891b2",c2:i.c2||"#2563eb",image_url:i.image||"",owner_id:i.ownerId||"",owner_nick:i.ownerNick||"",updated_at:new Date().toISOString()}}
 function saveCatalogLocal(){safeSet(CATALOG_KEY,JSON.stringify(catalog))}
 function loadCatalogLocal(){try{const raw=JSON.parse(safeGet(CATALOG_KEY)||"null");if(Array.isArray(raw)&&raw.length){catalog=raw.map(normCatItem);return true}}catch(e){}return false}
 async function loadCatalog(){
@@ -905,8 +981,7 @@ async function loadCatalog(){
   }
   if(list){catalog=list.map(normCatItem);saveCatalogLocal()}
   else{
-    if(!loadCatalogLocal()&&!safeGet(SEED_KEY+"_local")){catalog=SEED_CONFIGS.map(x=>Object.assign({},x));saveCatalogLocal();safeSet(SEED_KEY+"_local","1")}
-    else if(!catalog.length){catalog=SEED_CONFIGS.map(x=>Object.assign({},x));saveCatalogLocal()}
+    if(!loadCatalogLocal()){catalog=SEED_CONFIGS.map(x=>Object.assign({},x));saveCatalogLocal()}
   }
   const st=$("stat-total");if(st)st.textContent=catalog.length;
   if(state.view==="catalog")renderCatalog();
@@ -924,7 +999,7 @@ function normalizeSettings(){if(typeof settings.autoMute!=="boolean")settings.au
 function loadSettingsLocal(){try{const raw=JSON.parse(safeGet(SETTINGS_KEY)||"null");if(raw&&typeof raw==="object")settings=Object.assign({},settings,raw)}catch(e){}normalizeSettings();saveSettingsLocal()}
 function saveSettingsLocal(){safeSet(SETTINGS_KEY,JSON.stringify(settings))}
 async function loadRemoteSettings(){if(!sb||!remoteSettings)return;try{const{data}=await sb.from("sv_settings").select("*").eq("id",1).maybeSingle();if(data){settings.autoMute=!!data.auto_mute;settings.muteMinutes=Number(data.mute_minutes)||15;settings.slowMode=Number(data.slow_mode)||0;settings.chatLocked=!!data.chat_locked;settings.announcement=String(data.announcement||"");normalizeSettings();saveSettingsLocal()}}catch(e){}updateChatHint();updateAnnouncement()}
-function updateChatHint(){if(!chatHint)return;const parts=[];if(settings.autoMute)parts.push(`ссылки → мут ${settings.muteMinutes} мин.`);if(settings.slowMode>0)parts.push(`слоу-режим ${settings.slowMode} с.`);if(settings.chatLocked)parts.push("чат закрыт администрацией");chatHint.textContent=parts.length?"Правила: "+parts.join(" "):"Правила чата сейчас мягкие. Не злоупотребляйте."}
+function updateChatHint(){if(!chatHint)return;const parts=[];if(settings.autoMute)parts.push(`ссылки → мут ${settings.muteMinutes} мин.`);if(settings.slowMode>0)parts.push(`слоу-режим ${settings.slowMode} с.`);if(settings.chatLocked)parts.push("чат закрыт администрацией");parts.push("медиа: только ссылки funpay.com");chatHint.textContent="Правила: "+parts.join(" ")}
 function updateAnnouncement(){const t=(settings.announcement||"").trim();announceText.textContent=t;announceBar.hidden=!t}
 let modlog=[];
 function loadModlogLocal(){try{const raw=JSON.parse(safeGet(MODLOG_KEY)||"[]");if(Array.isArray(raw))modlog=raw}catch(e){modlog=[]}}
@@ -941,10 +1016,11 @@ function saveUsersLocal(){safeSet(USERS_KEY,JSON.stringify(users))}
 function loadSessionLocal(){try{const raw=JSON.parse(safeGet(SESSION_KEY)||"null");if(raw&&raw.nick){session=raw;account=users.find(u=>u.nick.toLowerCase()===raw.nick.toLowerCase())||null;if(account)ensureUserDefaults(account)}}catch(e){session=null;account=null}}
 function saveSession(){if(account){session={nick:account.nick,id:account.id};safeSet(SESSION_KEY,JSON.stringify(session))}else{session=null;safeRemove(SESSION_KEY)}}
 function isBanned(u){return u&&u.bannedUntil&&u.bannedUntil>Date.now()}
+function roleLabel(r){return r==="admin"?"Админ":r==="media"?"Медиа":"Игрок"}
 function setRemoteFlag(t,v){if(t==="messages")remoteChat=v;else if(t==="sv_users")remoteUsers=v;else if(t==="sv_settings")remoteSettings=v;else if(t==="sv_modlog")remoteModlog=v;else if(t==="sv_catalog")remoteCatalog=v}
 async function probeReadonly(){if(!sb){remoteUsers=remoteChat=remoteSettings=remoteModlog=remoteCatalog=false;return}await Promise.all(["messages","sv_users","sv_settings","sv_modlog","sv_catalog"].map(async n=>{try{const{error}=await sb.from(n).select("id").limit(1);setRemoteFlag(n,!error)}catch(e){setRemoteFlag(n,false)}}))}
 async function migrateLocalUsers(){if(!remoteUsers||safeGet(MIGRATED_KEY))return;for(const u of users.slice()){ensureUserDefaults(u);const ph=u.passHash||await hashPass(u.nick,u.pass||"");try{await sb.from("sv_users").upsert(userToRow(Object.assign({},u,{passHash:ph})),{onConflict:"nick_lower",ignoreDuplicates:true})}catch(e){}}safeSet(MIGRATED_KEY,"1")}
-function rebindAccount(lt){if(!session&&!account)return;const nick=account?account.nick:(session&&session.nick);const id=account?account.id:(session&&session.id);let fresh=users.find(u=>u.id===id)||users.find(u=>nick&&u.nick.toLowerCase()===nick.toLowerCase());if(!fresh){if(account){account=null;session=null;saveSession();stopStatsTimer();updateAccountUI();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);showToast("Аккаунт был удалён администратором")}return}if(lt&&fresh.id===lt.id){fresh.totalSeconds=Math.max(fresh.totalSeconds,lt.total);fresh.visits=Math.max(fresh.visits,lt.visits)}const was=!!account;account=fresh;if(was)saveSession()}
+function rebindAccount(lt){if(!session&&!account)return;const nick=account?account.nick:(session&&session.nick);const id=account?account.id:(session&&session.id);let fresh=users.find(u=>u.id===id)||users.find(u=>nick&&u.nick.toLowerCase()===nick.toLowerCase());if(!fresh){if(account){account=null;session=null;saveSession();stopStatsTimer();updateAccountUI();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(mediaBackdrop);showToast("Аккаунт был удалён администратором")}return}if(lt&&fresh.id===lt.id){fresh.totalSeconds=Math.max(fresh.totalSeconds,lt.total);fresh.visits=Math.max(fresh.visits,lt.visits)}const was=!!account;account=fresh;if(was)saveSession()}
 async function refreshUsers(){if(!remoteUsers){renderAdminOverview();renderAdminUsers();return}commitSession();const lt=account?{id:account.id,total:account.totalSeconds,visits:account.visits}:null;try{const{data,error}=await sb.from("sv_users").select("*").order("created_at",{ascending:true});if(error)throw error;users=(data||[]).map(rowToUser);if(users.length&&!users.some(u=>u.role==="admin")){users[0].role="admin";try{await sb.from("sv_users").update({role:"admin"}).eq("id",users[0].id)}catch(e){}}rebindAccount(lt);saveUsersLocal()}catch(e){console.warn("refreshUsers:",e)}renderAdminOverview();renderAdminUsers();updateAccountUI();if(account)renderProfile();if(adminUsersUpdated)adminUsersUpdated.textContent="обновлено "+fmtTime(new Date().toISOString())}
 async function updateUserRemote(u,fields){if(remoteUsers&&u&&u.id){try{await sb.from("sv_users").update(fields).eq("id",u.id)}catch(e){console.warn("updateUser:",e)}}saveUsersLocal()}
 async function applyRemoteConnection(){if(remoteUsers){await migrateLocalUsers();await refreshUsers()}if(remoteSettings)await loadRemoteSettings();if(remoteModlog)await refreshModlog();if(remoteCatalog)await loadCatalog();if(remoteChat)await connectChat();renderAdminOverview();renderAdminUsers();updateAccountUI();updateStats();updateChatHint();updateAnnouncement()}
@@ -970,7 +1046,7 @@ if(heroArt){const svg=heroArt.querySelector("svg");heroArt.addEventListener("mou
 let adminTimer=null;
 function openBackdrop(el){el.classList.add("is-open");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function closeBackdrop(el){el.classList.remove("is-open");el.setAttribute("aria-hidden","true");if(el===adminBackdrop&&adminTimer){clearInterval(adminTimer);adminTimer=null}if(!document.querySelector(".modal-backdrop.is-open"))document.body.style.overflow=""}
-[modalBackdrop,authBackdrop,profileBackdrop,chatBackdrop,adminBackdrop].forEach(b=>b.addEventListener("click",e=>{if(e.target===b)closeBackdrop(b)}));
+[modalBackdrop,authBackdrop,profileBackdrop,chatBackdrop,adminBackdrop,mediaBackdrop].forEach(b=>b.addEventListener("click",e=>{if(e.target===b)closeBackdrop(b)}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop.is-open").forEach(b=>closeBackdrop(b))});
 
 /* ============ КАТАЛОГ: РЕНДЕР ============ */
@@ -980,7 +1056,7 @@ function getItemImage(item){return item.image||makePlaceholder(item.c1,item.c2,i
 function perfBars(p){return`<span class="perf-bars" data-perf="${p}" title="Нагрузка на ПК: ${PERF_LABEL[p]||p}"><i></i><i></i><i></i></span>`}
 function cardHTML(item){const fav=favorites.has(item.id);return`<article class="card" data-id="${item.id}">
   <div class="card-media" data-open-item="${item.id}"><img src="${getItemImage(item)}" alt="${escapeHtml(item.name)}" loading="lazy">
-    <div class="badges"><span class="badge badge-type">${TYPE_LABEL[item.type]||item.type}</span><span class="badge badge-price">${fmtPrice(item.price)}</span></div>
+    <div class="badges"><span class="badge badge-type">${TYPE_LABEL[item.type]||item.type}</span><span class="badge badge-price">${fmtPrice(item.price)}</span>${item.ownerNick?`<span class="badge badge-media">Медиа: ${escapeHtml(item.ownerNick)}</span>`:""}</div>
     <button class="fav-btn ${fav?"is-fav":""}" type="button" data-fav="${item.id}" aria-label="В избранное" aria-pressed="${fav}"><svg viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-8.4C.8 9.4 2.6 5.5 6.2 5.1 8.3 4.9 10 6 12 8c2-2 3.7-3.1 5.8-2.9 3.6.4 5.4 4.3 3.7 7.5C19 16.4 12 21 12 21z"/></svg></button></div>
   <div class="card-body"><div class="card-title-row"><h3>${escapeHtml(item.name)}</h3>${perfBars(item.perf)}</div>
     <div class="card-meta"><span>${escapeHtml(item.version||"—")}</span><span>${escapeHtml(item.client||"—")}</span><span>${escapeHtml(item.extra||"—")}</span></div>
@@ -1000,7 +1076,7 @@ sortSelect.addEventListener("change",()=>{state.sort=sortSelect.value;renderCata
 
 /* ============ МОДАЛКА КОНФИГА ============ */
 function openModal(item){const fav=favorites.has(item.id);modalImg.src=getItemImage(item);modalImg.alt=item.name;modalTitle.textContent=item.name;
-  modalTags.innerHTML=`<span class="modal-tag">${TYPE_LABEL[item.type]||item.type}</span><span class="modal-tag tag-price">${fmtPrice(item.price)}</span><span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]||item.perf}</span><span class="modal-tag">${escapeHtml(item.version||"—")}</span><span class="modal-tag">${escapeHtml(item.client||"—")}</span><span class="modal-tag">${escapeHtml(item.extra||"—")}</span>`;
+  modalTags.innerHTML=`<span class="modal-tag">${TYPE_LABEL[item.type]||item.type}</span><span class="modal-tag tag-price">${fmtPrice(item.price)}</span><span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]||item.perf}</span><span class="modal-tag">${escapeHtml(item.version||"—")}</span><span class="modal-tag">${escapeHtml(item.client||"—")}</span><span class="modal-tag">${escapeHtml(item.extra||"—")}</span>${item.ownerNick?`<span class="modal-tag" style="color:var(--violet);border-color:rgba(139,92,246,.5)">Автор: ${escapeHtml(item.ownerNick)} (медиа)</span>`:""}`;
   modalDesc.textContent=item.desc;
   modalNote.innerHTML=`Оплата и получение товара — <b>FunPay</b>. После покупки приходит архив с конфигом и инструкция по установке.`;
   modalFav.dataset.itemId=item.id;modalFav.textContent=fav?"Убрать из избранного":"В избранное";
@@ -1076,12 +1152,76 @@ window.addEventListener("beforeunload",()=>{if(!account)return;commitSession();s
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")pushStats()});
 
 /* ============ ПРОФИЛЬ ============ */
-function renderProfile(){if(!account)return;profileAvatar.textContent=account.nick.slice(0,1).toUpperCase();profileNick.textContent=account.nick;profileRole.textContent=account.role==="admin"?"Админ":"Игрок";profileRole.classList.toggle("role-admin",account.role==="admin");profileDate.textContent=new Date(account.createdAt).toLocaleDateString("ru-RU");profileSub.textContent=account.role==="admin"?"Администратор":(account.premium?"Premium ★":"Бесплатный доступ");statsNick.textContent=account.mcNick||account.nick;statsVisits.textContent=account.visits||0;mcNick.value=account.mcNick||"";applyBannerTheme(account.bannerTheme||0);adminPanelBtn.hidden=account.role!=="admin";updateStats()}
+function renderProfile(){if(!account)return;profileAvatar.textContent=account.nick.slice(0,1).toUpperCase();profileNick.textContent=account.nick;profileRole.textContent=roleLabel(account.role);profileRole.classList.toggle("role-admin",account.role==="admin");profileRole.classList.toggle("role-media",account.role==="media");profileDate.textContent=new Date(account.createdAt).toLocaleDateString("ru-RU");profileSub.textContent=account.role==="admin"?"Администратор":(account.premium?"Premium ★":"Бесплатный доступ");statsNick.textContent=account.mcNick||account.nick;statsVisits.textContent=account.visits||0;mcNick.value=account.mcNick||"";applyBannerTheme(account.bannerTheme||0);adminPanelBtn.hidden=account.role!=="admin";mediaPanelBtn.hidden=account.role!=="media";updateStats()}
 function openProfile(){if(!account){openAuth();return}renderProfile();openBackdrop(profileBackdrop)}
 $("profile-close").addEventListener("click",()=>closeBackdrop(profileBackdrop));
 $("profile-theme-btn").addEventListener("click",()=>{if(!account)return;account.bannerTheme=((account.bannerTheme||0)+1)%3;applyBannerTheme(account.bannerTheme);updateUserRemote(account,{banner_theme:account.bannerTheme});showToast("Оформление изменено")});
 mcSave.addEventListener("click",()=>{if(!account)return;const n=mcNick.value.trim().slice(0,16);account.mcNick=n;updateUserRemote(account,{mc_nick:n});statsNick.textContent=n||account.nick;showToast(n?"Ник Minecraft сохранён":"Ник Minecraft очищен")});
-logoutBtn.addEventListener("click",async()=>{if(!confirm("Выйти из аккаунта?"))return;await pushStats();stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);updateAccountUI();showToast("Вы вышли из аккаунта")});
+logoutBtn.addEventListener("click",async()=>{if(!confirm("Выйти из аккаунта?"))return;await pushStats();stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(mediaBackdrop);updateAccountUI();showToast("Вы вышли из аккаунта")});
+
+/* ============ МЕДИА-ПАНЕЛЬ ============ */
+const medF={name:$("med-f-name"),type:$("med-f-type"),perf:$("med-f-perf"),price:$("med-f-price"),funpay:$("med-f-funpay"),version:$("med-f-version"),client:$("med-f-client"),extra:$("med-f-extra"),img:$("med-f-img"),c1:$("med-f-c1"),c2:$("med-f-c2"),desc:$("med-f-desc")};
+let medEditId=null;
+function mediaOwnConfig(){ return account ? catalog.find(i=>i.ownerId===account.id) || null : null; }
+function openMedia(){
+  if(!account||account.role!=="media"){showToast("Медиа-панель доступна только роли «Медиа»");return}
+  mediaWho.textContent=account.nick;
+  medError.textContent="";
+  const own=mediaOwnConfig();
+  medEditId=own?own.id:null;
+  mediaFormTitle.textContent=own?("Редактирование: "+own.name):"Добавить мой конфиг";
+  if(own){
+    mediaOwn.hidden=false;
+    mediaOwnInfo.innerHTML=`Ваш конфиг в витрине: <b>${escapeHtml(own.name)}</b> · ${fmtPrice(own.price)}`;
+  }else{
+    mediaOwn.hidden=true;mediaOwnInfo.textContent="";
+  }
+  medF.name.value=own?own.name:"";medF.type.value=own?own.type:"pvp";medF.perf.value=own?own.perf:"low";
+  medF.price.value=own?own.price:0;medF.funpay.value=own?own.funpayUrl:"";medF.version.value=own?(own.version||""):"";
+  medF.client.value=own?(own.client||""):"";medF.extra.value=own?(own.extra||""):"";medF.img.value=own?(own.image||""):"";
+  medF.c1.value=own&&own.c1?own.c1:"#8b5cf6";medF.c2.value=own&&own.c2?own.c2:"#6d28d9";medF.desc.value=own?own.desc:"";
+  openBackdrop(mediaBackdrop);
+}
+mediaPanelBtn.addEventListener("click",()=>{closeBackdrop(profileBackdrop);openMedia()});
+$("media-close").addEventListener("click",()=>closeBackdrop(mediaBackdrop));
+$("med-save").addEventListener("click",async()=>{
+  if(!account||account.role!=="media")return;
+  medError.textContent="";
+  const name=medF.name.value.trim(),url=medF.funpay.value.trim();
+  const price=Math.round(Number(medF.price.value)||0);
+  if(name.length<2){medError.textContent="Укажите название конфига";return}
+  if(!url){medError.textContent="Укажите ссылку на лот FunPay";return}
+  if(!isFunpayUrl(url)){medError.textContent="Разрешены только ссылки FunPay (https://funpay.com/…)";return}
+  if(price<0||price>MEDIA_MAX_PRICE){medError.textContent=`Цена для медиа: от 0 до ${MEDIA_MAX_PRICE} ₽`;return}
+  const existingOther=catalog.find(i=>i.ownerId===account.id&&i.id!==medEditId);
+  if(existingOther){medError.textContent="У медиа может быть только один конфиг — сначала удалите текущий";return}
+  const item={
+    id:medEditId||(name.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"-").replace(/^-|-$/g,"")+"-"+uid().slice(0,4)),
+    name,type:medF.type.value,perf:medF.perf.value,version:medF.version.value.trim(),client:medF.client.value.trim(),
+    extra:medF.extra.value.trim(),price,funpayUrl:url,c1:medF.c1.value,c2:medF.c2.value,image:medF.img.value.trim(),
+    ownerId:account.id,ownerNick:account.nick,desc:medF.desc.value.trim()
+  };
+  const idx=catalog.findIndex(x=>x.id===item.id);
+  if(idx>=0)catalog[idx]=item;else catalog.push(item);
+  saveCatalogLocal();
+  if(remoteCatalog){try{await sb.from("sv_catalog").upsert(catToRow(item))}catch(e){medError.textContent="Ошибка сохранения на сервере: "+(e.message||"");return}}
+  renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;
+  addModlog(`Медиа ${account.nick}: сохранён конфиг «${name}» (${fmtPrice(price)})`);
+  showToast("Конфиг сохранён и виден в каталоге");
+  openMedia();
+});
+mediaDeleteOwn.addEventListener("click",async()=>{
+  if(!account||account.role!=="media")return;
+  const own=mediaOwnConfig();
+  if(!own){showToast("У вас нет конфига");return}
+  if(!confirm(`Удалить ваш конфиг «${own.name}» из витрины?`))return;
+  catalog=catalog.filter(x=>x.id!==own.id);saveCatalogLocal();
+  if(remoteCatalog){try{await sb.from("sv_catalog").delete().eq("id",own.id)}catch(e){showToast("Ошибка удаления");return}}
+  renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;
+  addModlog(`Медиа ${account.nick}: удалил свой конфиг «${own.name}»`);
+  showToast("Ваш конфиг удалён");
+  openMedia();
+});
 
 /* ============ ЧАТ ============ */
 let chatMessages=[],chatUnread=0,chatInitialized=false,chatConnected=false,chatLive=false,chatChannel=null,chatChannelClosing=false,chatPollTimer=null,chatReconnectTimer=null,reconnectAttempts=0,lastMsgId=0,lastPollAt=0,pollTick=0,pendingSeq=0,newWhileUp=0,muteUITimer=null,lastSentAt=0;
@@ -1094,6 +1234,7 @@ function setChatStatus(s,l){if(!chatStatusEl)return;chatStatusEl.dataset.state=s
 function isChatOpen(){return chatBackdrop.classList.contains("is-open")}
 function nearBottom(){return chatScroll.scrollHeight-chatScroll.scrollTop-chatScroll.clientHeight<90}
 function scrollChatToBottom(){chatScroll.scrollTop=chatScroll.scrollHeight}
+function authorRole(m){const u=users.find(x=>x.nick.toLowerCase()===String(m.nick||"").toLowerCase());return u?u.role:(m.isAdmin?"admin":"player")}
 function addServerMessage(msg){if(isSetupTest(msg))return false;if(seenIds.has(msg.id))return false;seenIds.add(msg.id);const n=Number(msg.id);if(!isNaN(n)&&n>lastMsgId)lastMsgId=n;const pi=chatMessages.findIndex(x=>x.pending&&!x.isSystem&&x.nick===msg.nick&&x.text===msg.text);const wasNear=nearBottom();if(pi>=0){chatMessages[pi]=msg}else{chatMessages.push(msg);if(chatMessages.length>200)chatMessages=chatMessages.slice(-200);const self=account&&msg.nick.toLowerCase()===account.nick.toLowerCase();if(!isChatOpen()&&!msg.isSystem&&!self){chatUnread++;updateChatBadge()}if(isChatOpen()&&!wasNear&&!self){newWhileUp++;updateNewPill()}}renderChat(false);return true}
 async function pollChat(){if(!remoteChat||!sb)return;try{let q=sb.from("messages").select("*").order("id",{ascending:true}).limit(100);if(lastMsgId>0)q=q.gt("id",lastMsgId);const{data,error}=await q;if(!error&&data)data.forEach(r=>addServerMessage(normalizeRow(r)))}catch(e){}}
 function removeChatChannel(){if(chatChannel){chatChannelClosing=true;try{sb.removeChannel(chatChannel)}catch(e){}chatChannel=null;setTimeout(()=>{chatChannelClosing=false},600)}}
@@ -1102,18 +1243,21 @@ async function connectChat(){if(chatConnected||!sb||!remoteChat)return;try{const
 function initChat(){if(chatInitialized)return;chatInitialized=true;loadLocalChat();renderChat(true);setChatStatus("local","Локально");connectChat()}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&remoteChat)pollChat()});
 function renderMessageHTML(m){const self=account&&m.nick&&m.nick.toLowerCase()===account.nick.toLowerCase()&&!m.isSystem;const cls=["chat-msg"];if(self)cls.push("is-self");if(m.isAdmin)cls.push("is-admin");if(m.isSystem)cls.push("is-system");if(m.pending&&!m.failed)cls.push("is-pending");if(m.failed)cls.push("is-failed");
+  const aRole=m.isAdmin?"admin":authorRole(m);
+  if(aRole==="media"&&!m.isSystem)cls.push("is-media-msg");
   const canDel=account&&account.role==="admin"&&!m.pending;
   const del=canDel?`<button class="msg-del" data-delmsg="${m.id}" title="Удалить сообщение у всех">✕</button>`:"";
   if(m.isSystem){return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-text"><span class="chat-msg-time">${fmtTime(m.createdAt)}</span>${escapeHtml(m.text)}</div></div>`}
   let st="";if(m.pending&&!m.failed)st=`<div class="chat-msg-state">Отправляется…</div>`;if(m.failed)st=`<div class="chat-msg-state">Не отправлено <button class="chat-retry" type="button" data-retry="${m.id}">Повторить</button></div>`;
-  return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-head"><b>${escapeHtml(m.nick)}</b>${m.isAdmin?'<span class="chat-role">Админ</span>':""}<span class="chat-msg-time">${fmtTime(m.createdAt)}</span></div><div class="chat-msg-text">${escapeHtml(m.text)}</div>${st}</div>`}
+  const pill=m.isAdmin?'<span class="chat-role">Админ</span>':(aRole==="media"?'<span class="chat-role is-media">Медиа</span>':"");
+  return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-head"><b>${escapeHtml(m.nick)}</b>${pill}<span class="chat-msg-time">${fmtTime(m.createdAt)}</span></div><div class="chat-msg-text">${escapeHtml(m.text)}</div>${st}</div>`}
 function renderChat(forceBottom){if(!chatMessagesEl)return;const wasNear=nearBottom();if(!chatMessages.length){chatMessagesEl.innerHTML=`<div class="chat-empty">Пока нет сообщений. Будьте первым!</div>`;chatCount.textContent="";updateChatBadge();return}chatMessagesEl.innerHTML=chatMessages.map(renderMessageHTML).join("");chatCount.textContent=chatMessages.length+" "+plural(chatMessages.length,["сообщение","сообщения","сообщений"]);if(forceBottom||wasNear){scrollChatToBottom();newWhileUp=0;updateNewPill()}updateChatBadge()}
 function updateNewPill(){if(!chatNewPill)return;if(newWhileUp>0&&isChatOpen()){chatNewPill.hidden=false;chatNewPill.textContent=`↓ Новые сообщения (${newWhileUp})`}else chatNewPill.hidden=true}
 chatNewPill.addEventListener("click",()=>{newWhileUp=0;updateNewPill();scrollChatToBottom()});
 chatScroll.addEventListener("scroll",()=>{if(nearBottom()){newWhileUp=0;updateNewPill()}});
 function updateChatBadge(){if(chatUnread>0){chatBadge.textContent=chatUnread>99?"99+":String(chatUnread);chatBadge.hidden=false}else chatBadge.hidden=true}
-async function refreshSelfMute(){if(!account||!remoteUsers)return;try{const{data}=await sb.from("sv_users").select("muted_until,role,banned_until,premium").eq("id",account.id).maybeSingle();if(data){account.mutedUntil=Number(data.muted_until)||0;account.bannedUntil=Number(data.banned_until)||0;account.premium=!!data.premium;if(data.role&&data.role!==account.role){account.role=data.role;renderProfile();showToast(data.role==="admin"?"Вам выдана роль админа":"Роль админа снята")}if(isBanned(account)){forceLogoutBanned();return}updateMuteNote();renderProfile()}}catch(e){}}
-function forceLogoutBanned(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(chatBackdrop);updateAccountUI();showToast("Ваш аккаунт заблокирован администрацией")}
+async function refreshSelfMute(){if(!account||!remoteUsers)return;try{const{data}=await sb.from("sv_users").select("muted_until,role,banned_until,premium").eq("id",account.id).maybeSingle();if(data){account.mutedUntil=Number(data.muted_until)||0;account.bannedUntil=Number(data.banned_until)||0;account.premium=!!data.premium;if(data.role&&data.role!==account.role){account.role=data.role;renderProfile();showToast(data.role==="admin"?"Вам выдана роль админа":data.role==="media"?"Вам выдана роль медиа":"Роль изменена администратором")}if(isBanned(account)){forceLogoutBanned();return}updateMuteNote();renderProfile()}}catch(e){}}
+function forceLogoutBanned(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(chatBackdrop);closeBackdrop(mediaBackdrop);updateAccountUI();showToast("Ваш аккаунт заблокирован администрацией")}
 function updateMuteNote(){if(!chatMuteNote)return;clearTimeout(muteUITimer);
   if(!account){chatMuteNote.hidden=false;chatMuteNote.className="chat-mute-note is-info";chatMuteNote.textContent="Войдите, чтобы отправлять сообщения";chatInput.disabled=true;chatSendBtn.disabled=true;return}
   if(isBanned(account)){chatMuteNote.hidden=false;chatMuteNote.className="chat-mute-note is-danger";chatMuteNote.textContent="Вы заблокированы "+(account.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(account.bannedUntil));chatInput.disabled=true;chatSendBtn.disabled=true;return}
@@ -1131,7 +1275,19 @@ async function sendChat(){const text=chatInput.value.trim();if(!text)return;if(!
   if(settings.chatLocked&&account.role!=="admin"){showToast("Чат закрыт администрацией");return}
   if(remoteUsers)await refreshSelfMute();
   if(account.mutedUntil&&account.mutedUntil>Date.now()){showToast(`Вы в муте ещё ${Math.ceil((account.mutedUntil-Date.now())/60000)} мин.`);updateMuteNote();return}
-  if(settings.autoMute&&account.role!=="admin"&&/(https?:\/\/|www\.)/i.test(text)){account.mutedUntil=Date.now()+settings.muteMinutes*60000;updateUserRemote(account,{muted_until:account.mutedUntil});addModlog(`Автомут ${account.nick} за ссылку на ${settings.muteMinutes} мин.`);showToast("Автомут за ссылку!");chatInput.value="";updateMuteNote();return}
+  if(settings.autoMute&&account.role!=="admin"){
+    const urls=extractUrls(text);
+    if(urls.length){
+      const bad=account.role==="media"?urls.some(u=>!isFunpayUrl(u)):true;
+      if(bad){
+        account.mutedUntil=Date.now()+settings.muteMinutes*60000;
+        updateUserRemote(account,{muted_until:account.mutedUntil});
+        addModlog(`Автомут ${account.nick} за стороннюю ссылку на ${settings.muteMinutes} мин.`);
+        showToast(account.role==="media"?"Медиа можно только ссылки funpay.com — автомут!":"Автомут за ссылку!");
+        chatInput.value="";updateMuteNote();return;
+      }
+    }
+  }
   const now=Date.now();
   if(settings.slowMode>0&&account.role!=="admin"&&now-lastSentAt<settings.slowMode*1000){showToast(`Слоу-режим: подождите ${Math.ceil((settings.slowMode*1000-(now-lastSentAt))/1000)} с.`);return}
   chatInput.value="";lastSentAt=now;
@@ -1148,30 +1304,31 @@ chatMessagesEl.addEventListener("click",async e=>{
     chatMessages=chatMessages.filter(x=>x.id!==id);renderChat(false);addModlog(`Удалено сообщение #${id}`);showToast("Сообщение удалено у всех")}});
 
 /* ============ АДМИН-ПАНЕЛЬ ============ */
-function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==="admin").length,tm=users.filter(u=>u.mutedUntil&&u.mutedUntil>Date.now()).length,tb=users.filter(u=>isBanned(u)).length,ts=users.reduce((s,u)=>s+(u.totalSeconds||0),0);
-  adminStats.innerHTML=`<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов в витрине</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений в чате</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
+function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==="admin").length,tm=users.filter(u=>u.mutedUntil&&u.mutedUntil>Date.now()).length,tb=users.filter(u=>isBanned(u)).length,tmed=users.filter(u=>u.role==="media").length,ts=users.reduce((s,u)=>s+(u.totalSeconds||0),0);
+  adminStats.innerHTML=`<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>Медиа</span><b>${tmed}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
   if(remoteChat&&sb){sb.from("messages").select("id",{count:"exact",head:true}).then(({count})=>{const el=$("admin-stat-msgs");if(el&&typeof count==="number")el.textContent=count}).catch(()=>{})}
   if(adminModeNote){if(remoteUsers){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Список обновляется автоматически каждые 6 секунд."}else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent="Supabase недоступен или таблица sv_users не создана — показаны только локальные пользователи этого браузера."}}}
 function renderAdminUsers(){const q=(adminUserSearch.value||"").trim().toLowerCase();const f=users.filter(u=>!q||u.nick.toLowerCase().includes(q)||(u.mcNick||"").toLowerCase().includes(q));adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
   if(!f.length){adminUsersTable.innerHTML=`<tr><td colspan="5" class="admin-empty">${users.length?"Никто не найден по запросу":"Пользователей пока нет"}</td></tr>`;return}
   const ac=users.filter(u=>u.role==="admin").length;
-  adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===u.id&&account&&u.id===account.id;const lastAdmin=u.role==="admin"&&ac<=1;
-    return`<tr><td><b>${escapeHtml(u.nick)}</b>${u.role==="admin"?' <span class="role-pill role-admin">Админ</span>':""}${u.premium?' <span class="role-pill" style="color:var(--medium)">★ Premium</span>':""}${account&&u.id===account.id?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
+  adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===account.id;const lastAdmin=u.role==="admin"&&ac<=1;
+    return`<tr><td><b>${escapeHtml(u.nick)}</b>${u.role==="admin"?' <span class="role-pill role-admin">Админ</span>':""}${u.role==="media"?' <span class="role-pill role-media">Медиа</span>':""}${u.premium?' <span class="role-pill" style="color:var(--medium)">★ Premium</span>':""}${self?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
     <td>${u.visits||0}</td><td>${fmtDuration(u.totalSeconds||0)}</td>
     <td>${banned?`<span class="status-ban">Бан ${u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil)}</span>`:muted?`<span class="status-muted">Мут до ${fmtTime(new Date(u.mutedUntil).toISOString())}</span>`:'<span class="status-ok">Активен</span>'}</td>
     <td><div class="admin-actions">
       ${muted?`<button class="mini-btn" type="button" data-a="unmute" data-id="${u.id}">Размутить</button>`:`<button class="mini-btn warn" type="button" data-a="mute" data-id="${u.id}">Мут ${settings.muteMinutes}м</button>`}
-      ${banned?`<button class="mini-btn" type="button" data-a="unban" data-id="${u.id}">Разбанить</button>`:`<button class="mini-btn danger" type="button" data-a="ban" data-id="${u.id}">Бан 24ч</button><button class="mini-btn danger" type="button" data-a="banperm" data-id="${u.id}">Навсегда</button>`}
+      ${banned?`<button class="mini-btn" type="button" data-a="unban" data-id="${u.id}">Разбанить</button>`:`<button class="mini-btn danger" type="button" data-a="ban" data-id="${u.id}">Бан 24ч</button>`}
       <button class="mini-btn star ${u.premium?"on":""}" type="button" data-a="prem" data-id="${u.id}" title="Премиум">★</button>
       ${u.role!=="admin"?`<button class="mini-btn" type="button" data-a="promote" data-id="${u.id}">В админы</button>`:`<button class="mini-btn" type="button" data-a="demote" data-id="${u.id}" ${lastAdmin?'disabled title="Последний админ"':""}>Снять админа</button>`}
-      ${(!(account&&u.id===account.id)&&!lastAdmin)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}
+      ${u.role!=="media"?`<button class="mini-btn violet" type="button" data-a="tomedia" data-id="${u.id}">В медиа</button>`:`<button class="mini-btn violet" type="button" data-a="unmedia" data-id="${u.id}">Снять медиа</button>`}
+      ${(!self&&!lastAdmin)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}
     </div></td></tr>`}).join("")}
 function renderAdminLog(){if(!adminLogEl)return;if(!modlog.length){adminLogEl.innerHTML=`<div class="admin-empty">Журнал пуст</div>`;return}adminLogEl.innerHTML=modlog.map(e=>`<div class="log-row"><span class="log-time">${fmtTime(e.time)}</span>${e.actor?`<span class="log-actor">${escapeHtml(e.actor)}</span>`:""}<span>${escapeHtml(e.text)}</span></div>`).join("")}
-/* --- Каталог конфигов в админке --- */
+/* --- Каталог в админке --- */
 let catEditId=null;
 const catF={name:$("cat-f-name"),type:$("cat-f-type"),perf:$("cat-f-perf"),price:$("cat-f-price"),funpay:$("cat-f-funpay"),version:$("cat-f-version"),client:$("cat-f-client"),extra:$("cat-f-extra"),img:$("cat-f-img"),c1:$("cat-f-c1"),c2:$("cat-f-c2"),desc:$("cat-f-desc")};
 function renderAdminCatalog(){const tb=$("admin-cat-table");if(!tb)return;$("cat-count").textContent=catalog.length+" "+plural(catalog.length,["конфиг","конфига","конфигов"]);$("cat-mode").textContent=remoteCatalog?"синхронизирован с сервером":"локальный режим (изменения только в этом браузере)";
-  tb.innerHTML=catalog.map(i=>`<tr><td><b>${escapeHtml(i.name)}</b><span class="admin-mc">${escapeHtml(i.version||"—")} · ${escapeHtml(i.client||"—")} · ${escapeHtml(i.extra||"—")}</span></td><td>${TYPE_LABEL[i.type]||i.type}</td><td><b>${fmtPrice(i.price)}</b></td><td><div class="admin-actions"><button class="mini-btn" type="button" data-catedit="${i.id}">Изменить</button><button class="mini-btn danger" type="button" data-catdel="${i.id}">Удалить</button></div></td></tr>`).join("")||`<tr><td colspan="4" class="admin-empty">Каталог пуст — добавьте первый конфиг</td></tr>`}
+  tb.innerHTML=catalog.map(i=>`<tr><td><b>${escapeHtml(i.name)}</b><span class="admin-mc">${escapeHtml(i.version||"—")} · ${escapeHtml(i.client||"—")} · ${escapeHtml(i.extra||"—")}</span></td><td>${TYPE_LABEL[i.type]||i.type}</td><td><b>${fmtPrice(i.price)}</b></td><td>${i.ownerNick?`<span class="role-pill role-media">Медиа: ${escapeHtml(i.ownerNick)}</span>`:"<span class='admin-mc'>команда</span>"}</td><td><div class="admin-actions"><button class="mini-btn" type="button" data-catedit="${i.id}">Изменить</button><button class="mini-btn danger" type="button" data-catdel="${i.id}">Удалить</button></div></td></tr>`).join("")||`<tr><td colspan="5" class="admin-empty">Каталог пуст — добавьте первый конфиг</td></tr>`}
 function catFormOpen(item){catEditId=item?item.id:null;$("cat-form-title").textContent=item?("Редактирование: "+item.name):"Новый конфиг";$("cat-form-wrap").hidden=false;
   catF.name.value=item?item.name:"";catF.type.value=item?item.type:"pvp";catF.perf.value=item?item.perf:"low";catF.price.value=item?item.price:0;catF.funpay.value=item?item.funpayUrl:"";catF.version.value=item?(item.version||""):"";catF.client.value=item?(item.client||""):"";catF.extra.value=item?(item.extra||""):"";catF.img.value=item?(item.image||""):"";catF.c1.value=item&&item.c1?item.c1:"#0891b2";catF.c2.value=item&&item.c2?item.c2:"#2563eb";catF.desc.value=item?item.desc:""}
 function catFormClose(){catEditId=null;$("cat-form-wrap").hidden=true}
@@ -1181,14 +1338,15 @@ $("cat-save").addEventListener("click",async()=>{const name=catF.name.value.trim
   if(name.length<2){showToast("Укажите название");return}
   if(!url){showToast("Укажите ссылку на лот FunPay");return}
   const price=Math.max(0,Math.round(Number(catF.price.value)||0));
-  const item={id:catEditId||(name.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"-").replace(/^-|-$/g,"")+"-"+uid().slice(0,4)),name,type:catF.type.value,perf:catF.perf.value,version:catF.version.value.trim(),client:catF.client.value.trim(),extra:catF.extra.value.trim(),price,funpayUrl:url,c1:catF.c1.value,c2:catF.c2.value,image:catF.img.value.trim(),desc:catF.desc.value.trim()};
+  const prevItem=catEditId?catalog.find(x=>x.id===catEditId):null;
+  const item={id:catEditId||(name.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"-").replace(/^-|-$/g,"")+"-"+uid().slice(0,4)),name,type:catF.type.value,perf:catF.perf.value,version:catF.version.value.trim(),client:catF.client.value.trim(),extra:catF.extra.value.trim(),price,funpayUrl:url,c1:catF.c1.value,c2:catF.c2.value,image:catF.img.value.trim(),ownerId:prevItem?prevItem.ownerId:"",ownerNick:prevItem?prevItem.ownerNick:"",desc:catF.desc.value.trim()};
   const idx=catalog.findIndex(x=>x.id===item.id);
   if(idx>=0)catalog[idx]=item;else catalog.push(item);
   saveCatalogLocal();
   if(remoteCatalog){try{await sb.from("sv_catalog").upsert(catToRow(item))}catch(e){showToast("Ошибка сохранения на сервере: "+(e.message||""))}}
   catFormClose();renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;addModlog(`Каталог: сохранён конфиг «${name}» (${fmtPrice(price)})`);showToast("Конфиг сохранён")});
 $("admin-cat-table").addEventListener("click",async e=>{const ed=e.target.closest("[data-catedit]");if(ed){const it=catalog.find(x=>x.id===ed.dataset.catedit);if(it)catFormOpen(it);return}
-  const dl=e.target.closest("[data-catdel]");if(dl){const it=catalog.find(x=>x.id===dl.dataset.catdel);if(!it)return;if(!confirm(`Удалить конфиг «${it.name}» из витрины?`))return;catalog=catalog.filter(x=>x.id!==it.id);saveCatalogLocal();if(remoteCatalog){try{await sb.from("sv_catalog").delete().eq("id",it.id)}catch(err){}}renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;addModlog(`Каталог: удалён конфиг «${it.name}»`);showToast("Конфиг удалён")}});
+  const dl=e.target.closest("[data-catdel]");if(dl){const it=catalog.find(x=>x.id===dl.dataset.catdel);if(!it)return;if(!confirm(`Удалить конфиг «${it.name}» из витрины?`))return;catalog=catalog.filter(x=>x.id!==it.id);saveCatalogLocal();if(remoteCatalog){try{await sb.from("sv_catalog").delete().eq("id",it.id)}catch(err){}}renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;addModlog(`Каталог: удалён конфиг «${it.name}»${it.ownerNick?" (автор: "+it.ownerNick+")":""}`);showToast("Конфиг удалён")}});
 /* --- вкладки --- */
 document.querySelectorAll(".admin-tab").forEach(tab=>tab.addEventListener("click",()=>{const t=tab.dataset.adminTab;document.querySelectorAll(".admin-tab").forEach(x=>{const a=x===tab;x.classList.toggle("is-active",a);x.setAttribute("aria-selected",a?"true":"false")});document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("is-active",p.id==="admin-pane-"+t));if(t==="overview")renderAdminOverview();if(t==="users")refreshUsers();if(t==="log")refreshModlog();if(t==="catalog")renderAdminCatalog();if(t==="settings"){adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||""}}));
 async function openAdmin(){if(!account||account.role!=="admin")return;adminWho.textContent=account.nick;adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||"";openBackdrop(adminBackdrop);await refreshUsers();await loadRemoteSettings();renderAdminCatalog();refreshModlog();if(adminTimer)clearInterval(adminTimer);adminTimer=setInterval(()=>{if(!adminBackdrop.classList.contains("is-open"))return;refreshUsers();if($("admin-pane-log").classList.contains("is-active"))refreshModlog()},6000)}
@@ -1202,11 +1360,12 @@ adminUsersTable.addEventListener("click",async e=>{const btn=e.target.closest("[
   if(a==="unmute"){u.mutedUntil=0;await updateUserRemote(u,{muted_until:0});addModlog(`Размучен ${u.nick}`);showToast("Размучен "+u.nick)}
   else if(a==="mute"){u.mutedUntil=Date.now()+settings.muteMinutes*60000;await updateUserRemote(u,{muted_until:u.mutedUntil});addModlog(`Мут ${u.nick} на ${settings.muteMinutes} мин.`);showToast(`Мут: ${u.nick}`)}
   else if(a==="ban"){u.bannedUntil=Date.now()+24*3600*1000;await updateUserRemote(u,{banned_until:u.bannedUntil});addModlog(`Бан ${u.nick} на 24 ч.`);showToast("Забанен на 24ч: "+u.nick)}
-  else if(a==="banperm"){u.bannedUntil=Date.now()+10*365*24*3600*1000;await updateUserRemote(u,{banned_until:u.bannedUntil});addModlog(`Бан ${u.nick} навсегда.`);showToast("Забанен навсегда: "+u.nick)}
   else if(a==="unban"){u.bannedUntil=0;await updateUserRemote(u,{banned_until:0});addModlog(`Разбанен ${u.nick}`);showToast("Разбанен: "+u.nick)}
   else if(a==="prem"){u.premium=!u.premium;await updateUserRemote(u,{premium:u.premium});addModlog(`${u.premium?"Выдан":"Снят"} премиум: ${u.nick}`);showToast(u.premium?"Премиум выдан: "+u.nick:"Премиум снят: "+u.nick);if(account&&u.id===account.id)renderProfile()}
-  else if(a==="promote"){u.role="admin";await updateUserRemote(u,{role:"admin"});addModlog(`${u.nick} назначен админом`);showToast(u.nick+" теперь админ")}
-  else if(a==="demote"){const ac=users.filter(x=>x.role==="admin").length;if(ac<=1){showToast("Нельзя снять последнего админа");btn.disabled=false;return}u.role="player";await updateUserRemote(u,{role:"player"});addModlog(`С ${u.nick} снята роль админа`);showToast("Роль снята: "+u.nick);if(account&&u.id===account.id){renderProfile();closeBackdrop(adminBackdrop)}}
+  else if(a==="promote"){u.role="admin";await updateUserRemote(u,{role:"admin"});addModlog(`${u.nick} назначен админом`);showToast(u.nick+" теперь админ");if(account&&u.id===account.id)renderProfile()}
+  else if(a==="demote"){const ac=users.filter(x=>x.role==="admin").length;if(ac<=1){showToast("Нельзя снять последнего админа");btn.disabled=false;return}u.role="player";await updateUserRemote(u,{role:"player"});addModlog(`С ${u.nick} снята роль админа`);showToast("Роль админа снята: "+u.nick);if(account&&u.id===account.id){renderProfile();closeBackdrop(adminBackdrop)}}
+  else if(a==="tomedia"){const ac=users.filter(x=>x.role==="admin").length;if(u.role==="admin"&&ac<=1){showToast("Нельзя лишить последнего админа роли");btn.disabled=false;return}u.role="media";await updateUserRemote(u,{role:"media"});addModlog(`${u.nick} назначен медиа-автором`);showToast(u.nick+" теперь медиа");if(account&&u.id===account.id)renderProfile()}
+  else if(a==="unmedia"){u.role="player";await updateUserRemote(u,{role:"player"});addModlog(`С ${u.nick} снята роль медиа`);showToast("Роль медиа снята: "+u.nick);if(account&&u.id===account.id){renderProfile();closeBackdrop(mediaBackdrop)}}
   else if(a==="del"){if(account&&u.id===account.id){showToast("Нельзя удалить себя");btn.disabled=false;return}if(!confirm(`Удалить пользователя ${u.nick}?`)){btn.disabled=false;return}if(remoteUsers){try{const{error}=await sb.from("sv_users").delete().eq("id",u.id);if(error)throw error}catch(err){showToast("Ошибка удаления");btn.disabled=false;return}}users=users.filter(x=>x.id!==u.id);saveUsersLocal();addModlog(`Удалён ${u.nick}`);showToast("Удалён "+u.nick)}
   await refreshUsers()});
 $("admin-unmute-all").addEventListener("click",async()=>{users.forEach(u=>{u.mutedUntil=0});saveUsersLocal();if(remoteUsers){try{await sb.from("sv_users").update({muted_until:0}).gt("muted_until",0)}catch(e){}}await refreshUsers();addModlog("Все размучены");showToast("Все размучены")});
