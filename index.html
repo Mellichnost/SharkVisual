@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SharkVisuals - начни все сначало!</title>
-<meta name="description" content="SharkVisuals — визуальный клиент для Minecraft от создателей SharkGrief: витрина шейдеров и ресурспаков, подбор по нагрузке, поиск, профили и установка в один клик, а также помощь в PvP и различные дополнительные функции">
+<meta name="description" content="SharkVisuals — визуальный клиент для Minecraft от создателей SharkGrief: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, чат сообщества и админ-панель">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,7 @@
   .badges{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
   .badge{padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--badge-bg);border:1px solid var(--line);color:var(--text);backdrop-filter:blur(6px)}
   .badge-type{color:var(--accent-deep);border-color:var(--line-strong)}
+  .badge-price{color:var(--btn-primary-text);border-color:transparent;background:linear-gradient(120deg,var(--accent),var(--accent-2));font-weight:800}
   .badge-perf[data-perf="low"]{color:var(--low);border-color:rgba(5,150,105,.4)}
   .badge-perf[data-perf="medium"]{color:var(--medium);border-color:rgba(217,119,6,.42)}
   .badge-perf[data-perf="high"]{color:var(--high);border-color:rgba(219,39,119,.4)}
@@ -174,6 +175,7 @@
   .modal-body h3{font-size:1.3rem;margin-bottom:6px}
   .modal-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
   .modal-tag{padding:5px 10px;border-radius:8px;font-size:.78rem;font-weight:600;background:var(--accent-soft);border:1px solid var(--line-strong);color:var(--accent-deep)}
+  .modal-tag.tag-price{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);border-color:transparent;font-weight:800}
   .modal-desc{font-size:.93rem;color:var(--muted);margin-bottom:18px}
   .modal-note{padding:12px 14px;border-radius:12px;font-size:.83rem;color:var(--muted);background:var(--surface-muted);border:1px solid var(--line);margin-bottom:18px}
   .modal-actions{display:flex;flex-wrap:wrap;gap:10px}.modal-actions .btn{flex:1}
@@ -426,7 +428,7 @@
         <div class="hero-content">
           <div class="hero-badge"><i aria-hidden="true"></i> Minecraft Java Edition <span>• 1.21</span></div>
           <h1>Shark<em>Visuals</em></h1>
-          <p class="hero-lead"><strong>SharkVisuals</strong> — визуальный клиент для Minecraft от создателей mc.SharkGrief.pw: витрина шейдеров и ресурспаков, подбор по нагрузке, поиск, профили и установка в один клик, а также помощь в PvP и различные дополнительные функции.</p>
+          <p class="hero-lead"><strong>SharkVisuals</strong> — визуальный клиент для Minecraft от создателей mc.SharkGrief.pw: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, чат сообщества и различные дополнительные функции.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" id="download-launcher-btn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
@@ -435,9 +437,9 @@
             <button class="btn btn-ghost" type="button" data-open-catalog>Открыть каталог ↗</button>
           </div>
           <div class="hero-stats">
-            <span class="stat-chip"><b id="stat-total">8</b> пакетов</span>
+            <span class="stat-chip"><b id="stat-total">0</b> конфигов</span>
+            <span class="stat-chip"><b>Оплата FunPay</b> · мгновенно</span>
             <span class="stat-chip"><b>Windows 10 / 11</b> · 64 бит</span>
-            <span class="stat-chip"><b>Iris / OptiFine</b> авто</span>
           </div>
         </div>
         <div class="hero-art" id="hero-art" aria-hidden="true">
@@ -470,10 +472,10 @@
         </div>
       </div>
     </div>
-    <div class="bento-section" aria-label="Разделы шейдеров, ресурспаков и лаунчера">
+    <div class="bento-section" aria-label="Разделы конфигураций">
       <div class="wrap">
         <div class="bento">
-          <div class="bento-main" role="button" tabindex="0" data-open-catalog-type="shader">
+          <div class="bento-main" role="button" tabindex="0" data-open-catalog-type="pvp">
             <svg class="bento-art" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--bento-bg-1)"/><stop offset="55%" stop-color="var(--bento-bg-2)"/><stop offset="100%" stop-color="var(--bento-bg-3)"/></linearGradient></defs>
               <rect width="640" height="300" fill="url(#b1)"/>
@@ -487,18 +489,18 @@
               <rect x="268" y="112" width="22" height="22" fill="#ffffff" transform="rotate(25 268 112)"/><rect x="342" y="136" width="18" height="18" fill="var(--accent)" transform="rotate(-18 342 136)"/>
             </svg>
             <div class="bento-overlay">
-              <div class="bento-kicker">01 / Шейдеры</div>
-              <h3>Свет, вода и тени</h3>
-              <p>От лёгких шейдеров для стабильного FPS до кинематографичных сборок с отражениями и каустикой.</p>
+              <div class="bento-kicker">01 / Конфигурации</div>
+              <h3>Готовые конфиги под PvP и FPS</h3>
+              <p>От лёгких сборок для стабильного FPS до про-конфигов под арену: цена, состав и покупка через FunPay в один клик.</p>
             </div>
           </div>
           <div class="bento-side">
             <button class="bento-tile" type="button" id="bento-launcher-btn">
-              <div class="tile-left"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg></span><div><h4>SharkInstaller.exe</h4><p>Автоматическая установка РП и шейдеров в один клик</p></div></div>
+              <div class="tile-left"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg></span><div><h4>SharkInstaller.exe</h4><p>Установка конфигов и клиента в один клик</p></div></div>
               <span class="tile-arrow" aria-hidden="true">↗</span>
             </button>
-            <div class="bento-tile" role="button" tabindex="0" data-open-catalog-type="resourcepack">
-              <div class="tile-left"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M9 9h6M9 13h4"/></svg></span><div><h4>Ресурспаки</h4><p>Текстуры блоков, атмосфера и чистая стилистика</p></div></div>
+            <div class="bento-tile" role="button" tabindex="0" data-open-catalog-type="fps">
+              <div class="tile-left"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M9 9h6M9 13h4"/></svg></span><div><h4>FPS-конфиги</h4><p>Оптимизация под слабые ПК без потери видимости</p></div></div>
               <span class="tile-arrow" aria-hidden="true">↗</span>
             </div>
             <button class="bento-tile" type="button" data-open-chat>
@@ -519,12 +521,12 @@
     <div class="wrap">
       <div class="catalog-topbar">
         <button class="back-btn" type="button" data-go-home>← На главную</button>
-        <div class="hero-stats" style="margin:0"><span class="stat-chip"><b id="stat-visible">8</b> показано</span></div>
+        <div class="hero-stats" style="margin:0"><span class="stat-chip"><b id="stat-visible">0</b> показано</span></div>
       </div>
       <div class="section-head">
         <div class="kicker">// Каталог</div>
-        <h2>Шейдеры и ресурспаки</h2>
-        <p>Реальные проекты с Modrinth. Ищи по названию, фильтруй по нагрузке, сохраняй любимое и открывай страницу пакета для скачивания.</p>
+        <h2>Конфигурации SharkVisuals</h2>
+        <p>Готовые конфиги от команды: PvP, FPS, под сервер и визуальные. Оплата и получение товара — через FunPay: после покупки приходит архив с настройками и инструкция.</p>
       </div>
       <div class="catalog-toolbar">
         <div class="search-box">
@@ -533,6 +535,8 @@
         </div>
         <select class="sort-select" id="sort-select" aria-label="Сортировка каталога">
           <option value="default">По умолчанию</option>
+          <option value="price-asc">Сначала дешёвые</option>
+          <option value="price-desc">Сначала дорогие</option>
           <option value="perf-asc">Сначала лёгкие</option>
           <option value="perf-desc">Сначала тяжёлые</option>
           <option value="name">По алфавиту</option>
@@ -541,8 +545,10 @@
       <div class="filters" role="group" aria-label="Фильтры каталога">
         <div class="filter-group"><span class="filter-label">Тип</span>
           <button class="chip" data-filter="type" data-value="all" aria-pressed="true">Все</button>
-          <button class="chip" data-filter="type" data-value="shader" aria-pressed="false">Шейдеры</button>
-          <button class="chip" data-filter="type" data-value="resourcepack" aria-pressed="false">Ресурспаки</button>
+          <button class="chip" data-filter="type" data-value="pvp" aria-pressed="false">PvP</button>
+          <button class="chip" data-filter="type" data-value="fps" aria-pressed="false">FPS</button>
+          <button class="chip" data-filter="type" data-value="server" aria-pressed="false">Под сервер</button>
+          <button class="chip" data-filter="type" data-value="visual" aria-pressed="false">Визуальные</button>
         </div>
         <div class="filter-group"><span class="filter-label">Нагрузка</span>
           <button class="chip" data-filter="perf" data-value="all" aria-pressed="true">Любая</button>
@@ -568,7 +574,7 @@
       <p class="modal-desc" id="modal-desc"></p>
       <div class="modal-note" id="modal-note"></div>
       <div class="modal-actions">
-        <button class="btn btn-primary" id="modal-download" type="button">Открыть на Modrinth</button>
+        <button class="btn btn-primary" id="modal-download" type="button">Открыть лот на FunPay</button>
         <button class="btn btn-ghost" id="modal-fav" type="button">В избранное</button>
       </div>
     </div>
@@ -728,33 +734,34 @@
 
       <section class="admin-pane" id="admin-pane-catalog" role="tabpanel">
         <div class="admin-toolbar">
-          <button class="btn btn-primary" type="button" id="cat-add" style="padding:10px 16px;font-size:.86rem">+ Добавить пакет</button>
+          <button class="btn btn-primary" type="button" id="cat-add" style="padding:10px 16px;font-size:.86rem">+ Добавить конфиг</button>
           <span class="admin-count" id="cat-count"></span>
           <span class="admin-updated" id="cat-mode"></span>
         </div>
         <div class="admin-block" id="cat-form-wrap" hidden>
-          <h4 id="cat-form-title">Новый пакет</h4>
+          <h4 id="cat-form-title">Новый конфиг</h4>
           <div class="cat-grid">
             <input class="form-input" id="cat-f-name" placeholder="Название*" maxlength="60">
-            <select class="form-input" id="cat-f-type"><option value="shader">Шейдер</option><option value="resourcepack">Ресурспак</option></select>
+            <select class="form-input" id="cat-f-type"><option value="pvp">PvP-конфиг</option><option value="fps">FPS-конфиг</option><option value="server">Под сервер</option><option value="visual">Визуальный</option></select>
             <select class="form-input" id="cat-f-perf"><option value="low">Нагрузка: низкая</option><option value="medium">Нагрузка: средняя</option><option value="high">Нагрузка: высокая</option></select>
-            <input class="form-input" id="cat-f-res" placeholder="Разрешение (Ultra / 32x)">
-            <input class="form-input" id="cat-f-loader" placeholder="Лоадер (Iris / Vanilla)">
-            <input class="form-input" id="cat-f-size" placeholder="Размер (~5 MB)">
-            <input class="form-input" id="cat-f-url" placeholder="Ссылка на Modrinth*">
+            <input class="form-input" id="cat-f-price" type="number" min="0" step="1" placeholder="Цена, ₽ (0 = бесплатно)">
+            <input class="form-input" id="cat-f-funpay" placeholder="Ссылка на лот FunPay*">
+            <input class="form-input" id="cat-f-version" placeholder="Версия MC (1.21)">
+            <input class="form-input" id="cat-f-client" placeholder="Клиент (Vanilla / Sodium)">
+            <input class="form-input" id="cat-f-extra" placeholder="Состав (12 файлов)">
             <input class="form-input" id="cat-f-img" placeholder="URL картинки (необязательно)">
             <input class="form-input" id="cat-f-c1" type="color" value="#0891b2" title="Цвет заглушки 1">
             <input class="form-input" id="cat-f-c2" type="color" value="#2563eb" title="Цвет заглушки 2">
           </div>
           <textarea class="admin-textarea" id="cat-f-desc" rows="3" maxlength="300" placeholder="Описание для карточки" style="margin-top:10px"></textarea>
           <div class="admin-actions-row">
-            <button class="btn btn-primary" type="button" id="cat-save">Сохранить пакет</button>
+            <button class="btn btn-primary" type="button" id="cat-save">Сохранить конфиг</button>
             <button class="btn btn-ghost" type="button" id="cat-cancel">Отмена</button>
           </div>
         </div>
         <div class="admin-table-wrap" style="margin-top:12px">
           <table class="admin-table">
-            <thead><tr><th>Пакет</th><th>Тип</th><th>Нагрузка</th><th>Действия</th></tr></thead>
+            <thead><tr><th>Конфиг</th><th>Тип</th><th>Цена</th><th>Действия</th></tr></thead>
             <tbody id="admin-cat-table"></tbody>
           </table>
         </div>
@@ -783,7 +790,7 @@
         <div class="admin-block">
           <h4>Анонс на сайте</h4>
           <p class="admin-muted">Текст появится у всех посетителей в плашке под шапкой. Пусто = плашка скрыта.</p>
-          <textarea class="admin-textarea" id="admin-set-announce" rows="2" maxlength="200" placeholder="Например: обновление клиента в субботу в 18:00"></textarea>
+          <textarea class="admin-textarea" id="admin-set-announce" rows="2" maxlength="200" placeholder="Например: новые конфиги под 1.21 уже в каталоге"></textarea>
         </div>
         <div class="admin-actions-row"><button class="btn btn-primary" type="button" id="admin-save-settings">Сохранить настройки</button></div>
         <p class="admin-muted" style="margin-top:12px">Настройки общие для всех пользователей сайта.</p>
@@ -808,7 +815,7 @@
           <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2 20L14 4l3 6 5 2-6 3-4 5H2z" fill="#ffffff"/></svg></span>
           <span>Shark<b>Visuals</b></span>
         </a>
-        <p>Витрина шейдеров и ресурспаков для Minecraft и лаунчер SharkInstaller.exe. Независимый проект сообщества.</p>
+        <p>Витрина готовых конфигураций для Minecraft и лаунчер SharkInstaller.exe. Оплата товаров — через FunPay. Независимый проект сообщества.</p>
         <a class="btn-discord-footer" href="https://discord.gg/NEPxGdNFDp" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.8-.8L3 21l1.7-4.8A8.3 8.3 0 013 11.5 8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
           Перейти в Discord
@@ -856,7 +863,7 @@ const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin
 const announceBar=$("announce-bar"),announceText=$("announce-text");
 
 /* ============ УТИЛИТЫ ============ */
-const FAV_KEY="sharkvisuals_favorites_v1",USERS_KEY="sharkvisuals_users_v1",SESSION_KEY="sharkvisuals_session_v1",MODLOG_KEY="sharkvisuals_modlog_v1",SETTINGS_KEY="sharkvisuals_settings_v1",CHAT_LOCAL_KEY="sharkvisuals_chat_v1",MIGRATED_KEY="sharkvisuals_migrated_v1",CATALOG_KEY="sharkvisuals_catalog_local_v1";
+const FAV_KEY="sharkvisuals_favorites_v1",USERS_KEY="sharkvisuals_users_v1",SESSION_KEY="sharkvisuals_session_v1",MODLOG_KEY="sharkvisuals_modlog_v1",SETTINGS_KEY="sharkvisuals_settings_v1",CHAT_LOCAL_KEY="sharkvisuals_chat_v1",MIGRATED_KEY="sharkvisuals_migrated_v1",CATALOG_KEY="sharkvisuals_catalog_local_v2",SEED_KEY="sharkvisuals_seeded_v2";
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function safeRemove(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -866,35 +873,40 @@ function fmtTime(iso){try{return new Date(iso).toLocaleTimeString("ru-RU",{hour:
 function fmtDateTime(ts){try{return new Date(ts).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 function fmtDuration(sec){sec=Math.max(0,Math.floor(sec));const h=String(Math.floor(sec/3600)).padStart(2,"0"),m=String(Math.floor(sec%3600/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");return`${h}:${m}:${s}`}
 function plural(n,f){const a=n%10,b=n%100;if(a===1&&b!==11)return f[0];if(a>=2&&a<=4&&(b<10||b>=20))return f[1];return f[2]}
+function fmtPrice(p){p=Number(p)||0;return p>0?p.toLocaleString("ru-RU")+" ₽":"Бесплатно"}
 let toastTimer=null;
 function showToast(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("is-visible"),2800)}
 async function hashPass(nick,pass){const data=new TextEncoder().encode("sv1:"+String(nick).toLowerCase()+":"+pass);try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",data);return"s:"+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}}catch(e){}let h=0x811c9dc5;for(const b of data){h^=b;h=Math.imul(h,0x01000193)>>>0}return"f:"+h.toString(16)}
 function downloadJson(filename,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
-/* ============ КАТАЛОГ ============ */
-const TYPE_LABEL={shader:"Шейдер",resourcepack:"Ресурспак"};
+/* ============ КАТАЛОГ КОНФИГОВ ============ */
+const TYPE_LABEL={pvp:"PvP-конфиг",fps:"FPS-конфиг",server:"Под сервер",visual:"Визуальный"};
 const PERF_LABEL={low:"Низкая",medium:"Средняя",high:"Высокая"};
 const PERF_WEIGHT={low:1,medium:2,high:3};
-const BUILTIN_CATALOG=[
-  {id:"complementary-reimagined",name:"Complementary Reimagined",version:"1.21",type:"shader",perf:"high",resolution:"Ultra",loader:"Iris / OptiFine",size:"~6 MB",c1:"#0e7490",c2:"#1e3a8a",desc:"Один из самых популярных шейдеров: мягкое освещение, отражения, объёмные облака и настраиваемая вода.",modrinthUrl:"https://modrinth.com/shader/complementary-reimagined"},
-  {id:"bsl-shaders",name:"BSL Shaders",version:"1.21",type:"shader",perf:"medium",resolution:"Medium",loader:"Iris / OptiFine",size:"~3 MB",c1:"#0d9488",c2:"#0f766e",desc:"Сбалансированный шейдер с приятной цветокоррекцией, тенями и хорошей производительностью.",modrinthUrl:"https://modrinth.com/shader/bsl-shaders"},
-  {id:"sildurs-vibrant-shaders",name:"Sildur's Vibrant Shaders",version:"1.21",type:"shader",perf:"medium",resolution:"Medium",loader:"Iris / OptiFine",size:"~2 MB",c1:"#0891b2",c2:"#164e63",desc:"Яркие цвета, выразительное небо и вода. Есть лёгкие и тяжёлые пресеты под разное железо.",modrinthUrl:"https://modrinth.com/shader/sildurs-vibrant-shaders"},
-  {id:"makeup-ultra-fast-shaders",name:"MakeUp Ultra Fast Shaders",version:"1.21",type:"shader",perf:"low",resolution:"Lite",loader:"Iris / OptiFine",size:"~1 MB",c1:"#0e7490",c2:"#3730a3",desc:"Лёгкий шейдер для слабых ПК и стабильного FPS: аккуратная вода, тени и приятные цвета.",modrinthUrl:"https://modrinth.com/shader/makeup-ultra-fast-shaders"},
-  {id:"faithful-32x",name:"Faithful 32x",version:"1.21",type:"resourcepack",perf:"medium",resolution:"32x",loader:"Vanilla",size:"~10 MB",c1:"#155e75",c2:"#312e81",desc:"Классический ресурспак, удваивающий разрешение текстур с сохранением ванильного стиля.",modrinthUrl:"https://modrinth.com/resourcepack/faithful-32x"},
-  {id:"fresh-animations",name:"Fresh Animations",version:"1.21",type:"resourcepack",perf:"low",resolution:"16x",loader:"Vanilla",size:"~4 MB",c1:"#0891b2",c2:"#164e63",desc:"Оживляет мобов: новые анимации, движения и мимика. Отлично сочетается с Faithful.",modrinthUrl:"https://modrinth.com/resourcepack/fresh-animations"},
-  {id:"stay-true",name:"Stay True",version:"1.21",type:"resourcepack",perf:"low",resolution:"16x",loader:"Vanilla",size:"~3 MB",c1:"#0f766e",c2:"#1e3a8a",desc:"Мягкий и уютный ресурспак, улучшающий ванильные текстуры без потери узнаваемости.",modrinthUrl:"https://modrinth.com/resourcepack/stay-true"},
-  {id:"bare-bones",name:"Bare Bones",version:"1.21",type:"resourcepack",perf:"low",resolution:"16x",loader:"Vanilla",size:"~2 MB",c1:"#1e40af",c2:"#0c4a6e",desc:"Минималистичные плоские текстуры — чистый стиль для PvP и слабых ПК.",modrinthUrl:"https://modrinth.com/resourcepack/bare-bones"}
+const SEED_CONFIGS=[
+  {id:"shark-pvp-config",name:"Shark PvP Config 1.21",type:"pvp",perf:"low",version:"1.21",client:"Vanilla / Sodium",extra:"12 файлов",price:299,funpayUrl:"https://funpay.com/",c1:"#0e7490",c2:"#1e3a8a",image:"",desc:"Тайминги, профиль CPS, бинды и чувствительность под арену-PvP. Собрано и протестировано на 1.21."},
+  {id:"shark-fps-boost",name:"FPS Boost Ultra",type:"fps",perf:"low",version:"1.16–1.21",client:"Sodium / Iris",extra:"8 файлов",price:199,funpayUrl:"https://funpay.com/",c1:"#0d9488",c2:"#0f766e",image:"",desc:"Оптимальные настройки графики и чанков: +40–70% FPS на слабых ПК без потери видимости врагов."},
+  {id:"shark-grief-server",name:"Конфиг под mc.SharkGrief.pw",type:"server",perf:"medium",version:"1.21",client:"Vanilla",extra:"15 файлов",price:349,funpayUrl:"https://funpay.com/",c1:"#0891b2",c2:"#164e63",image:"",desc:"Готовый комплект под наш сервер: совместимые с анти-читом настройки, хотбар и макросы без нарушения правил."},
+  {id:"shark-visual-clear",name:"Visual Clear Config",type:"visual",perf:"medium",version:"1.21",client:"Iris",extra:"10 файлов",price:249,funpayUrl:"https://funpay.com/",c1:"#155e75",c2:"#312e81",image:"",desc:"Чистая картинка для PvP: прозрачная листва, ровный свет и аккуратные хитбоксы без шейдерной тяжести."}
 ];
-let catalog=BUILTIN_CATALOG.map(x=>Object.assign({},x));
+let catalog=[];
 const state={view:"home",type:"all",perf:"all",favOnly:false,query:"",sort:"default"};
-function normCatItem(r){return{id:r.id,name:r.name||"",type:r.type||"shader",perf:r.perf||"medium",resolution:r.resolution||"",loader:r.loader||"",size:r.size||"",desc:r.desc||r.descr||"",modrinthUrl:r.modrinthUrl||r.modrinth_url||"",c1:r.c1||"#0891b2",c2:r.c2||"#2563eb",image:r.image||r.image_url||""}}
-function catToRow(i){return{id:i.id,name:i.name,type:i.type,perf:i.perf,resolution:i.resolution||"",loader:i.loader||"",size:i.size||"",descr:i.desc||"",modrinth_url:i.modrinthUrl||"",c1:i.c1||"#0891b2",c2:i.c2||"#2563eb",image_url:i.image||"",updated_at:new Date().toISOString()}}
+function normCatItem(r){return{id:r.id,name:r.name||"",type:r.type||"pvp",perf:r.perf||"medium",version:r.version||"",client:r.client||"",extra:r.extra||"",price:Number(r.price)||0,funpayUrl:r.funpay_url||r.funpayUrl||"",c1:r.c1||"#0891b2",c2:r.c2||"#2563eb",image:r.image_url||r.image||"",desc:r.descr||r.desc||""}}
+function catToRow(i){return{id:i.id,name:i.name,type:i.type,perf:i.perf,version:i.version||"",client:i.client||"",extra:i.extra||"",price:Number(i.price)||0,descr:i.desc||"",funpay_url:i.funpayUrl||"",c1:i.c1||"#0891b2",c2:i.c2||"#2563eb",image_url:i.image||"",updated_at:new Date().toISOString()}}
 function saveCatalogLocal(){safeSet(CATALOG_KEY,JSON.stringify(catalog))}
-function loadCatalogLocal(){try{const raw=JSON.parse(safeGet(CATALOG_KEY)||"null");if(Array.isArray(raw)&&raw.length)catalog=raw.map(normCatItem)}catch(e){}}
+function loadCatalogLocal(){try{const raw=JSON.parse(safeGet(CATALOG_KEY)||"null");if(Array.isArray(raw)&&raw.length){catalog=raw.map(normCatItem);return true}}catch(e){}return false}
 async function loadCatalog(){
-  loadCatalogLocal();
+  let list=null;
   if(sb&&remoteCatalog){
-    try{const{data,error}=await sb.from("sv_catalog").select("*").order("name");if(!error&&data&&data.length){catalog=data.map(normCatItem);saveCatalogLocal()}}catch(e){console.warn("catalog load:",e)}
+    try{const{data,error}=await sb.from("sv_catalog").select("*").order("name");if(!error)list=data||[]}catch(e){}
+    if(list&&list.length===0&&!safeGet(SEED_KEY)){
+      try{await sb.from("sv_catalog").insert(SEED_CONFIGS.map(catToRow));safeSet(SEED_KEY,"1");const{data}=await sb.from("sv_catalog").select("*").order("name");list=data||[]}catch(e){}
+    }
+  }
+  if(list){catalog=list.map(normCatItem);saveCatalogLocal()}
+  else{
+    if(!loadCatalogLocal()&&!safeGet(SEED_KEY+"_local")){catalog=SEED_CONFIGS.map(x=>Object.assign({},x));saveCatalogLocal();safeSet(SEED_KEY+"_local","1")}
+    else if(!catalog.length){catalog=SEED_CONFIGS.map(x=>Object.assign({},x));saveCatalogLocal()}
   }
   const st=$("stat-total");if(st)st.textContent=catalog.length;
   if(state.view==="catalog")renderCatalog();
@@ -932,7 +944,7 @@ function isBanned(u){return u&&u.bannedUntil&&u.bannedUntil>Date.now()}
 function setRemoteFlag(t,v){if(t==="messages")remoteChat=v;else if(t==="sv_users")remoteUsers=v;else if(t==="sv_settings")remoteSettings=v;else if(t==="sv_modlog")remoteModlog=v;else if(t==="sv_catalog")remoteCatalog=v}
 async function probeReadonly(){if(!sb){remoteUsers=remoteChat=remoteSettings=remoteModlog=remoteCatalog=false;return}await Promise.all(["messages","sv_users","sv_settings","sv_modlog","sv_catalog"].map(async n=>{try{const{error}=await sb.from(n).select("id").limit(1);setRemoteFlag(n,!error)}catch(e){setRemoteFlag(n,false)}}))}
 async function migrateLocalUsers(){if(!remoteUsers||safeGet(MIGRATED_KEY))return;for(const u of users.slice()){ensureUserDefaults(u);const ph=u.passHash||await hashPass(u.nick,u.pass||"");try{await sb.from("sv_users").upsert(userToRow(Object.assign({},u,{passHash:ph})),{onConflict:"nick_lower",ignoreDuplicates:true})}catch(e){}}safeSet(MIGRATED_KEY,"1")}
-function rebindAccount(localTotals){if(!session&&!account)return;const nick=account?account.nick:(session&&session.nick);const id=account?account.id:(session&&session.id);let fresh=users.find(u=>u.id===id)||users.find(u=>nick&&u.nick.toLowerCase()===nick.toLowerCase());if(!fresh){if(account){account=null;session=null;saveSession();stopStatsTimer();updateAccountUI();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);showToast("Аккаунт был удалён администратором")}return}if(localTotals&&fresh.id===localTotals.id){fresh.totalSeconds=Math.max(fresh.totalSeconds,localTotals.total);fresh.visits=Math.max(fresh.visits,localTotals.visits)}const was=!!account;account=fresh;if(was)saveSession()}
+function rebindAccount(lt){if(!session&&!account)return;const nick=account?account.nick:(session&&session.nick);const id=account?account.id:(session&&session.id);let fresh=users.find(u=>u.id===id)||users.find(u=>nick&&u.nick.toLowerCase()===nick.toLowerCase());if(!fresh){if(account){account=null;session=null;saveSession();stopStatsTimer();updateAccountUI();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);showToast("Аккаунт был удалён администратором")}return}if(lt&&fresh.id===lt.id){fresh.totalSeconds=Math.max(fresh.totalSeconds,lt.total);fresh.visits=Math.max(fresh.visits,lt.visits)}const was=!!account;account=fresh;if(was)saveSession()}
 async function refreshUsers(){if(!remoteUsers){renderAdminOverview();renderAdminUsers();return}commitSession();const lt=account?{id:account.id,total:account.totalSeconds,visits:account.visits}:null;try{const{data,error}=await sb.from("sv_users").select("*").order("created_at",{ascending:true});if(error)throw error;users=(data||[]).map(rowToUser);if(users.length&&!users.some(u=>u.role==="admin")){users[0].role="admin";try{await sb.from("sv_users").update({role:"admin"}).eq("id",users[0].id)}catch(e){}}rebindAccount(lt);saveUsersLocal()}catch(e){console.warn("refreshUsers:",e)}renderAdminOverview();renderAdminUsers();updateAccountUI();if(account)renderProfile();if(adminUsersUpdated)adminUsersUpdated.textContent="обновлено "+fmtTime(new Date().toISOString())}
 async function updateUserRemote(u,fields){if(remoteUsers&&u&&u.id){try{await sb.from("sv_users").update(fields).eq("id",u.id)}catch(e){console.warn("updateUser:",e)}}saveUsersLocal()}
 async function applyRemoteConnection(){if(remoteUsers){await migrateLocalUsers();await refreshUsers()}if(remoteSettings)await loadRemoteSettings();if(remoteModlog)await refreshModlog();if(remoteCatalog)await loadCatalog();if(remoteChat)await connectChat();renderAdminOverview();renderAdminUsers();updateAccountUI();updateStats();updateChatHint();updateAnnouncement()}
@@ -965,25 +977,35 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelect
 const catalogGrid=$("catalog-grid"),statVisible=$("stat-visible"),searchInput=$("search-input"),sortSelect=$("sort-select");
 function makePlaceholder(c1,c2,name){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="520" cy="70" r="90" fill="rgba(255,255,255,.12)"/><circle cx="110" cy="290" r="130" fill="rgba(255,255,255,.08)"/><text x="32" y="315" fill="rgba(255,255,255,.92)" font-family="Arial,sans-serif" font-size="28" font-weight="700">${escapeHtml(name)}</text></svg>`;return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
 function getItemImage(item){return item.image||makePlaceholder(item.c1,item.c2,item.name)}
-function perfBars(p){return`<span class="perf-bars" data-perf="${p}" title="Нагрузка: ${PERF_LABEL[p]}"><i></i><i></i><i></i></span>`}
+function perfBars(p){return`<span class="perf-bars" data-perf="${p}" title="Нагрузка на ПК: ${PERF_LABEL[p]||p}"><i></i><i></i><i></i></span>`}
 function cardHTML(item){const fav=favorites.has(item.id);return`<article class="card" data-id="${item.id}">
   <div class="card-media" data-open-item="${item.id}"><img src="${getItemImage(item)}" alt="${escapeHtml(item.name)}" loading="lazy">
-    <div class="badges"><span class="badge badge-type">${TYPE_LABEL[item.type]||item.type}</span><span class="badge badge-perf" data-perf="${item.perf}">${PERF_LABEL[item.perf]||item.perf}</span></div>
+    <div class="badges"><span class="badge badge-type">${TYPE_LABEL[item.type]||item.type}</span><span class="badge badge-price">${fmtPrice(item.price)}</span></div>
     <button class="fav-btn ${fav?"is-fav":""}" type="button" data-fav="${item.id}" aria-label="В избранное" aria-pressed="${fav}"><svg viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-8.4C.8 9.4 2.6 5.5 6.2 5.1 8.3 4.9 10 6 12 8c2-2 3.7-3.1 5.8-2.9 3.6.4 5.4 4.3 3.7 7.5C19 16.4 12 21 12 21z"/></svg></button></div>
   <div class="card-body"><div class="card-title-row"><h3>${escapeHtml(item.name)}</h3>${perfBars(item.perf)}</div>
-    <div class="card-meta"><span>${escapeHtml(item.resolution||"—")}</span><span>${escapeHtml(item.loader||"—")}</span><span>${escapeHtml(item.size||"—")}</span></div>
+    <div class="card-meta"><span>${escapeHtml(item.version||"—")}</span><span>${escapeHtml(item.client||"—")}</span><span>${escapeHtml(item.extra||"—")}</span></div>
     <p class="card-desc">${escapeHtml(item.desc)}</p>
-    <div class="card-actions"><button class="btn btn-download" type="button" data-download="${item.id}">Скачать</button><button class="btn-more" type="button" data-more="${item.id}">Подробнее</button></div></div></article>`}
+    <div class="card-actions"><button class="btn btn-download" type="button" data-download="${item.id}">${item.price>0?"Купить за "+fmtPrice(item.price):"Получить бесплатно"}</button><button class="btn-more" type="button" data-more="${item.id}">Подробнее</button></div></div></article>`}
 function syncChips(){document.querySelectorAll('.chip[data-filter="type"]').forEach(c=>c.setAttribute("aria-pressed",c.dataset.value===state.type?"true":"false"));document.querySelectorAll('.chip[data-filter="perf"]').forEach(c=>c.setAttribute("aria-pressed",c.dataset.value===state.perf?"true":"false"));document.querySelectorAll('.chip[data-filter="fav"]').forEach(c=>c.setAttribute("aria-pressed",state.favOnly?"true":"false"))}
-function renderCatalog(){const items=catalog.filter(i=>{if(state.type!=="all"&&i.type!==state.type)return false;if(state.perf!=="all"&&i.perf!==state.perf)return false;if(state.favOnly&&!favorites.has(i.id))return false;if(state.query){const q=state.query;if(!(i.name||"").toLowerCase().includes(q)&&!(i.desc||"").toLowerCase().includes(q))return false}return true});items.sort((a,b)=>{switch(state.sort){case"perf-asc":return(PERF_WEIGHT[a.perf]||0)-(PERF_WEIGHT[b.perf]||0);case"perf-desc":return(PERF_WEIGHT[b.perf]||0)-(PERF_WEIGHT[a.perf]||0);case"name":return a.name.localeCompare(b.name,"ru");default:return 0}});statVisible.textContent=items.length;if(!items.length){catalogGrid.innerHTML=`<div class="empty">Ничего не найдено. <button class="btn btn-ghost" type="button" id="reset-filters">Сбросить фильтры</button></div>`;const r=$("reset-filters");if(r)r.addEventListener("click",()=>{state.type="all";state.perf="all";state.favOnly=false;state.query="";state.sort="default";searchInput.value="";sortSelect.value="default";syncChips();renderCatalog()});return}catalogGrid.innerHTML=items.map(cardHTML).join("")}
+function renderCatalog(){const items=catalog.filter(i=>{if(state.type!=="all"&&i.type!==state.type)return false;if(state.perf!=="all"&&i.perf!==state.perf)return false;if(state.favOnly&&!favorites.has(i.id))return false;if(state.query){const q=state.query;if(!(i.name||"").toLowerCase().includes(q)&&!(i.desc||"").toLowerCase().includes(q))return false}return true});
+  items.sort((a,b)=>{switch(state.sort){case"price-asc":return(a.price||0)-(b.price||0);case"price-desc":return(b.price||0)-(a.price||0);case"perf-asc":return(PERF_WEIGHT[a.perf]||0)-(PERF_WEIGHT[b.perf]||0);case"perf-desc":return(PERF_WEIGHT[b.perf]||0)-(PERF_WEIGHT[a.perf]||0);case"name":return a.name.localeCompare(b.name,"ru");default:return 0}});
+  statVisible.textContent=items.length;
+  if(!items.length){catalogGrid.innerHTML=`<div class="empty">Ничего не найдено. <button class="btn btn-ghost" type="button" id="reset-filters">Сбросить фильтры</button></div>`;const r=$("reset-filters");if(r)r.addEventListener("click",()=>{state.type="all";state.perf="all";state.favOnly=false;state.query="";state.sort="default";searchInput.value="";sortSelect.value="default";syncChips();renderCatalog()});return}
+  catalogGrid.innerHTML=items.map(cardHTML).join("")}
 function toggleFavorite(id){const now=!favorites.has(id);if(now)favorites.add(id);else favorites.delete(id);saveFavorites();renderCatalog();if(modalBackdrop.classList.contains("is-open")&&modalFav.dataset.itemId===id)modalFav.textContent=now?"Убрать из избранного":"В избранное"}
-catalogGrid.addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(f){e.stopPropagation();toggleFavorite(f.dataset.fav);return}const d=e.target.closest("[data-download]");if(d){e.stopPropagation();const it=catalog.find(i=>i.id===d.dataset.download);if(it){showToast("Открываю Modrinth: "+it.name);window.open(it.modrinthUrl,"_blank","noopener")}return}const m=e.target.closest("[data-more]");if(m){e.stopPropagation();const it=catalog.find(i=>i.id===m.dataset.more);if(it)openModal(it);return}const md=e.target.closest("[data-open-item]");if(md){const it=catalog.find(i=>i.id===md.dataset.openItem);if(it)openModal(it)}});
+catalogGrid.addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(f){e.stopPropagation();toggleFavorite(f.dataset.fav);return}const d=e.target.closest("[data-download]");if(d){e.stopPropagation();const it=catalog.find(i=>i.id===d.dataset.download);if(it){if(it.funpayUrl){showToast("Открываю лот FunPay: "+it.name);window.open(it.funpayUrl,"_blank","noopener")}else showToast("Ссылка на FunPay не указана")}return}const m=e.target.closest("[data-more]");if(m){e.stopPropagation();const it=catalog.find(i=>i.id===m.dataset.more);if(it)openModal(it);return}const md=e.target.closest("[data-open-item]");if(md){const it=catalog.find(i=>i.id===md.dataset.openItem);if(it)openModal(it)}});
 document.querySelectorAll(".chip[data-filter]").forEach(ch=>ch.addEventListener("click",()=>{const f=ch.dataset.filter;if(f==="type")state.type=ch.dataset.value;if(f==="perf")state.perf=ch.dataset.value;if(f==="fav")state.favOnly=!state.favOnly;syncChips();renderCatalog()}));
 searchInput.addEventListener("input",()=>{state.query=searchInput.value.trim().toLowerCase();renderCatalog()});
 sortSelect.addEventListener("change",()=>{state.sort=sortSelect.value;renderCatalog()});
 
-/* ============ МОДАЛКА ПАКЕТА ============ */
-function openModal(item){const fav=favorites.has(item.id);modalImg.src=getItemImage(item);modalImg.alt=item.name;modalTitle.textContent=item.name;modalTags.innerHTML=`<span class="modal-tag">${TYPE_LABEL[item.type]||item.type}</span><span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]||item.perf}</span><span class="modal-tag">${escapeHtml(item.resolution||"—")}</span><span class="modal-tag">${escapeHtml(item.loader||"—")}</span><span class="modal-tag">${escapeHtml(item.size||"—")}</span>`;modalDesc.textContent=item.desc;modalNote.innerHTML=`Источник: Modrinth`;modalFav.dataset.itemId=item.id;modalFav.textContent=fav?"Убрать из избранного":"В избранное";modalDownload.onclick=()=>window.open(item.modrinthUrl,"_blank","noopener");modalFav.onclick=()=>toggleFavorite(item.id);openBackdrop(modalBackdrop)}
+/* ============ МОДАЛКА КОНФИГА ============ */
+function openModal(item){const fav=favorites.has(item.id);modalImg.src=getItemImage(item);modalImg.alt=item.name;modalTitle.textContent=item.name;
+  modalTags.innerHTML=`<span class="modal-tag">${TYPE_LABEL[item.type]||item.type}</span><span class="modal-tag tag-price">${fmtPrice(item.price)}</span><span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]||item.perf}</span><span class="modal-tag">${escapeHtml(item.version||"—")}</span><span class="modal-tag">${escapeHtml(item.client||"—")}</span><span class="modal-tag">${escapeHtml(item.extra||"—")}</span>`;
+  modalDesc.textContent=item.desc;
+  modalNote.innerHTML=`Оплата и получение товара — <b>FunPay</b>. После покупки приходит архив с конфигом и инструкция по установке.`;
+  modalFav.dataset.itemId=item.id;modalFav.textContent=fav?"Убрать из избранного":"В избранное";
+  modalDownload.onclick=()=>{if(item.funpayUrl)window.open(item.funpayUrl,"_blank","noopener");else showToast("Ссылка на FunPay не указана")};
+  modalFav.onclick=()=>toggleFavorite(item.id);openBackdrop(modalBackdrop)}
 $("modal-close").addEventListener("click",()=>closeBackdrop(modalBackdrop));
 
 /* ============ АВТОРИЗАЦИЯ ============ */
@@ -1127,14 +1149,14 @@ chatMessagesEl.addEventListener("click",async e=>{
 
 /* ============ АДМИН-ПАНЕЛЬ ============ */
 function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==="admin").length,tm=users.filter(u=>u.mutedUntil&&u.mutedUntil>Date.now()).length,tb=users.filter(u=>isBanned(u)).length,ts=users.reduce((s,u)=>s+(u.totalSeconds||0),0);
-  adminStats.innerHTML=`<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Наиграно всего</span><b>${fmtDuration(ts)}</b></div><div class="admin-stat"><span>Сообщений в чате</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
+  adminStats.innerHTML=`<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов в витрине</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений в чате</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
   if(remoteChat&&sb){sb.from("messages").select("id",{count:"exact",head:true}).then(({count})=>{const el=$("admin-stat-msgs");if(el&&typeof count==="number")el.textContent=count}).catch(()=>{})}
-  if(adminModeNote){if(remoteUsers){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Список обновляется автоматически каждые 6 секунд."}else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent="Supabase недоступен или таблица sv_users не создана — показаны только локальные пользователи этого браузера."}}}
+  if(adminModeNote){if(remoteUsers){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Список обновляется автоматически каждые 6 секунд."}else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent="Supabase недоступен или таблица sv_users не создана — показаны только локальные пользователи этого браузера."}}}
 function renderAdminUsers(){const q=(adminUserSearch.value||"").trim().toLowerCase();const f=users.filter(u=>!q||u.nick.toLowerCase().includes(q)||(u.mcNick||"").toLowerCase().includes(q));adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
   if(!f.length){adminUsersTable.innerHTML=`<tr><td colspan="5" class="admin-empty">${users.length?"Никто не найден по запросу":"Пользователей пока нет"}</td></tr>`;return}
   const ac=users.filter(u=>u.role==="admin").length;
-  adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===account.id;const lastAdmin=u.role==="admin"&&ac<=1;
-    return`<tr><td><b>${escapeHtml(u.nick)}</b>${u.role==="admin"?' <span class="role-pill role-admin">Админ</span>':""}${u.premium?' <span class="role-pill" style="color:var(--medium)">★ Premium</span>':""}${self?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
+  adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===u.id&&account&&u.id===account.id;const lastAdmin=u.role==="admin"&&ac<=1;
+    return`<tr><td><b>${escapeHtml(u.nick)}</b>${u.role==="admin"?' <span class="role-pill role-admin">Админ</span>':""}${u.premium?' <span class="role-pill" style="color:var(--medium)">★ Premium</span>':""}${account&&u.id===account.id?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
     <td>${u.visits||0}</td><td>${fmtDuration(u.totalSeconds||0)}</td>
     <td>${banned?`<span class="status-ban">Бан ${u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil)}</span>`:muted?`<span class="status-muted">Мут до ${fmtTime(new Date(u.mutedUntil).toISOString())}</span>`:'<span class="status-ok">Активен</span>'}</td>
     <td><div class="admin-actions">
@@ -1142,27 +1164,31 @@ function renderAdminUsers(){const q=(adminUserSearch.value||"").trim().toLowerCa
       ${banned?`<button class="mini-btn" type="button" data-a="unban" data-id="${u.id}">Разбанить</button>`:`<button class="mini-btn danger" type="button" data-a="ban" data-id="${u.id}">Бан 24ч</button><button class="mini-btn danger" type="button" data-a="banperm" data-id="${u.id}">Навсегда</button>`}
       <button class="mini-btn star ${u.premium?"on":""}" type="button" data-a="prem" data-id="${u.id}" title="Премиум">★</button>
       ${u.role!=="admin"?`<button class="mini-btn" type="button" data-a="promote" data-id="${u.id}">В админы</button>`:`<button class="mini-btn" type="button" data-a="demote" data-id="${u.id}" ${lastAdmin?'disabled title="Последний админ"':""}>Снять админа</button>`}
-      ${(!self&&!lastAdmin)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}
+      ${(!(account&&u.id===account.id)&&!lastAdmin)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}
     </div></td></tr>`}).join("")}
 function renderAdminLog(){if(!adminLogEl)return;if(!modlog.length){adminLogEl.innerHTML=`<div class="admin-empty">Журнал пуст</div>`;return}adminLogEl.innerHTML=modlog.map(e=>`<div class="log-row"><span class="log-time">${fmtTime(e.time)}</span>${e.actor?`<span class="log-actor">${escapeHtml(e.actor)}</span>`:""}<span>${escapeHtml(e.text)}</span></div>`).join("")}
-/* --- Каталог в админке --- */
+/* --- Каталог конфигов в админке --- */
 let catEditId=null;
-const catF={name:$("cat-f-name"),type:$("cat-f-type"),perf:$("cat-f-perf"),res:$("cat-f-res"),loader:$("cat-f-loader"),size:$("cat-f-size"),url:$("cat-f-url"),img:$("cat-f-img"),c1:$("cat-f-c1"),c2:$("cat-f-c2"),desc:$("cat-f-desc")};
-function renderAdminCatalog(){const tb=$("admin-cat-table");if(!tb)return;$("cat-count").textContent=catalog.length+" "+plural(catalog.length,["пакет","пакета","пакетов"]);$("cat-mode").textContent=remoteCatalog?"синхронизирован с сервером":"локальный режим (изменения только в этом браузере)";
-  tb.innerHTML=catalog.map(i=>`<tr><td><b>${escapeHtml(i.name)}</b>${i.image?' <span class="admin-mc">есть картинка</span>':""}</td><td>${TYPE_LABEL[i.type]||i.type}</td><td>${PERF_LABEL[i.perf]||i.perf}</td><td><div class="admin-actions"><button class="mini-btn" type="button" data-catedit="${i.id}">Изменить</button><button class="mini-btn danger" type="button" data-catdel="${i.id}">Удалить</button></div></td></tr>`).join("")||`<tr><td colspan="4" class="admin-empty">Каталог пуст</td></tr>`}
-function catFormOpen(item){catEditId=item?item.id:null;$("cat-form-title").textContent=item?("Редактирование: "+item.name):"Новый пакет";$("cat-form-wrap").hidden=false;catF.name.value=item?item.name:"";catF.type.value=item?item.type:"shader";catF.perf.value=item?item.perf:"medium";catF.res.value=item?(item.resolution||""):"";catF.loader.value=item?(item.loader||""):"";catF.size.value=item?(item.size||""):"";catF.url.value=item?(item.modrinthUrl||""):"";catF.img.value=item?(item.image||""):"";catF.c1.value=item&&item.c1?item.c1:"#0891b2";catF.c2.value=item&&item.c2?item.c2:"#2563eb";catF.desc.value=item?item.desc:""}
+const catF={name:$("cat-f-name"),type:$("cat-f-type"),perf:$("cat-f-perf"),price:$("cat-f-price"),funpay:$("cat-f-funpay"),version:$("cat-f-version"),client:$("cat-f-client"),extra:$("cat-f-extra"),img:$("cat-f-img"),c1:$("cat-f-c1"),c2:$("cat-f-c2"),desc:$("cat-f-desc")};
+function renderAdminCatalog(){const tb=$("admin-cat-table");if(!tb)return;$("cat-count").textContent=catalog.length+" "+plural(catalog.length,["конфиг","конфига","конфигов"]);$("cat-mode").textContent=remoteCatalog?"синхронизирован с сервером":"локальный режим (изменения только в этом браузере)";
+  tb.innerHTML=catalog.map(i=>`<tr><td><b>${escapeHtml(i.name)}</b><span class="admin-mc">${escapeHtml(i.version||"—")} · ${escapeHtml(i.client||"—")} · ${escapeHtml(i.extra||"—")}</span></td><td>${TYPE_LABEL[i.type]||i.type}</td><td><b>${fmtPrice(i.price)}</b></td><td><div class="admin-actions"><button class="mini-btn" type="button" data-catedit="${i.id}">Изменить</button><button class="mini-btn danger" type="button" data-catdel="${i.id}">Удалить</button></div></td></tr>`).join("")||`<tr><td colspan="4" class="admin-empty">Каталог пуст — добавьте первый конфиг</td></tr>`}
+function catFormOpen(item){catEditId=item?item.id:null;$("cat-form-title").textContent=item?("Редактирование: "+item.name):"Новый конфиг";$("cat-form-wrap").hidden=false;
+  catF.name.value=item?item.name:"";catF.type.value=item?item.type:"pvp";catF.perf.value=item?item.perf:"low";catF.price.value=item?item.price:0;catF.funpay.value=item?item.funpayUrl:"";catF.version.value=item?(item.version||""):"";catF.client.value=item?(item.client||""):"";catF.extra.value=item?(item.extra||""):"";catF.img.value=item?(item.image||""):"";catF.c1.value=item&&item.c1?item.c1:"#0891b2";catF.c2.value=item&&item.c2?item.c2:"#2563eb";catF.desc.value=item?item.desc:""}
 function catFormClose(){catEditId=null;$("cat-form-wrap").hidden=true}
 $("cat-add").addEventListener("click",()=>catFormOpen(null));
 $("cat-cancel").addEventListener("click",catFormClose);
-$("cat-save").addEventListener("click",async()=>{const name=catF.name.value.trim(),url=catF.url.value.trim();if(name.length<2){showToast("Укажите название");return}if(!url){showToast("Укажите ссылку на Modrinth");return}
-  const item={id:catEditId||(name.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"-").replace(/^-|-$/g,"")+"-"+uid().slice(0,4)),name,type:catF.type.value,perf:catF.perf.value,resolution:catF.res.value.trim(),loader:catF.loader.value.trim(),size:catF.size.value.trim(),desc:catF.desc.value.trim(),modrinthUrl:url,c1:catF.c1.value,c2:catF.c2.value,image:catF.img.value.trim()};
+$("cat-save").addEventListener("click",async()=>{const name=catF.name.value.trim(),url=catF.funpay.value.trim();
+  if(name.length<2){showToast("Укажите название");return}
+  if(!url){showToast("Укажите ссылку на лот FunPay");return}
+  const price=Math.max(0,Math.round(Number(catF.price.value)||0));
+  const item={id:catEditId||(name.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"-").replace(/^-|-$/g,"")+"-"+uid().slice(0,4)),name,type:catF.type.value,perf:catF.perf.value,version:catF.version.value.trim(),client:catF.client.value.trim(),extra:catF.extra.value.trim(),price,funpayUrl:url,c1:catF.c1.value,c2:catF.c2.value,image:catF.img.value.trim(),desc:catF.desc.value.trim()};
   const idx=catalog.findIndex(x=>x.id===item.id);
   if(idx>=0)catalog[idx]=item;else catalog.push(item);
   saveCatalogLocal();
   if(remoteCatalog){try{await sb.from("sv_catalog").upsert(catToRow(item))}catch(e){showToast("Ошибка сохранения на сервере: "+(e.message||""))}}
-  catFormClose();renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;addModlog(`Каталог: сохранён пакет «${name}»`);showToast("Пакет сохранён")});
+  catFormClose();renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;addModlog(`Каталог: сохранён конфиг «${name}» (${fmtPrice(price)})`);showToast("Конфиг сохранён")});
 $("admin-cat-table").addEventListener("click",async e=>{const ed=e.target.closest("[data-catedit]");if(ed){const it=catalog.find(x=>x.id===ed.dataset.catedit);if(it)catFormOpen(it);return}
-  const dl=e.target.closest("[data-catdel]");if(dl){const it=catalog.find(x=>x.id===dl.dataset.catdel);if(!it)return;if(!confirm(`Удалить пакет «${it.name}» из каталога?`))return;catalog=catalog.filter(x=>x.id!==it.id);saveCatalogLocal();if(remoteCatalog){try{await sb.from("sv_catalog").delete().eq("id",it.id)}catch(err){}}renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;addModlog(`Каталог: удалён пакет «${it.name}»`);showToast("Пакет удалён")}});
+  const dl=e.target.closest("[data-catdel]");if(dl){const it=catalog.find(x=>x.id===dl.dataset.catdel);if(!it)return;if(!confirm(`Удалить конфиг «${it.name}» из витрины?`))return;catalog=catalog.filter(x=>x.id!==it.id);saveCatalogLocal();if(remoteCatalog){try{await sb.from("sv_catalog").delete().eq("id",it.id)}catch(err){}}renderCatalog();renderAdminCatalog();const st=$("stat-total");if(st)st.textContent=catalog.length;addModlog(`Каталог: удалён конфиг «${it.name}»`);showToast("Конфиг удалён")}});
 /* --- вкладки --- */
 document.querySelectorAll(".admin-tab").forEach(tab=>tab.addEventListener("click",()=>{const t=tab.dataset.adminTab;document.querySelectorAll(".admin-tab").forEach(x=>{const a=x===tab;x.classList.toggle("is-active",a);x.setAttribute("aria-selected",a?"true":"false")});document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("is-active",p.id==="admin-pane-"+t));if(t==="overview")renderAdminOverview();if(t==="users")refreshUsers();if(t==="log")refreshModlog();if(t==="catalog")renderAdminCatalog();if(t==="settings"){adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||""}}));
 async function openAdmin(){if(!account||account.role!=="admin")return;adminWho.textContent=account.nick;adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||"";openBackdrop(adminBackdrop);await refreshUsers();await loadRemoteSettings();renderAdminCatalog();refreshModlog();if(adminTimer)clearInterval(adminTimer);adminTimer=setInterval(()=>{if(!adminBackdrop.classList.contains("is-open"))return;refreshUsers();if($("admin-pane-log").classList.contains("is-active"))refreshModlog()},6000)}
@@ -1204,12 +1230,13 @@ async function autoReconnect(){if(remoteUsers&&remoteChat&&remoteSettings&&remot
 
 /* ============ INIT ============ */
 async function init(){const y=$("year");if(y)y.textContent=new Date().getFullYear();
-  loadUsersLocal();loadSettingsLocal();loadModlogLocal();loadSessionLocal();syncChips();renderCatalog();updateAccountUI();updateChatHint();updateAnnouncement();
+  loadUsersLocal();loadSettingsLocal();loadModlogLocal();loadSessionLocal();syncChips();updateAccountUI();updateChatHint();updateAnnouncement();
   await probeReadonly();
   if(remoteUsers){await migrateLocalUsers();await refreshUsers()}
   if(remoteSettings)await loadRemoteSettings();
   if(remoteModlog)await refreshModlog();
   await loadCatalog();
+  renderCatalog();
   if(account){if(isBanned(account)){forceLogoutBanned()}else{beginSession();renderProfile()}}
   initChat();
   setInterval(autoReconnect,20000)}
