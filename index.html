@@ -1243,7 +1243,7 @@
       <div class="section-head">
         <div class="kicker">// Каталог</div>
         <h2>Шейдеры и ресурспаки</h2>
-        <p>Только ресурспаки и шейдеры. Ищи по названию, фильтруй по нагрузке, сохраняй любимое и скачивай пресет для импорта в <strong>SharkInstaller.exe</strong>.</p>
+        <p>Реальные проекты с Modrinth. Ищи по названию, фильтруй по нагрузке, сохраняй любимое и открывай страницу пакета для скачивания.</p>
       </div>
 
       <div class="catalog-toolbar">
@@ -1302,7 +1302,7 @@
       <p class="modal-desc" id="modal-desc"></p>
       <div class="modal-note" id="modal-note"></div>
       <div class="modal-actions">
-        <button class="btn btn-primary" id="modal-download" type="button">Скачать пресет</button>
+        <button class="btn btn-primary" id="modal-download" type="button">Открыть на Modrinth</button>
         <button class="btn btn-ghost" id="modal-fav" type="button">В избранное</button>
       </div>
     </div>
@@ -1515,56 +1515,64 @@ themeToggleBtn.addEventListener("click", () => {
 });
 
 /* =========================================================
-   Каталог: только шейдеры и ресурспаки
+   Каталог: реальные проекты с Modrinth
    ========================================================= */
 const catalog = [
   {
-    id:"abyss-shaders", name:"Abyss Shaders", version:"1.21", type:"shader", perf:"high",
-    resolution:"Ultra", loader:"Iris / OptiFine", size:"4.8 MB",
+    id:"complementary-reimagined", name:"Complementary Reimagined", version:"1.21", type:"shader", perf:"high",
+    resolution:"Ultra", loader:"Iris / OptiFine", size:"~6 MB",
     c1:"#0e7490", c2:"#1e3a8a",
-    desc:"Глубокие тени, каустика воды и объёмный туман для кинематографичной атмосферы."
+    desc:"Один из самых популярных шейдеров: мягкое освещение, отражения, объёмные облака и настраиваемая вода.",
+    modrinthUrl:"https://modrinth.com/shader/complementary-reimagined"
   },
   {
-    id:"lagoon-lite", name:"Lagoon Lite", version:"1.20.4", type:"shader", perf:"low",
-    resolution:"Lite", loader:"Iris / OptiFine", size:"1.2 MB",
+    id:"bsl-shaders", name:"BSL Shaders", version:"1.21", type:"shader", perf:"medium",
+    resolution:"Medium", loader:"Iris / OptiFine", size:"~3 MB",
     c1:"#0d9488", c2:"#0f766e",
-    desc:"Мягкие цвета, аккуратная вода и стабильный FPS даже на слабых ПК."
+    desc:"Сбалансированный шейдер с приятной цветокоррекцией, тенями и хорошей производительностью.",
+    modrinthUrl:"https://modrinth.com/shader/bsl-shaders"
   },
   {
-    id:"biolumine-shader", name:"Biolumine Shader", version:"1.21", type:"shader", perf:"medium",
-    resolution:"Medium", loader:"Iris / OptiFine", size:"2.7 MB",
-    c1:"#0e7490", c2:"#3730a3",
-    desc:"Свечение воды, биолюминесцентные акценты и атмосферная дымка."
-  },
-  {
-    id:"trench-shadows", name:"Trench Shadows", version:"1.21", type:"shader", perf:"high",
-    resolution:"Ultra", loader:"Iris / OptiFine", size:"5.4 MB",
-    c1:"#0c4a6e", c2:"#3730a3",
-    desc:"Кинематографичное освещение, отражения и глубокие контрастные тени."
-  },
-  {
-    id:"tidewater-rp-32x", name:"Tidewater RP 32x", version:"1.21", type:"resourcepack", perf:"medium",
-    resolution:"32x", loader:"Vanilla", size:"6.1 MB",
-    c1:"#155e75", c2:"#312e81",
-    desc:"Сочные блоки в морской палитре с аккуратной детализацией."
-  },
-  {
-    id:"fincraft-32x", name:"FinCraft 32x", version:"1.20.4", type:"resourcepack", perf:"low",
-    resolution:"32x", loader:"Vanilla", size:"3.9 MB",
+    id:"sildurs-vibrant-shaders", name:"Sildur's Vibrant Shaders", version:"1.21", type:"shader", perf:"medium",
+    resolution:"Medium", loader:"Iris / OptiFine", size:"~2 MB",
     c1:"#0891b2", c2:"#164e63",
-    desc:"Лёгкий ресурспак с чистым стилем и приятным контрастом."
+    desc:"Яркие цвета, выразительное небо и вода. Есть лёгкие и тяжёлые пресеты под разное железо.",
+    modrinthUrl:"https://modrinth.com/shader/sildurs-vibrant-shaders"
   },
   {
-    id:"deep-blue-64x", name:"Deep Blue 64x", version:"1.21", type:"resourcepack", perf:"high",
-    resolution:"64x", loader:"Vanilla", size:"18.4 MB",
-    c1:"#1e40af", c2:"#0c4a6e",
-    desc:"Детализированные текстуры блоков, нормали и выразительные поверхности."
+    id:"makeup-ultra-fast-shaders", name:"MakeUp Ultra Fast Shaders", version:"1.21", type:"shader", perf:"low",
+    resolution:"Lite", loader:"Iris / OptiFine", size:"~1 MB",
+    c1:"#0e7490", c2:"#3730a3",
+    desc:"Лёгкий шейдер для слабых ПК и стабильного FPS: аккуратная вода, тени и приятные цвета.",
+    modrinthUrl:"https://modrinth.com/shader/makeup-ultra-fast-shaders"
   },
   {
-    id:"reef-clean-16x", name:"Reef Clean 16x", version:"1.20.1", type:"resourcepack", perf:"low",
-    resolution:"16x", loader:"Vanilla", size:"0.9 MB",
+    id:"faithful-32x", name:"Faithful 32x", version:"1.21", type:"resourcepack", perf:"medium",
+    resolution:"32x", loader:"Vanilla", size:"~10 MB",
+    c1:"#155e75", c2:"#312e81",
+    desc:"Классический ресурспак, удваивающий разрешение текстур с сохранением ванильного стиля.",
+    modrinthUrl:"https://modrinth.com/resourcepack/faithful-32x"
+  },
+  {
+    id:"fresh-animations", name:"Fresh Animations", version:"1.21", type:"resourcepack", perf:"low",
+    resolution:"16x", loader:"Vanilla", size:"~4 MB",
+    c1:"#0891b2", c2:"#164e63",
+    desc:"Оживляет мобов: новые анимации, движения и мимика. Отлично сочетается с Faithful.",
+    modrinthUrl:"https://modrinth.com/resourcepack/fresh-animations"
+  },
+  {
+    id:"stay-true", name:"Stay True", version:"1.21", type:"resourcepack", perf:"low",
+    resolution:"16x", loader:"Vanilla", size:"~3 MB",
     c1:"#0f766e", c2:"#1e3a8a",
-    desc:"Минималистичные текстуры без лишнего шума — идеально для PvP и слабых ПК."
+    desc:"Мягкий и уютный ресурспак, улучшающий ванильные текстуры без потери узнаваемости.",
+    modrinthUrl:"https://modrinth.com/resourcepack/stay-true"
+  },
+  {
+    id:"bare-bones", name:"Bare Bones", version:"1.21", type:"resourcepack", perf:"low",
+    resolution:"16x", loader:"Vanilla", size:"~2 MB",
+    c1:"#1e40af", c2:"#0c4a6e",
+    desc:"Минималистичные плоские текстуры — чистый стиль для PvP и слабых ПК.",
+    modrinthUrl:"https://modrinth.com/resourcepack/bare-bones"
   }
 ];
 
@@ -1771,7 +1779,7 @@ function renderCatalog(){
 
         <div class="card-actions">
           <button class="btn btn-download" type="button" data-preset="${item.id}">
-            Скачать пресет
+            Открыть на Modrinth
           </button>
           <button class="btn-more" type="button" data-open="${item.id}" aria-label="Подробнее о ${item.name}">
             Инфо
@@ -1820,32 +1828,17 @@ function openCatalogType(typeVal){
   showView("catalog");
 }
 
-/* ============ Скачивание ============ */
-function downloadPreset(item){
-  const content =
-`SharkVisuals — пресет для SharkInstaller.exe
-===========================================
-Название: ${item.name}
-Тип: ${TYPE_LABEL[item.type]}
-Версия Minecraft: ${item.version}
-Разрешение / качество: ${item.resolution}
-Загрузчик: ${item.loader}
-Уровень нагрузки: ${PERF_LABEL[item.perf]}
-Ориентировочный размер: ${item.size}
-Описание: ${item.desc}
-
-Как применить:
-1. Запусти SharkInstaller.exe
-2. Открой раздел «Пресеты» → «Импорт»
-3. Выбери этот файл — лаунчер сам скачает пакет и подключит его.
-
-SharkVisuals — независимый проект сообщества.
-Minecraft — товарный знак Mojang Studios.`;
-
-  triggerDownload(content, `${item.id}.sharkpreset.txt`);
-  showToast(`Пресет «${item.name}» скачан. Импортируй его в SharkInstaller.exe.`);
+/* ============ Открытие Modrinth ============ */
+function openModrinth(item){
+  if (!item || !item.modrinthUrl){
+    showToast("Ссылка на Modrinth пока не добавлена.");
+    return;
+  }
+  window.open(item.modrinthUrl, "_blank", "noopener");
+  showToast(`Открываю «${item.name}» на Modrinth…`);
 }
 
+/* ============ Скачивание лаунчера (демо) ============ */
 function downloadLauncher(){
   const content =
 `SharkVisuals — SharkInstaller.exe (демо-манифест)
@@ -1907,7 +1900,7 @@ function openModal(item){
     <span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]}</span>
     <span class="modal-tag">~${item.size}</span>
   `;
-  modalNote.textContent = "Скачай пресет и импортируй его в SharkInstaller.exe — лаунчер сам подберёт совместимый Iris/OptiFine и применит настройки.";
+  modalNote.textContent = "Кнопка ниже откроет страницу проекта на Modrinth — там можно выбрать версию и скачать файл.";
   updateModalFavButton();
 
   modalBackdrop.classList.add("is-open");
@@ -2256,7 +2249,7 @@ modalBackdrop.addEventListener("click", e => {
   if (e.target === modalBackdrop) closeModal();
 });
 modalDownload.addEventListener("click", () => {
-  if (activeModalItem) downloadPreset(activeModalItem);
+  if (activeModalItem) openModrinth(activeModalItem);
 });
 modalFav.addEventListener("click", () => {
   if (activeModalItem) toggleFavorite(activeModalItem.id);
@@ -2337,7 +2330,7 @@ document.getElementById("catalog-grid").addEventListener("click", e => {
   const presetBtn = e.target.closest("[data-preset]");
   if (presetBtn){
     const item = catalog.find(x => x.id === presetBtn.dataset.preset);
-    if (item) downloadPreset(item);
+    if (item) openModrinth(item);
     return;
   }
 
