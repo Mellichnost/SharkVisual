@@ -736,7 +736,6 @@
           <input class="form-input" id="med-f-price" type="number" min="0" max="30" step="1" placeholder="Цена, ₽ (0–30)">
           <input class="form-input" id="med-f-funpay" placeholder="Ссылка на лот FunPay* (funpay.com/...)">
           <input class="form-input" id="med-f-version" placeholder="Версия MC (1.21)">
-          <input class="form-input" id="med-f-client" placeholder="Клиент (Vanilla / Sodium)">
           <input class="form-input" id="med-f-extra" placeholder="Состав (12 файлов)">
           <input class="form-input" id="med-f-img" placeholder="URL аватарки/скриншота">
           <input class="form-input" id="med-f-c1" type="color" value="#8b5cf6" title="Цвет заглушки 1">
@@ -1059,7 +1058,7 @@ function cardHTML(item){const fav=favorites.has(item.id);return`<article class="
     <div class="badges"><span class="badge badge-type">${TYPE_LABEL[item.type]||item.type}</span><span class="badge badge-price">${fmtPrice(item.price)}</span>${item.ownerNick?`<span class="badge badge-media">Медиа: ${escapeHtml(item.ownerNick)}</span>`:""}</div>
     <button class="fav-btn ${fav?"is-fav":""}" type="button" data-fav="${item.id}" aria-label="В избранное" aria-pressed="${fav}"><svg viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-8.4C.8 9.4 2.6 5.5 6.2 5.1 8.3 4.9 10 6 12 8c2-2 3.7-3.1 5.8-2.9 3.6.4 5.4 4.3 3.7 7.5C19 16.4 12 21 12 21z"/></svg></button></div>
   <div class="card-body"><div class="card-title-row"><h3>${escapeHtml(item.name)}</h3>${perfBars(item.perf)}</div>
-    <div class="card-meta"><span>${escapeHtml(item.version||"—")}</span><span>${escapeHtml(item.client||"—")}</span><span>${escapeHtml(item.extra||"—")}</span></div>
+    <div class="card-meta">${[item.version,item.client,item.extra].filter(Boolean).map(v=>`<span>${escapeHtml(v)}</span>`).join("")||"<span>—</span>"}</div>
     <p class="card-desc">${escapeHtml(item.desc)}</p>
     <div class="card-actions"><button class="btn btn-download" type="button" data-download="${item.id}">${item.price>0?"Купить за "+fmtPrice(item.price):"Получить бесплатно"}</button><button class="btn-more" type="button" data-more="${item.id}">Подробнее</button></div></div></article>`}
 function syncChips(){document.querySelectorAll('.chip[data-filter="type"]').forEach(c=>c.setAttribute("aria-pressed",c.dataset.value===state.type?"true":"false"));document.querySelectorAll('.chip[data-filter="perf"]').forEach(c=>c.setAttribute("aria-pressed",c.dataset.value===state.perf?"true":"false"));document.querySelectorAll('.chip[data-filter="fav"]').forEach(c=>c.setAttribute("aria-pressed",state.favOnly?"true":"false"))}
@@ -1076,7 +1075,7 @@ sortSelect.addEventListener("change",()=>{state.sort=sortSelect.value;renderCata
 
 /* ============ МОДАЛКА КОНФИГА ============ */
 function openModal(item){const fav=favorites.has(item.id);modalImg.src=getItemImage(item);modalImg.alt=item.name;modalTitle.textContent=item.name;
-  modalTags.innerHTML=`<span class="modal-tag">${TYPE_LABEL[item.type]||item.type}</span><span class="modal-tag tag-price">${fmtPrice(item.price)}</span><span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]||item.perf}</span><span class="modal-tag">${escapeHtml(item.version||"—")}</span><span class="modal-tag">${escapeHtml(item.client||"—")}</span><span class="modal-tag">${escapeHtml(item.extra||"—")}</span>${item.ownerNick?`<span class="modal-tag" style="color:var(--violet);border-color:rgba(139,92,246,.5)">Автор: ${escapeHtml(item.ownerNick)} (медиа)</span>`:""}`;
+  modalTags.innerHTML=`<span class="modal-tag">${TYPE_LABEL[item.type]||item.type}</span><span class="modal-tag tag-price">${fmtPrice(item.price)}</span><span class="modal-tag">Нагрузка: ${PERF_LABEL[item.perf]||item.perf}</span><span class="modal-tag">${escapeHtml(item.version||"—")}</span>${item.client?`<span class="modal-tag">${escapeHtml(item.client)}</span>`:""}<span class="modal-tag">${escapeHtml(item.extra||"—")}</span>${item.ownerNick?`<span class="modal-tag" style="color:var(--violet);border-color:rgba(139,92,246,.5)">Автор: ${escapeHtml(item.ownerNick)} (медиа)</span>`:""}`;
   modalDesc.textContent=item.desc;
   modalNote.innerHTML=`Оплата и получение товара — <b>FunPay</b>. После покупки приходит архив с конфигом и инструкция по установке.`;
   modalFav.dataset.itemId=item.id;modalFav.textContent=fav?"Убрать из избранного":"В избранное";
@@ -1160,7 +1159,7 @@ mcSave.addEventListener("click",()=>{if(!account)return;const n=mcNick.value.tri
 logoutBtn.addEventListener("click",async()=>{if(!confirm("Выйти из аккаунта?"))return;await pushStats();stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(mediaBackdrop);updateAccountUI();showToast("Вы вышли из аккаунта")});
 
 /* ============ МЕДИА-ПАНЕЛЬ ============ */
-const medF={name:$("med-f-name"),type:$("med-f-type"),perf:$("med-f-perf"),price:$("med-f-price"),funpay:$("med-f-funpay"),version:$("med-f-version"),client:$("med-f-client"),extra:$("med-f-extra"),img:$("med-f-img"),c1:$("med-f-c1"),c2:$("med-f-c2"),desc:$("med-f-desc")};
+const medF={name:$("med-f-name"),type:$("med-f-type"),perf:$("med-f-perf"),price:$("med-f-price"),funpay:$("med-f-funpay"),version:$("med-f-version"),extra:$("med-f-extra"),img:$("med-f-img"),c1:$("med-f-c1"),c2:$("med-f-c2"),desc:$("med-f-desc")};
 let medEditId=null;
 function mediaOwnConfig(){ return account ? catalog.find(i=>i.ownerId===account.id) || null : null; }
 function openMedia(){
@@ -1178,7 +1177,7 @@ function openMedia(){
   }
   medF.name.value=own?own.name:"";medF.type.value=own?own.type:"pvp";medF.perf.value=own?own.perf:"low";
   medF.price.value=own?own.price:0;medF.funpay.value=own?own.funpayUrl:"";medF.version.value=own?(own.version||""):"";
-  medF.client.value=own?(own.client||""):"";medF.extra.value=own?(own.extra||""):"";medF.img.value=own?(own.image||""):"";
+  medF.extra.value=own?(own.extra||""):"";medF.img.value=own?(own.image||""):"";
   medF.c1.value=own&&own.c1?own.c1:"#8b5cf6";medF.c2.value=own&&own.c2?own.c2:"#6d28d9";medF.desc.value=own?own.desc:"";
   openBackdrop(mediaBackdrop);
 }
@@ -1195,9 +1194,10 @@ $("med-save").addEventListener("click",async()=>{
   if(price<0||price>MEDIA_MAX_PRICE){medError.textContent=`Цена для медиа: от 0 до ${MEDIA_MAX_PRICE} ₽`;return}
   const existingOther=catalog.find(i=>i.ownerId===account.id&&i.id!==medEditId);
   if(existingOther){medError.textContent="У медиа может быть только один конфиг — сначала удалите текущий";return}
+  const prevOwn=medEditId?catalog.find(x=>x.id===medEditId):null;
   const item={
     id:medEditId||(name.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"-").replace(/^-|-$/g,"")+"-"+uid().slice(0,4)),
-    name,type:medF.type.value,perf:medF.perf.value,version:medF.version.value.trim(),client:medF.client.value.trim(),
+    name,type:medF.type.value,perf:medF.perf.value,version:medF.version.value.trim(),client:prevOwn?prevOwn.client:"",
     extra:medF.extra.value.trim(),price,funpayUrl:url,c1:medF.c1.value,c2:medF.c2.value,image:medF.img.value.trim(),
     ownerId:account.id,ownerNick:account.nick,desc:medF.desc.value.trim()
   };
@@ -1328,7 +1328,7 @@ function renderAdminLog(){if(!adminLogEl)return;if(!modlog.length){adminLogEl.in
 let catEditId=null;
 const catF={name:$("cat-f-name"),type:$("cat-f-type"),perf:$("cat-f-perf"),price:$("cat-f-price"),funpay:$("cat-f-funpay"),version:$("cat-f-version"),client:$("cat-f-client"),extra:$("cat-f-extra"),img:$("cat-f-img"),c1:$("cat-f-c1"),c2:$("cat-f-c2"),desc:$("cat-f-desc")};
 function renderAdminCatalog(){const tb=$("admin-cat-table");if(!tb)return;$("cat-count").textContent=catalog.length+" "+plural(catalog.length,["конфиг","конфига","конфигов"]);$("cat-mode").textContent=remoteCatalog?"синхронизирован с сервером":"локальный режим (изменения только в этом браузере)";
-  tb.innerHTML=catalog.map(i=>`<tr><td><b>${escapeHtml(i.name)}</b><span class="admin-mc">${escapeHtml(i.version||"—")} · ${escapeHtml(i.client||"—")} · ${escapeHtml(i.extra||"—")}</span></td><td>${TYPE_LABEL[i.type]||i.type}</td><td><b>${fmtPrice(i.price)}</b></td><td>${i.ownerNick?`<span class="role-pill role-media">Медиа: ${escapeHtml(i.ownerNick)}</span>`:"<span class='admin-mc'>команда</span>"}</td><td><div class="admin-actions"><button class="mini-btn" type="button" data-catedit="${i.id}">Изменить</button><button class="mini-btn danger" type="button" data-catdel="${i.id}">Удалить</button></div></td></tr>`).join("")||`<tr><td colspan="5" class="admin-empty">Каталог пуст — добавьте первый конфиг</td></tr>`}
+  tb.innerHTML=catalog.map(i=>`<tr><td><b>${escapeHtml(i.name)}</b><span class="admin-mc">${[i.version,i.client,i.extra].filter(Boolean).map(escapeHtml).join(" · ")||"—"}</span></td><td>${TYPE_LABEL[i.type]||i.type}</td><td><b>${fmtPrice(i.price)}</b></td><td>${i.ownerNick?`<span class="role-pill role-media">Медиа: ${escapeHtml(i.ownerNick)}</span>`:'<span class="admin-mc">команда</span>'}</td><td><div class="admin-actions"><button class="mini-btn" type="button" data-catedit="${i.id}">Изменить</button><button class="mini-btn danger" type="button" data-catdel="${i.id}">Удалить</button></div></td></tr>`).join("")||`<tr><td colspan="5" class="admin-empty">Каталог пуст — добавьте первый конфиг</td></tr>`}
 function catFormOpen(item){catEditId=item?item.id:null;$("cat-form-title").textContent=item?("Редактирование: "+item.name):"Новый конфиг";$("cat-form-wrap").hidden=false;
   catF.name.value=item?item.name:"";catF.type.value=item?item.type:"pvp";catF.perf.value=item?item.perf:"low";catF.price.value=item?item.price:0;catF.funpay.value=item?item.funpayUrl:"";catF.version.value=item?(item.version||""):"";catF.client.value=item?(item.client||""):"";catF.extra.value=item?(item.extra||""):"";catF.img.value=item?(item.image||""):"";catF.c1.value=item&&item.c1?item.c1:"#0891b2";catF.c2.value=item&&item.c2?item.c2:"#2563eb";catF.desc.value=item?item.desc:""}
 function catFormClose(){catEditId=null;$("cat-form-wrap").hidden=true}
