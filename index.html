@@ -2688,181 +2688,228 @@ syncFilterChips();
     } finally {
       chatSendBtn.disabled = false;
     }
-  });
-
   /* ============ АДМИН-ПАНЕЛЬ ============ */
-  const adminBg = document.getElementById("svAdminBg");
-  const adminBody = document.getElementById("svAdminBody");
-  const adminTabs = document.querySelectorAll(".svTab");
-  let adminTab = "mutes";
+const adminBg = document.getElementById("svAdminBg");
+const adminBody = document.getElementById("svAdminBody");
+const adminTabs = document.querySelectorAll(".svTab");
+let adminTab = "mutes";
 
-  if (adminBtn){
-    adminBtn.addEventListener("click", () => {
-      adminBg.classList.add("open");
-      renderAdmin();
-    });
+async function isRealAdmin(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return false;
+  const { data, error } = await sb.rpc("is_admin");
+  if (error){ console.error("is_admin:", error); return false; }
+  return data === true;
+}
+
+async function refreshRealAdmin(){
+  const real = await isRealAdmin();
+  chatList.classList.toggle("admin", real && isAdmin());
+}
+
+refreshRealAdmin();
+sb.auth.onAuthStateChange(() => refreshRealAdmin());
+
+window.__svSignOutAdmin = async () => {
+  try { await sb.auth.signOut(); } catch(e){}
+  chatList.classList.remove("admin");
+};
+
+async function openAdmin(){
+  adminBg.classList.add("open");
+  if (await isRealAdmin()){
+    adminTabs.forEach(t => t.style.display = "");
+    renderAdmin();
+  } else {
+    showAdminLogin();
   }
-  document.getElementById("svAdminX").addEventListener("click", () => adminBg.classList.remove("open"));
-  adminBg.addEventListener("click", e => { if (e.target === adminBg) adminBg.classList.remove("open"); });
+}
 
-  adminTabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      adminTab = tab.dataset.tab;
-      adminTabs.forEach(t => t.classList.toggle("is-active", t.dataset.tab === adminTab));
-      renderAdmin();
+if (adminBtn) adminBtn.addEventListener("click", openAdmin);
+document.getElementById("svAdminX").addEventListener("click", () => adminBg.classList.remove("open"));
+adminBg.addEventListener("click", e => { if (e.target === adminBg) adminBg.classList.remove("open"); });
+
+adminTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    adminTab = tab.dataset.tab;
+    adminTabs.forEach(t => t.classList.toggle("is-active", t.dataset.tab === adminTab));
+    renderAdmin();
+  });
+});
+
+function showAdminLogin(){
+  adminTabs.forEach(t => t.style.display = "none");
+  adminBody.innerHTML = `
+    <div class="svField">
+      <label>Email админа</label>
+      <input class="svInput" id="svAdminEmail" type="email" placeholder="mellik@example.com">
+    </div>
+    <div class="svField">
+      <label>Пароль</label>
+      <input class="svInput" id="svAdminPass" type="password">
+    </div>
+    <button class="svBtn" id="svAdminLoginBtn" type="button">Войти</button>
+    <div id="svAdminLoginErr" class="svMuted"></div>
+  `;
+  document.getElementById("svAdminLoginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("svAdminEmail").value.trim();
+    const password = document.getElementById("svAdminPass").value;
+    const errEl = document.getElementById("svAdminLoginErr");
+    errEl.textContent = "Вход...";
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error){ errEl.textContent = "Ошибка: " + error.message; return; }
+    const ok = await isRealAdmin();
+    if (!ok){
+      await sb.auth.signOut();
+      errEl.textContent = "Это не админ-аккаунт";
+      return;
+    }
+    adminTabs.forEach(t => t.style.display = "");
+    renderAdmin();
+  });
+}
+
+function renderAdmin(){
+  if (adminTab === "mutes") renderMutes();
+  else renderMessages();
+}
+
+/* --- Таб «Мьюты» --- */
+function renderMutes(){
+  adminBody.innerHTML = `
+    <div class="svField">
+      <label>Ник для мьюта</label>
+      <input class="svInput" id="svMuteNick" placeholder="Например, Гость-ABCD">
+    </div>
+    <div class="svField">
+      <label>Длительность</label>
+      <select class="svSelect" id="svMuteDur">
+        <option value="5">5 минут</option>
+        <option value="30">30 минут</option>
+        <option value="60">1 час</option>
+        <option value="1440" selected>1 день</option>
+        <option value="10080">7 дней</option>
+        <option value="43200">30 дней</option>
+      </select>
+    </div>
+    <div class="svField">
+      <label>Причина (необязательно)</label>
+      <input class="svInput" id="svMuteReason" placeholder="Спам / оскорбления / флуд">
+    </div>
+    <button class="svBtn" id="svMuteApply" type="button">Замутить</button>
+    <div class="svField">
+      <label>Активные мьюты</label>
+      <div id="svMuteList" class="svMuted">Загрузка...</div>
+    </div>
+  `;
+
+  document.getElementById("svMuteApply").addEventListener("click", async () => {
+    const mNick = document.getElementById("svMuteNick").value.trim();
+    const mins = parseInt(document.getElementById("svMuteDur").value, 10);
+    const reason = document.getElementById("svMuteReason").value.trim();
+    if (!mNick) return alert("Введи ник");
+
+    const until = new Date(Date.now() + mins * 60000).toISOString();
+    const { error } = await sb.from("chat_mutes").insert({
+      nick: mNick, muted_until: until, reason, muted_by: "Mellik"
     });
+    if (error){ alert("Ошибка: " + error.message); return; }
+    document.getElementById("svMuteNick").value = "";
+    document.getElementById("svMuteReason").value = "";
+    loadMuteList();
   });
 
-  function renderAdmin(){
-    if (adminTab === "mutes") renderMutes();
-    else renderMessages();
-  }
+  loadMuteList();
+}
 
-  /* --- Таб «Мьюты» --- */
-  function renderMutes(){
-    adminBody.innerHTML = `
-      <div class="svField">
-        <label>Ник для мьюта</label>
-        <input class="svInput" id="svMuteNick" placeholder="Например, Гость-ABCD">
-      </div>
-      <div class="svField">
-        <label>Длительность</label>
-        <select class="svSelect" id="svMuteDur">
-          <option value="5">5 минут</option>
-          <option value="30">30 минут</option>
-          <option value="60">1 час</option>
-          <option value="1440" selected>1 день</option>
-          <option value="10080">7 дней</option>
-          <option value="43200">30 дней</option>
-        </select>
-      </div>
-      <div class="svField">
-        <label>Причина (необязательно)</label>
-        <input class="svInput" id="svMuteReason" placeholder="Спам / оскорбления / флуд">
-      </div>
-      <button class="svBtn" id="svMuteApply" type="button">Замутить</button>
-      <div class="svField">
-        <label>Активные мьюты</label>
-        <div id="svMuteList" class="svMuted">Загрузка...</div>
-      </div>
-    `;
+async function loadMuteList(){
+  const el = document.getElementById("svMuteList");
+  if (!el) return;
+  const { data, error } = await sb
+    .from("chat_mutes")
+    .select("id,nick,muted_until,reason")
+    .gt("muted_until", new Date().toISOString())
+    .order("muted_until", { ascending: false });
+  if (error){ el.textContent = "Ошибка: " + error.message; return; }
+  if (!data.length){ el.textContent = "Активных мьютов нет"; return; }
 
-    document.getElementById("svMuteApply").addEventListener("click", async () => {
-      const mNick = document.getElementById("svMuteNick").value.trim();
-      const mins = parseInt(document.getElementById("svMuteDur").value, 10);
-      const reason = document.getElementById("svMuteReason").value.trim();
-      if (!mNick) return alert("Введи ник");
-
-      const until = new Date(Date.now() + mins * 60000).toISOString();
-      const { error } = await sb.from("chat_mutes").insert({
-        nick: mNick,
-        muted_until: until,
-        reason,
-        muted_by: "Mellik"
-      });
-      if (error) return alert("Ошибка: " + error.message);
-
-      document.getElementById("svMuteNick").value = "";
-      document.getElementById("svMuteReason").value = "";
-      loadMuteList();
+  el.innerHTML = "";
+  data.forEach(m => {
+    const line = document.createElement("div");
+    line.className = "svRowLine";
+    const until = new Date(m.muted_until).toLocaleString();
+    line.innerHTML = "<span><b>" + esc(m.nick) + "</b> до " + until +
+      (m.reason ? " — " + esc(m.reason) : "") + "</span>";
+    const btn = document.createElement("button");
+    btn.className = "svBtn svBtn-ghost";
+    btn.type = "button";
+    btn.textContent = "Размутить";
+    btn.style.padding = "6px 10px";
+    btn.style.fontSize = ".8rem";
+    btn.addEventListener("click", async () => {
+      const { error } = await sb.from("chat_mutes").delete().eq("id", m.id);
+      if (error) alert("Ошибка: " + error.message);
+      else loadMuteList();
     });
+    line.appendChild(btn);
+    el.appendChild(line);
+  });
+}
 
-    loadMuteList();
-  }
+/* --- Таб «Сообщения» --- */
+function renderMessages(){
+  adminBody.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span class="svMuted">Последние 50 сообщений</span>
+      <button class="svBtn svBtn-danger" id="svClearChat" type="button">Очистить весь чат</button>
+    </div>
+    <div id="svAdminMsgList" class="svMuted">Загрузка...</div>
+  `;
 
-  async function loadMuteList(){
-    const el = document.getElementById("svMuteList");
-    if (!el) return;
-    const { data, error } = await sb
-      .from("chat_mutes")
-      .select("id,nick,muted_until,reason")
-      .gt("muted_until", new Date().toISOString())
-      .order("muted_until", { ascending: false });
-    if (error){ el.textContent = "Ошибка: " + error.message; return; }
-    if (!data.length){ el.textContent = "Активных мьютов нет"; return; }
-
-    el.innerHTML = "";
-    data.forEach(m => {
-      const line = document.createElement("div");
-      line.className = "svRowLine";
-      const until = new Date(m.muted_until).toLocaleString();
-      line.innerHTML = "<span><b>" + esc(m.nick) + "</b> до " + until +
-        (m.reason ? " — " + esc(m.reason) : "") + "</span>";
-      const btn = document.createElement("button");
-      btn.className = "svBtn svBtn-ghost";
-      btn.type = "button";
-      btn.textContent = "Размутить";
-      btn.style.padding = "6px 10px";
-      btn.style.fontSize = ".8rem";
-      btn.addEventListener("click", async () => {
-        const { error } = await sb.from("chat_mutes").delete().eq("id", m.id);
-        if (error) alert("Ошибка: " + error.message);
-        else loadMuteList();
-      });
-      line.appendChild(btn);
-      el.appendChild(line);
-    });
-  }
-
-  /* --- Таб «Сообщения» --- */
-  function renderMessages(){
-    adminBody.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <span class="svMuted">Последние 50 сообщений</span>
-        <button class="svBtn svBtn-danger" id="svClearChat" type="button">Очистить весь чат</button>
-      </div>
-      <div id="svAdminMsgList" class="svMuted">Загрузка...</div>
-    `;
-
-    document.getElementById("svClearChat").addEventListener("click", async () => {
-      if (!confirm("Точно удалить ВСЕ сообщения чата? Это необратимо.")) return;
-      const { error } = await sb.from("chat_messages").delete().neq("id", 0);
-      if (error) return alert("Ошибка: " + error.message);
-      chatList.innerHTML = "";
-      seen.clear();
-      loadAdminMessages();
-    });
-
+  document.getElementById("svClearChat").addEventListener("click", async () => {
+    if (!confirm("Точно удалить ВСЕ сообщения чата? Это необратимо.")) return;
+    const { error } = await sb.from("chat_messages").delete().neq("id", 0);
+    if (error){ alert("Ошибка: " + error.message); return; }
+    chatList.innerHTML = "";
+    seen.clear();
     loadAdminMessages();
-  }
+  });
 
-  async function loadAdminMessages(){
-    const el = document.getElementById("svAdminMsgList");
-    if (!el) return;
-    const { data, error } = await sb
-      .from("chat_messages")
-      .select("id,nick,text")
-      .order("id", { ascending: false })
-      .limit(50);
-    if (error){ el.textContent = "Ошибка: " + error.message; return; }
-    if (!data.length){ el.textContent = "Сообщений нет"; return; }
+  loadAdminMessages();
+}
 
-    el.innerHTML = "";
-    data.forEach(m => {
-      const line = document.createElement("div");
-      line.className = "svMsgLine";
-      line.innerHTML = "<span class='meta'>" + esc(m.nick) + "</span><span class='text'>" + esc(m.text) + "</span>";
-      const btn = document.createElement("button");
-      btn.className = "svBtn svBtn-danger";
-      btn.type = "button";
-      btn.textContent = "Удалить";
-      btn.style.padding = "6px 10px";
-      btn.style.fontSize = ".8rem";
-      btn.style.alignSelf = "flex-start";
-      btn.addEventListener("click", async () => {
-        const { error } = await sb.from("chat_messages").delete().eq("id", m.id);
-        if (error) alert("Ошибка: " + error.message);
-        else {
-          removeRowById(m.id);
-          loadAdminMessages();
-        }
-      });
-      line.appendChild(btn);
-      el.appendChild(line);
+async function loadAdminMessages(){
+  const el = document.getElementById("svAdminMsgList");
+  if (!el) return;
+  const { data, error } = await sb
+    .from("chat_messages")
+    .select("id,nick,text")
+    .order("id", { ascending: false })
+    .limit(50);
+  if (error){ el.textContent = "Ошибка: " + error.message; return; }
+  if (!data.length){ el.textContent = "Сообщений нет"; return; }
+
+  el.innerHTML = "";
+  data.forEach(m => {
+    const line = document.createElement("div");
+    line.className = "svMsgLine";
+    line.innerHTML = "<span class='meta'>" + esc(m.nick) + "</span><span class='text'>" + esc(m.text) + "</span>";
+    const btn = document.createElement("button");
+    btn.className = "svBtn svBtn-danger";
+    btn.type = "button";
+    btn.textContent = "Удалить";
+    btn.style.padding = "6px 10px";
+    btn.style.fontSize = ".8rem";
+    btn.style.alignSelf = "flex-start";
+    btn.addEventListener("click", async () => {
+      const { error } = await sb.from("chat_messages").delete().eq("id", m.id);
+      if (error) alert("Ошибка: " + error.message);
+      else { removeRowById(m.id); loadAdminMessages(); }
     });
-  }
-
-})();
+    line.appendChild(btn);
+    el.appendChild(line);
+  });
+}
 </script>
 </body>
 </html>
