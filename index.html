@@ -2114,6 +2114,7 @@ function completeLogin(){
 
   session = { active: true, startAt: Date.now() };
   saveSession();
+  if (window.__svSignOutAdmin) window.__svSignOutAdmin();
 
   updateHeaderAccount();
   renderProfile();
