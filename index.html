@@ -2411,5 +2411,42 @@ syncFilterChips();
   requestAnimationFrame(tick);
 })();
 </script>
+  <!-- Supabase Realtime: онлайн-счётчик -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const sb = supabase.createClient(
+    "https://pmentofiqhesltvpragi.supabase.co",
+    "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
+  );
+
+  // добавить чип «Сейчас на сайте» в hero
+  const heroStats = document.querySelector("#view-home .hero-stats");
+  if (heroStats && !document.getElementById("online-chip")) {
+    const chip = document.createElement("span");
+    chip.className = "stat-chip";
+    chip.id = "online-chip";
+    chip.innerHTML = 'Сейчас на сайте: <b id="online-count">0</b>';
+    heroStats.appendChild(chip);
+  }
+
+  const channel = sb.channel("sharkvisuals-online", {
+    config: { presence: { key: "tab-" + Math.random().toString(36).slice(2) } }
+  });
+
+  channel
+    .on("presence", { event: "sync" }, () => {
+      const n = Object.keys(channel.presenceState()).length;
+      const el = document.getElementById("online-count");
+      if (el) el.textContent = n;
+    })
+    .subscribe(async (status) => {
+      console.log("Realtime:", status);
+      if (status === "SUBSCRIBED") {
+        await channel.track({ online_at: new Date().toISOString() });
+      }
+    });
+})();
+</script>
 </body>
 </html>
