@@ -2418,9 +2418,18 @@ syncFilterChips();
   window.__svChatInit = true;
 
   const sb = supabase.createClient(
-    "https://pmentofiqhesltvpragi.supabase.co",
-    "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
-  );
+  "https://pmentofiqhesltvpragi.supabase.co",
+  "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX",
+  {
+    realtime: {
+      heartbeatCallback: (status) => {
+        if (status === "disconnected" || status === "timeout") {
+          console.log("Realtime disconnected, reconnecting...");
+        }
+      }
+    }
+  }
+);
 
   // кнопка в шапке
   const nav = document.getElementById("nav");
