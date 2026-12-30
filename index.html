@@ -2411,252 +2411,114 @@ syncFilterChips();
   requestAnimationFrame(tick);
 })();
 </script>
-  <!-- Supabase Realtime: онлайн-счётчик -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function(){
-  const sb = supabase.createClient(
-    "https://pmentofiqhesltvpragi.supabase.co",
-    "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
-  );
-
-  // добавить чип «Сейчас на сайте» в hero
-  const heroStats = document.querySelector("#view-home .hero-stats");
-  if (heroStats && !document.getElementById("online-chip")) {
-    const chip = document.createElement("span");
-    chip.className = "stat-chip";
-    chip.id = "online-chip";
-    chip.innerHTML = 'Сейчас на сайте: <b id="online-count">0</b>';
-    heroStats.appendChild(chip);
-  }
-
-  const channel = sb.channel("sharkvisuals-online", {
-    config: { presence: { key: "tab-" + Math.random().toString(36).slice(2) } }
-  });
-
-  channel
-    .on("presence", { event: "sync" }, () => {
-      const n = Object.keys(channel.presenceState()).length;
-      const el = document.getElementById("online-count");
-      if (el) el.textContent = n;
-    })
-    .subscribe(async (status) => {
-      console.log("Realtime:", status);
-      if (status === "SUBSCRIBED") {
-        await channel.track({ online_at: new Date().toISOString() });
-      }
-    });
-})();
-</script>
- <script>
-(function(){
-  const sb = supabase.createClient(
-    "https://pmentofiqhesltvpragi.supabase.co",
-    "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
-  );
-
-  // ник: из аккаунта или гость
-  function nick(){
-    try{
-      const a = JSON.parse(localStorage.getItem("sharkvisuals_account_v1")||"null");
-      const s = JSON.parse(localStorage.getItem("sharkvisuals_session_v1")||"null");
-      if (a && s && a.nick) return a.nick;
-    }catch(e){}
-    let g = sessionStorage.getItem("nick");
-    if (!g){ g = "Гость-" + Math.random().toString(36).slice(2,6).toUpperCase(); sessionStorage.setItem("nick", g); }
-    return g;
-  }
-
-  // стили
-  const css = document.createElement("style");
-  css.textContent = `
-    #cfab{position:fixed;left:20px;bottom:20px;z-index:100;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,#0891b2,#2563eb);box-shadow:0 12px 26px -10px rgba(8,145,178,.65)}
-    #cpanel{position:fixed;left:20px;bottom:84px;z-index:100;width:min(340px,calc(100vw - 40px));height:min(480px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1px solid #ccc;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -18px rgba(0,0,0,.5)}
-    html[data-theme="dark"] #cpanel{background:#0b1824;border-color:#234;color:#e6f6fb}
-    #cpanel.open{display:flex}
-    #chead{padding:10px 14px;font-weight:700;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
-    html[data-theme="dark"] #chead{border-color:#234}
-    #chead button{background:none;border:0;font-size:1rem;cursor:pointer;color:inherit}
-    #cmsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-    .cm{max-width:85%;padding:7px 11px;border-radius:12px;background:#eef3f7;font-size:.88rem;word-wrap:break-word}
-    html[data-theme="dark"] .cm{background:#15263a}
-    .cm.own{align-self:flex-end;background:linear-gradient(120deg,#0891b2,#2563eb);color:#fff}
-    .cm b{font-size:.7rem;display:block;opacity:.7;font-weight:700;margin-bottom:2px}
-    #cform{display:flex;gap:6px;padding:8px;border-top:1px solid #ddd}
-    html[data-theme="dark"] #cform{border-color:#234}
-    #cform input{flex:1;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid #ccc;font:inherit;font-size:.9rem;background:transparent;color:inherit}
-    #cform button{padding:9px 14px;border-radius:9px;border:0;cursor:pointer;font-weight:700;color:#fff;background:linear-gradient(120deg,#0891b2,#2563eb)}
-  `;
-  document.head.appendChild(css);
-
-  // html
-  document.body.insertAdjacentHTML("beforeend", `
-    <button id="cfab" aria-label="Чат">💬</button>
-    <div id="cpanel">
-      <div id="chead"><span>Чат</span><button id="cclose">✕</button></div>
-      <div id="cmsgs"></div>
-      <form id="cform" autocomplete="off">
-        <input id="cinput" maxlength="400" placeholder="Сообщение...">
-        <button type="submit">→</button>
-      </form>
-    </div>
-  `);
-
-  const fab = document.getElementById("cfab");
-  const panel = document.getElementById("cpanel");
-  const msgs = document.getElementById("cmsgs");
-  const form = document.getElementById("cform");
-  const input = document.getElementById("cinput");
-
-  const myNick = nick();
-
-  const ch = sb.channel("shark-chat", { config: { broadcast: { self: true } } });
-  ch.on("broadcast", { event: "m" }, ({ payload }) => add(payload))
-    .subscribe(s => console.log("chat:", s));
-
-  function add(m){
-    const d = document.createElement("div");
-    d.className = "cm" + (m.n === myNick ? " own" : "");
-    d.innerHTML = "<b></b>";
-    d.querySelector("b").textContent = m.n;
-    d.append(m.t);
-    msgs.appendChild(d);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  fab.onclick = () => { panel.classList.toggle("open"); if (panel.classList.contains("open")) input.focus(); };
-  document.getElementById("cclose").onclick = () => panel.classList.remove("open");
-  form.onsubmit = e => {
-    e.preventDefault();
-    const t = input.value.trim();
-    if (!t) return;
-    ch.send({ type: "broadcast", event: "m", payload: { n: myNick, t } });
-    input.value = "";
-  };
-})();
-</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
+  // чтобы не было двух клиентов, если где-то ещё создавался
+  if (window.__svChatInit) return;
+  window.__svChatInit = true;
+
   const sb = supabase.createClient(
     "https://pmentofiqhesltvpragi.supabase.co",
     "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
   );
 
-  // Кнопка в шапке
   const nav = document.getElementById("nav");
   const discord = nav.querySelector(".nav-cta");
-  const chatBtn = document.createElement("button");
-  chatBtn.className = "nav-link";
-  chatBtn.type = "button";
-  chatBtn.textContent = "Чат";
-  nav.insertBefore(chatBtn, discord);
+  const btn = document.createElement("button");
+  btn.className = "nav-link";
+  btn.type = "button";
+  btn.textContent = "Чат";
+  nav.insertBefore(btn, discord);
 
-  // Стили
   const style = document.createElement("style");
   style.textContent = `
-    .cb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:var(--overlay-bg);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.2s}
-    .cb.open{opacity:1;visibility:visible}
-    .cm{width:100%;max-width:460px;height:540px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--modal-bg);border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-    .ct{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--profile-topbar-bg);font-weight:700}
-    .cst{font-size:.75rem;font-weight:600;color:var(--muted);margin-left:8px}
-    .cx{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface-solid);color:var(--text);cursor:pointer}
-    .cmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
-    .crow{max-width:85%;padding:8px 11px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.9rem;word-break:break-word}
-    .crow.own{align-self:flex-end;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);border-color:transparent}
-    .crow b{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px}
-    .cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-    .ci{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font:inherit}
-    .cs{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);font-weight:700;cursor:pointer}
+    #svChatBg{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:var(--overlay-bg);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.2s}
+    #svChatBg.open{opacity:1;visibility:visible}
+    #svChatWin{width:100%;max-width:460px;height:540px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--modal-bg);border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+    #svChatTop{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--profile-topbar-bg);font-weight:700}
+    #svChatState{font-size:.75rem;font-weight:600;color:var(--muted);margin-left:8px}
+    #svChatX{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface-solid);color:var(--text);cursor:pointer}
+    #svChatList{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .svRow{max-width:85%;padding:8px 11px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.9rem;word-break:break-word}
+    .svRow.own{align-self:flex-end;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);border-color:transparent}
+    .svRow b{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px}
+    #svChatForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+    #svChatInput{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font:inherit}
+    #svChatSend{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);font-weight:700;cursor:pointer}
   `;
   document.head.appendChild(style);
 
-  // Окно
   document.body.insertAdjacentHTML("beforeend", `
-    <div class="cb" id="cb">
-      <div class="cm">
-        <div class="ct">
-          <span>Чат <span class="cst" id="cst">подключение...</span></span>
-          <button class="cx" id="cx">✕</button>
+    <div id="svChatBg">
+      <div id="svChatWin">
+        <div id="svChatTop">
+          <span>Чат <span id="svChatState">подключение...</span></span>
+          <button id="svChatX" type="button">✕</button>
         </div>
-        <div class="cmsgs" id="cmsgs"></div>
-        <form class="cf" id="cf" autocomplete="off">
-          <input class="ci" id="ci" maxlength="500" placeholder="Сообщение...">
-          <button class="cs" type="submit">→</button>
+        <div id="svChatList"></div>
+        <form id="svChatForm" autocomplete="off">
+          <input id="svChatInput" maxlength="500" placeholder="Сообщение...">
+          <button id="svChatSend" type="submit">→</button>
         </form>
       </div>
     </div>
   `);
 
-  const cb = document.getElementById("cb");
-  const cmsgs = document.getElementById("cmsgs");
-  const cf = document.getElementById("cf");
-  const ci = document.getElementById("ci");
-  const cst = document.getElementById("cst");
+  const bg = document.getElementById("svChatBg");
+  const list = document.getElementById("svChatList");
+  const form = document.getElementById("svChatForm");
+  const input = document.getElementById("svChatInput");
+  const stateEl = document.getElementById("svChatState");
 
-  // Ник
-  let nick = sessionStorage.getItem("chat_nick");
-  if (!nick) {
-    try {
+  let nick = sessionStorage.getItem("sv_chat_nick");
+  if (!nick){
+    try{
       const a = JSON.parse(localStorage.getItem("sharkvisuals_account_v1") || "null");
       const s = JSON.parse(localStorage.getItem("sharkvisuals_session_v1") || "null");
       if (a && s && a.nick) nick = a.nick;
-    } catch(e){}
+    }catch(e){}
     if (!nick) nick = "Гость-" + Math.random().toString(36).slice(2,6).toUpperCase();
-    sessionStorage.setItem("chat_nick", nick);
+    sessionStorage.setItem("sv_chat_nick", nick);
   }
 
-  // Канал — новый, явно публичный
-  const channel = sb.channel("shark-chat-v2", {
-    config: {
-      broadcast: { self: true },
-      private: false
-    }
+  const channel = sb.channel("shark-chat-v3", {
+    config: { broadcast: { self: true }, private: false }
   });
 
   channel
     .on("broadcast", { event: "msg" }, ({ payload }) => {
+      console.log("RECV:", payload);
       if (!payload || !payload.text) return;
-      add(payload.nick, payload.text);
+      const row = document.createElement("div");
+      row.className = "svRow" + (payload.nick === nick ? " own" : "");
+      const b = document.createElement("b");
+      b.textContent = payload.nick;
+      row.appendChild(b);
+      row.appendChild(document.createTextNode(payload.text));
+      list.appendChild(row);
+      list.scrollTop = list.scrollHeight;
     })
     .subscribe((status) => {
-      console.log("CHAT:", status);
-      if (status === "SUBSCRIBED") {
-        cst.textContent = "🟢 онлайн";
-      } else {
-        cst.textContent = "🔴 " + status;
-      }
+      console.log("SVCHAT:", status);
+      stateEl.textContent = status === "SUBSCRIBED" ? "🟢 онлайн" : "🔴 " + status;
     });
 
-  function add(n, t){
-    const d = document.createElement("div");
-    d.className = "crow" + (n === nick ? " own" : "");
-    const b = document.createElement("b");
-    b.textContent = n;
-    d.appendChild(b);
-    d.appendChild(document.createTextNode(t));
-    cmsgs.appendChild(d);
-    cmsgs.scrollTop = cmsgs.scrollHeight;
-  }
+  btn.addEventListener("click", () => {
+    bg.classList.add("open");
+    setTimeout(() => input.focus(), 50);
+  });
+  document.getElementById("svChatX").addEventListener("click", () => bg.classList.remove("open"));
+  bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
 
-  chatBtn.onclick = () => {
-    cb.classList.add("open");
-    ci.focus();
-  };
-  document.getElementById("cx").onclick = () => cb.classList.remove("open");
-  cb.onclick = (e) => { if (e.target === cb) cb.classList.remove("open"); };
-
-  cf.onsubmit = (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const t = ci.value.trim();
-    if (!t) return;
-    ci.value = "";
-    channel.send({
-      type: "broadcast",
-      event: "msg",
-      payload: { nick, text: t }
-    });
-  };
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    console.log("SEND:", { nick, text });
+    channel.send({ type: "broadcast", event: "msg", payload: { nick, text } });
+  });
 })();
 </script>
 </body>
