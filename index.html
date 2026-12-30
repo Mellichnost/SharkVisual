@@ -2610,10 +2610,10 @@ syncFilterChips();
         if (row && row.id != null) removeRowById(row.id);
       }
     )
-    .subscribe((status) => {
-      console.log("SVCHAT:", status);
+    .subscribe((status, err) => {
+      console.log("SVCHAT:", status, err);
       if (status === "SUBSCRIBED"){
-        if (!chatState.textContent.startsWith("🔴")) chatState.textContent = "🟢 онлайн";
+        if (!chatState.textContent. startsWith("🔴")) chatState.textContent = "🟢 онлайн";
       } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT"){
         chatState.textContent = "🔴 " + status;
       }
