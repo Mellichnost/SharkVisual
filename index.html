@@ -708,6 +708,17 @@
     color:#ffffff;
     background:linear-gradient(120deg,#0891b2,#2563eb);
   }
+  .auth-quick{margin-bottom:16px;display:grid;gap:8px}
+  .auth-quick-label{font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .auth-quick-list{display:flex;flex-wrap:wrap;gap:6px}
+  .auth-quick-chip{
+    padding:6px 11px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.8rem;font-weight:600;color:var(--text);
+    background:var(--surface-muted);border:1px solid var(--line);
+    transition:border-color .18s,color .18s;
+  }
+  .auth-quick-chip:hover{border-color:var(--accent);color:var(--accent-deep)}
+
   .form-field{display:grid;gap:6px;margin-bottom:14px}
   .form-field label{font-size:.78rem;font-weight:700;color:var(--muted)}
   .form-input{
@@ -846,6 +857,9 @@
     border:1px solid var(--line);
   }
   html[data-theme="dark"] .role-pill{background:rgba(255,255,255,.05)}
+  .role-pill.admin-role-admin{
+    color:#fff;background:linear-gradient(120deg,#7c3aed,#2563eb);border-color:transparent;
+  }
 
   .profile-stats{
     padding:20px;border-radius:16px;
@@ -900,7 +914,74 @@
 
   .profile-footer-actions{
     padding:0 22px 22px;
-    display:flex;justify-content:flex-end;
+    display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+  }
+
+  /* ============ Админ-панель ============ */
+  .admin-modal{
+    width:100%;max-width:880px;
+    background:var(--modal-bg);border:1px solid var(--line-strong);
+    border-radius:20px;overflow:hidden;
+    box-shadow:0 28px 68px -24px rgba(9, 54, 78, .48);
+    transform:translateY(12px) scale(.98);
+    transition:transform .22s, background .25s;
+    max-height:calc(100vh - 36px);
+    display:flex;flex-direction:column;
+  }
+  .modal-backdrop.is-open .admin-modal{transform:translateY(0) scale(1)}
+  .admin-badge{
+    padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;
+    color:var(--accent-deep);background:var(--accent-soft);
+    border:1px solid var(--line-strong);
+  }
+  .admin-body{overflow-y:auto;padding:18px 22px 22px;display:grid;gap:14px;align-content:start}
+  .admin-toolbar{display:grid;grid-template-columns:1fr auto;gap:12px}
+  .admin-clear-btn{padding:11px 16px;font-size:.86rem;white-space:nowrap}
+  .admin-note{
+    padding:12px 14px;border-radius:12px;font-size:.82rem;color:var(--muted);
+    background:var(--surface-muted);border:1px solid var(--line);
+  }
+  .admin-list{display:grid;gap:10px}
+  .admin-row{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 16px;border-radius:14px;
+    background:var(--surface-muted);border:1px solid var(--line);
+    transition:border-color .18s;
+  }
+  .admin-row:hover{border-color:var(--line-strong)}
+  .admin-avatar{
+    width:42px;height:42px;border-radius:50%;flex:none;
+    display:grid;place-items:center;
+    font-family:"Space Grotesk",sans-serif;font-size:1rem;font-weight:700;
+    color:#fff;background:linear-gradient(135deg,#0891b2,#2563eb);
+    text-transform:uppercase;
+  }
+  .admin-info{flex:1;min-width:0;display:grid;gap:4px}
+  .admin-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .admin-name{font-weight:700;font-size:.96rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-meta{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+  .admin-pass code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.78rem;padding:1px 6px;border-radius:6px;
+    background:var(--accent-soft);border:1px solid var(--line);color:var(--accent-deep);
+  }
+  .admin-you{
+    padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:700;
+    color:#fff;background:linear-gradient(120deg,#0891b2,#2563eb);
+  }
+  .admin-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:none}
+  .admin-act{
+    padding:7px 11px;border-radius:9px;cursor:pointer;
+    font:inherit;font-size:.76rem;font-weight:700;color:var(--muted);
+    background:var(--surface-solid);border:1px solid var(--line);
+    transition:color .18s,border-color .18s;
+  }
+  html[data-theme="dark"] .admin-act{background:rgba(255,255,255,.04)}
+  .admin-act:hover{color:var(--text);border-color:var(--accent)}
+  .admin-act-del:hover{color:#e11d48;border-color:rgba(244,63,94,.55)}
+  .admin-empty{
+    padding:36px 20px;text-align:center;color:var(--muted);
+    background:var(--surface-muted);border:1px dashed var(--line-strong);border-radius:14px;
   }
 
   /* ============ Футер ============ */
@@ -980,6 +1061,12 @@
     .hero{padding:40px 0 28px}
   }
 
+  @media (max-width:640px){
+    .admin-toolbar{grid-template-columns:1fr}
+    .admin-row{flex-wrap:wrap}
+    .admin-actions{width:100%;justify-content:flex-start}
+  }
+
   @media (max-width:520px){
     .grid{grid-template-columns:1fr}
     .btn,.btn-discord-footer{width:100%}
@@ -989,6 +1076,7 @@
     .profile-grid{padding:16px}
     .profile-footer-actions{padding:0 16px 16px}
     .profile-footer-actions .btn{width:100%}
+    .admin-body{padding:14px}
     .toast{left:16px;right:16px;bottom:16px;max-width:none}
   }
 
@@ -1317,6 +1405,11 @@
       <button class="auth-tab" type="button" data-auth-tab="login" role="tab" aria-selected="false">Вход</button>
     </div>
 
+    <div class="auth-quick" id="auth-quick" style="display:none">
+      <span class="auth-quick-label">Сохранённые аккаунты (это устройство)</span>
+      <div class="auth-quick-list" id="auth-quick-list"></div>
+    </div>
+
     <form id="auth-form" novalidate>
       <div class="form-field">
         <label for="auth-nick">Ник в SharkVisuals</label>
@@ -1431,8 +1524,48 @@
       </div>
 
       <div class="profile-footer-actions">
+        <button class="btn btn-ghost" type="button" id="admin-open-btn" style="display:none">Админ-панель</button>
         <button class="btn btn-danger" type="button" id="logout-btn">Выйти из аккаунта</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Админ-панель ============ -->
+<div class="modal-backdrop" id="admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-title" aria-hidden="true">
+  <div class="admin-modal">
+    <div class="profile-topbar">
+      <div class="profile-topbar-left" id="admin-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        Админ-панель · Аккаунты
+      </div>
+
+      <div class="profile-topbar-right">
+        <span class="admin-badge" id="admin-count">0 аккаунтов</span>
+        <button class="profile-close" id="admin-close" type="button" aria-label="Закрыть админ-панель">✕</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+      <div class="admin-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input class="search-input" id="admin-search" type="search" placeholder="Поиск по нику или email..." aria-label="Поиск по аккаунтам">
+        </div>
+        <button class="btn btn-danger admin-clear-btn" type="button" id="admin-clear">Очистить все аккаунты</button>
+      </div>
+
+      <div class="admin-note">
+        Все аккаунты хранятся локально в этом браузере (localStorage) — это демо-режим без сервера. Пароли видны здесь, потому что хранятся в открытом виде.
+      </div>
+
+      <div class="admin-list" id="admin-list"></div>
     </div>
   </div>
 </div>
@@ -1583,10 +1716,12 @@ const state = {
   sort: "default"
 };
 
-/* localStorage */
+/* ============ localStorage ============ */
 const FAV_KEY = "sharkvisuals_favorites_v1";
-const ACCOUNT_KEY = "sharkvisuals_account_v1";
+const ACCOUNTS_KEY = "sharkvisuals_accounts_v1";
+const CURRENT_KEY = "sharkvisuals_current_v1";
 const SESSION_KEY = "sharkvisuals_session_v1";
+const LEGACY_ACCOUNT_KEY = "sharkvisuals_account_v1";
 
 let favorites = new Set();
 try{
@@ -1598,30 +1733,93 @@ function saveFavorites(){
   try{ localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); }catch(e){}
 }
 
-let account = null;
+/* ============ Аккаунты ============ */
+let accounts = [];
+let currentAccountId = null;
+let account = null;   // текущий активный аккаунт (объект из accounts) или null
 let session = null;
 let profileTickTimer = null;
 
-function loadAccount(){
+function makeAccountId(){
+  return "acc_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function saveAccounts(){
+  try{ localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }catch(e){}
+}
+
+function loadAccounts(){
+  accounts = [];
   try{
-    const raw = localStorage.getItem(ACCOUNT_KEY);
-    account = raw ? JSON.parse(raw) : null;
-  }catch(e){ account = null; }
+    const raw = localStorage.getItem(ACCOUNTS_KEY);
+    if (raw){
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) accounts = parsed.filter(Boolean);
+    }
+    // Миграция старого одиночного аккаунта
+    if (!accounts.length){
+      const legacyRaw = localStorage.getItem(LEGACY_ACCOUNT_KEY);
+      if (legacyRaw){
+        const legacy = JSON.parse(legacyRaw);
+        if (legacy && legacy.nick){
+          legacy.id = legacy.id || makeAccountId();
+          legacy.role = legacy.role || "admin";
+          accounts.push(legacy);
+          saveAccounts();
+        }
+      }
+    }
+  }catch(e){ accounts = []; }
+
+  accounts.forEach(a => {
+    if (!a.id) a.id = makeAccountId();
+    if (!a.role) a.role = "player";
+    if (!a.visits) a.visits = 0;
+    if (!a.totalMs) a.totalMs = 0;
+    if (!a.createdAt) a.createdAt = Date.now();
+  });
+
+  try{ currentAccountId = localStorage.getItem(CURRENT_KEY) || null; }catch(e){ currentAccountId = null; }
+  account = accounts.find(a => a.id === currentAccountId) || null;
+  if (!account) currentAccountId = null;
 }
-function saveAccount(){
-  try{ localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account)); }catch(e){}
-}
+
 function loadSession(){
   try{
     const raw = localStorage.getItem(SESSION_KEY);
     session = raw ? JSON.parse(raw) : null;
   }catch(e){ session = null; }
+  if (session && (!account || session.accountId !== account.id)){
+    session = null;
+  }
 }
+
 function saveSession(){
   try{
     if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
     else localStorage.removeItem(SESSION_KEY);
   }catch(e){}
+}
+
+function setCurrentAccountId(id){
+  currentAccountId = id || null;
+  try{
+    if (id) localStorage.setItem(CURRENT_KEY, id);
+    else localStorage.removeItem(CURRENT_KEY);
+  }catch(e){}
+}
+
+function escapeHtml(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function roleLabel(role){
+  return role === "admin" ? "Администратор" : "Игрок";
 }
 
 /* ============ SPA-экраны ============ */
@@ -1869,8 +2067,20 @@ function showToast(msg){
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3400);
 }
 
-/* ============ Модалка пакета ============ */
+/* ============ Модалки: база ============ */
 const modalBackdrop = document.getElementById("modal-backdrop");
+const authBackdrop = document.getElementById("auth-backdrop");
+const profileBackdrop = document.getElementById("profile-backdrop");
+const adminBackdrop = document.getElementById("admin-backdrop");
+
+function isAnyModalOpen(){
+  return modalBackdrop.classList.contains("is-open") ||
+         authBackdrop.classList.contains("is-open") ||
+         profileBackdrop.classList.contains("is-open") ||
+         adminBackdrop.classList.contains("is-open");
+}
+
+/* ============ Модалка пакета ============ */
 const modalImg = document.getElementById("modal-img");
 const modalTitle = document.getElementById("modal-title");
 const modalTags = document.getElementById("modal-tags");
@@ -1929,8 +2139,6 @@ function toggleFavorite(id){
 }
 
 /* ============ Авторизация и профиль ============ */
-const authBackdrop = document.getElementById("auth-backdrop");
-const profileBackdrop = document.getElementById("profile-backdrop");
 const authForm = document.getElementById("auth-form");
 const authNick = document.getElementById("auth-nick");
 const authEmail = document.getElementById("auth-email");
@@ -1945,10 +2153,18 @@ const authClose = document.getElementById("auth-close");
 
 let authMode = "register";
 
-function isAnyModalOpen(){
-  return modalBackdrop.classList.contains("is-open") ||
-         authBackdrop.classList.contains("is-open") ||
-         profileBackdrop.classList.contains("is-open");
+function renderAuthQuick(){
+  const wrap = document.getElementById("auth-quick");
+  const list = document.getElementById("auth-quick-list");
+  if (!accounts.length){
+    wrap.style.display = "none";
+    list.innerHTML = "";
+    return;
+  }
+  wrap.style.display = "";
+  list.innerHTML = accounts.map(a =>
+    `<button class="auth-quick-chip" type="button" data-quick-acc="${a.id}">${escapeHtml(a.nick)}</button>`
+  ).join("");
 }
 
 function setAuthMode(mode){
@@ -1959,18 +2175,22 @@ function setAuthMode(mode){
     tab.setAttribute("aria-selected", String(active));
   });
 
+  const quick = document.getElementById("auth-quick");
+
   if (mode === "register"){
     authTitle.textContent = "Регистрация в SharkVisuals";
     authSubmit.textContent = "Зарегистрироваться";
-    authHint.textContent = "После регистрации откроется профиль SharkVisuals.";
+    authHint.textContent = "После регистрации откроется профиль SharkVisuals. Первый аккаунт становится администратором.";
     fieldEmail.style.display = "";
     authPass.setAttribute("autocomplete", "new-password");
+    quick.style.display = "none";
   } else {
     authTitle.textContent = "Вход в SharkVisuals";
     authSubmit.textContent = "Войти";
-    authHint.textContent = "Введите ник и пароль, указанные при регистрации.";
+    authHint.textContent = "Введите ник и пароль. Или выбери сохранённый аккаунт выше.";
     fieldEmail.style.display = "none";
     authPass.setAttribute("autocomplete", "current-password");
+    renderAuthQuick();
   }
   authError.textContent = "";
 }
@@ -1996,7 +2216,7 @@ function closeAuth(){
 
 function openProfile(){
   if (!account || !session){
-    openAuth("register");
+    openAuth(accounts.length ? "login" : "register");
     return;
   }
   renderProfile();
@@ -2060,7 +2280,14 @@ function renderProfile(){
   document.getElementById("stats-nick").textContent = account.nick;
   document.getElementById("profile-sub").textContent = "Бесплатный доступ";
   document.getElementById("profile-date").textContent = formatDate(account.createdAt);
-  document.getElementById("profile-role").textContent = "Игрок";
+
+  const roleEl = document.getElementById("profile-role");
+  roleEl.textContent = roleLabel(account.role);
+  roleEl.classList.toggle("admin-role-admin", account.role === "admin");
+
+  const adminBtn = document.getElementById("admin-open-btn");
+  adminBtn.style.display = account.role === "admin" ? "" : "none";
+
   document.getElementById("stats-visits").textContent = account.visits || 0;
 
   const mcInput = document.getElementById("mc-nick");
@@ -2110,9 +2337,10 @@ function stopProfileTimers(){
 function completeLogin(){
   if (!account) return;
   account.visits = (Number(account.visits) || 0) + 1;
-  saveAccount();
+  setCurrentAccountId(account.id);
+  saveAccounts();
 
-  session = { active: true, startAt: Date.now() };
+  session = { active: true, startAt: Date.now(), accountId: account.id };
   saveSession();
 
   updateHeaderAccount();
@@ -2126,11 +2354,13 @@ function logout(){
   if (account && session){
     const elapsed = Date.now() - session.startAt;
     account.totalMs = (Number(account.totalMs) || 0) + Math.max(0, elapsed);
-    saveAccount();
+    saveAccounts();
   }
 
   session = null;
   saveSession();
+  account = null;
+  setCurrentAccountId(null);
   updateHeaderAccount();
   closeProfile();
   stopProfileTimers();
@@ -2163,7 +2393,15 @@ authForm.addEventListener("submit", e => {
       return;
     }
 
-    account = {
+    const taken = accounts.some(a => (a.nick || "").toLowerCase() === nick.toLowerCase());
+    if (taken){
+      authError.textContent = "Этот ник уже занят. Выбери другой или войди.";
+      authNick.focus();
+      return;
+    }
+
+    const newAcc = {
+      id: makeAccountId(),
       nick,
       email,
       pass,
@@ -2171,25 +2409,44 @@ authForm.addEventListener("submit", e => {
       mcNick: "",
       visits: 0,
       totalMs: 0,
-      bannerTheme: 0
+      bannerTheme: 0,
+      role: accounts.length === 0 ? "admin" : "player"
     };
-    saveAccount();
+    accounts.push(newAcc);
+    saveAccounts();
+    account = newAcc;
     completeLogin();
   } else {
-    if (!account){
-      authError.textContent = "Аккаунт ещё не зарегистрирован на этом устройстве. Перейди на вкладку «Регистрация».";
+    const found = accounts.find(a => (a.nick || "").toLowerCase() === nick.toLowerCase());
+    if (!found){
+      authError.textContent = accounts.length
+        ? "Аккаунт с таким ником не найден на этом устройстве."
+        : "Аккаунтов ещё нет — зарегистрируйся.";
       return;
     }
-    if (account.nick.toLowerCase() !== nick.toLowerCase() || account.pass !== pass){
-      authError.textContent = "Неверный ник или пароль.";
+    if (found.pass !== pass){
+      authError.textContent = "Неверный пароль.";
+      authPass.focus();
       return;
     }
+    account = found;
     completeLogin();
   }
 });
 
 authTabs.forEach(tab => {
   tab.addEventListener("click", () => setAuthMode(tab.dataset.authTab));
+});
+
+document.getElementById("auth-quick-list").addEventListener("click", e => {
+  const chip = e.target.closest("[data-quick-acc]");
+  if (!chip) return;
+  const acc = accounts.find(a => a.id === chip.dataset.quickAcc);
+  if (!acc) return;
+  authNick.value = acc.nick;
+  authPass.value = acc.pass;
+  authError.textContent = "";
+  showToast(`Подставлены данные аккаунта «${acc.nick}» (демо-режим)`);
 });
 
 authClose.addEventListener("click", closeAuth);
@@ -2199,7 +2456,7 @@ authBackdrop.addEventListener("click", e => {
 
 document.getElementById("account-btn").addEventListener("click", () => {
   if (account && session) openProfile();
-  else openAuth(account ? "login" : "register");
+  else openAuth(accounts.length ? "login" : "register");
 });
 
 document.getElementById("profile-close").addEventListener("click", closeProfile);
@@ -2210,7 +2467,7 @@ profileBackdrop.addEventListener("click", e => {
 document.getElementById("profile-theme-btn").addEventListener("click", () => {
   if (!account) return;
   account.bannerTheme = ((Number(account.bannerTheme) || 0) + 1) % 3;
-  saveAccount();
+  saveAccounts();
   renderProfile();
   showToast("Оформление баннера изменено");
 });
@@ -2223,15 +2480,185 @@ document.getElementById("mc-save").addEventListener("click", () => {
     return;
   }
   account.mcNick = mcNick;
-  saveAccount();
+  saveAccounts();
   renderProfile();
   showToast(`Ник Minecraft «${mcNick}» сохранён`);
 });
 
 document.getElementById("logout-btn").addEventListener("click", logout);
 
+/* ============ Админ-панель ============ */
+const adminList = document.getElementById("admin-list");
+const adminSearch = document.getElementById("admin-search");
+const adminCount = document.getElementById("admin-count");
+let adminQuery = "";
+
+function pluralAccounts(n){
+  const n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return "аккаунт";
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return "аккаунта";
+  return "аккаунтов";
+}
+
+function openAdmin(){
+  if (!account || account.role !== "admin"){
+    showToast("Админ-панель доступна только администратору");
+    return;
+  }
+  adminQuery = "";
+  adminSearch.value = "";
+  renderAdmin();
+  adminBackdrop.classList.add("is-open");
+  adminBackdrop.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeAdmin(){
+  adminBackdrop.classList.remove("is-open");
+  adminBackdrop.setAttribute("aria-hidden", "true");
+  if (!isAnyModalOpen()) document.body.style.overflow = "";
+}
+
+function renderAdmin(){
+  const q = adminQuery.trim().toLowerCase();
+  const list = accounts.filter(a => {
+    if (!q) return true;
+    return (a.nick || "").toLowerCase().includes(q) ||
+           (a.email || "").toLowerCase().includes(q);
+  });
+
+  adminCount.textContent = `${accounts.length} ${pluralAccounts(accounts.length)}`;
+
+  if (!list.length){
+    adminList.innerHTML = `<div class="admin-empty">${
+      accounts.length
+        ? "По запросу ничего не найдено."
+        : "Аккаунтов пока нет. Зарегистрируйся — первый аккаунт станет администратором."
+    }</div>`;
+    return;
+  }
+
+  adminList.innerHTML = list.map(acc => {
+    const isAdmin = acc.role === "admin";
+    const isYou = acc.id === currentAccountId;
+    return `
+    <div class="admin-row" data-admin-id="${acc.id}">
+      <div class="admin-avatar">${escapeHtml(getNickInitial(acc.nick))}</div>
+      <div class="admin-info">
+        <div class="admin-name-row">
+          <span class="admin-name">${escapeHtml(acc.nick)}</span>
+          <span class="role-pill ${isAdmin ? "admin-role-admin" : ""}">${roleLabel(acc.role)}</span>
+          ${isYou ? `<span class="admin-you">это вы</span>` : ""}
+        </div>
+        <div class="admin-meta">
+          ${escapeHtml(acc.email || "email не указан")} · рег. ${formatDate(acc.createdAt)} ·
+          заходов: ${Number(acc.visits) || 0} · всего: ${formatHMS(Number(acc.totalMs) || 0)}
+        </div>
+        <div class="admin-meta admin-pass">
+          Пароль: <code>${escapeHtml(acc.pass)}</code> · Minecraft: ${escapeHtml(acc.mcNick || "—")}
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button class="admin-act" type="button" data-admin-toggle="${acc.id}">
+          ${isAdmin ? "Снять админа" : "Сделать админом"}
+        </button>
+        <button class="admin-act admin-act-del" type="button" data-admin-delete="${acc.id}">
+          Удалить
+        </button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+adminSearch.addEventListener("input", e => {
+  adminQuery = e.target.value;
+  renderAdmin();
+});
+
+document.getElementById("admin-close").addEventListener("click", closeAdmin);
+adminBackdrop.addEventListener("click", e => {
+  if (e.target === adminBackdrop) closeAdmin();
+});
+
+document.getElementById("admin-open-btn").addEventListener("click", openAdmin);
+
+document.getElementById("admin-clear").addEventListener("click", () => {
+  if (!accounts.length){
+    showToast("Аккаунтов и так нет");
+    return;
+  }
+  if (!window.confirm("Удалить все аккаунты? Это действие нельзя отменить.")) return;
+
+  accounts = [];
+  saveAccounts();
+
+  session = null;
+  saveSession();
+  account = null;
+  setCurrentAccountId(null);
+
+  updateHeaderAccount();
+  stopProfileTimers();
+  closeProfile();
+  renderAdmin();
+  showToast("Все аккаунты удалены");
+});
+
+adminList.addEventListener("click", e => {
+  const toggleBtn = e.target.closest("[data-admin-toggle]");
+  if (toggleBtn){
+    const id = toggleBtn.dataset.adminToggle;
+    const acc = accounts.find(a => a.id === id);
+    if (!acc) return;
+
+    if (acc.role === "admin"){
+      const admins = accounts.filter(a => a.role === "admin").length;
+      if (admins <= 1){
+        showToast("Должен остаться хотя бы один администратор");
+        return;
+      }
+      acc.role = "player";
+    } else {
+      acc.role = "admin";
+    }
+
+    saveAccounts();
+    renderAdmin();
+    if (account && account.id === acc.id) renderProfile();
+    showToast(`Роль «${acc.nick}»: ${roleLabel(acc.role)}`);
+    return;
+  }
+
+  const delBtn = e.target.closest("[data-admin-delete]");
+  if (delBtn){
+    const id = delBtn.dataset.adminDelete;
+    const acc = accounts.find(a => a.id === id);
+    if (!acc) return;
+    if (!window.confirm(`Удалить аккаунт «${acc.nick}»?`)) return;
+
+    const wasCurrent = acc.id === currentAccountId;
+    accounts = accounts.filter(a => a.id !== id);
+    saveAccounts();
+
+    if (wasCurrent){
+      session = null;
+      saveSession();
+      account = null;
+      setCurrentAccountId(null);
+      updateHeaderAccount();
+      stopProfileTimers();
+      closeProfile();
+    }
+
+    renderAdmin();
+    showToast(`Аккаунт «${acc.nick}» удалён`);
+    return;
+  }
+});
+
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
+  if (adminBackdrop.classList.contains("is-open")){ closeAdmin(); return; }
   if (modalBackdrop.classList.contains("is-open")) closeModal();
   if (authBackdrop.classList.contains("is-open")) closeAuth();
   if (profileBackdrop.classList.contains("is-open")) closeProfile();
@@ -2352,8 +2779,8 @@ burger.addEventListener("click", () => {
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("stat-total").textContent = catalog.length;
 
-/* Загрузка аккаунта */
-loadAccount();
+/* Загрузка аккаунтов и сессии */
+loadAccounts();
 loadSession();
 updateHeaderAccount();
 syncFilterChips();
