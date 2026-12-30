@@ -1358,15 +1358,11 @@ if (heroArt){
   });
   heroArt.addEventListener("mouseleave", () => { svg.style.transform = ""; });
 }
-
-/* =========================================================
-   Каталог: рендер / фильтры
+  
+</script>
+  /* =========================================================
+   Каталог: изображения, рендер, фильтры
    ========================================================= */
-const catalogGrid = document.getElementById("catalog-grid");
-const statVisible = document.getElementById("stat-visible");
-const searchInput = document.getElementById("search-input");
-const sortSelect = document.getElementById("sort-select");
-
 function makePlaceholder(c1, c2, name){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -1383,6 +1379,50 @@ function getItemImage(item){
   return item.image || makePlaceholder(item.c1, item.c2, item.name);
 }
 
+function perfBars(perf){
+  return `<span class="perf-bars" data-perf="${perf}" title="Нагрузка: ${PERF_LABEL[perf]}"><i></i><i></i><i></i></span>`;
+}
+
+function cardHTML(item){
+  const fav = favorites.has(item.id);
+  return `<article class="card" data-id="${item.id}">
+    <div class="card-media" data-open-item="${item.id}">
+      <img src="${getItemImage(item)}" alt="${escapeHtml(item.name)}" loading="lazy">
+      <div class="badges">
+        <span class="badge badge-type">${TYPE_LABEL[item.type]}</span>
+        <span class="badge badge-perf" data-perf="${item.perf}">${PERF_LABEL[item.perf]}</span>
+      </div>
+      <button class="fav-btn ${fav ? "is-fav" : ""}" type="button" data-fav="${item.id}" aria-label="В избранное" aria-pressed="${fav}">
+        <svg viewBox="0 0 24 24" fill="${fav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-8.4C.8 9.4 2.6 5.5 6.2 5.1 8.3 4.9 10 6 12 8c2-2 3.7-3.1 5.8-2.9 3.6.4 5.4 4.3 3.7 7.5C19 16.4 12 21 12 21z"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="card-title-row"><h3>${escapeHtml(item.name)}</h3>${perfBars(item.perf)}</div>
+      <div class="card-meta">
+        <span>${escapeHtml(item.resolution)}</span>
+        <span>${escapeHtml(item.loader)}</span>
+        <span>${escapeHtml(item.size)}</span>
+      </div>
+      <p class="card-desc">${escapeHtml(item.desc)}</p>
+      <div class="card-actions">
+        <button class="btn btn-download" type="button" data-open-item="${item.id}">Скачать</button>
+        <button class="btn-more" type="button" data-open-item="${item.id}">Подробнее</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function syncChips(){
+  document.querySelectorAll(".chip[data-filter]").forEach(chip => {
+    const f = chip.dataset.filter;
+    let pressed = false;
+    if (f === "type") pressed = state.type === chip.dataset.value;
+    else if (f === "perf") pressed = state.perf === chip.dataset.value;
+    else if (f === "fav") pressed = state.favOnly;
+    chip.setAttribute("aria-pressed", pressed ? "true" : "false");
+  });
+}
+
 function renderCatalog(){
   let list = catalog.slice();
 
@@ -1392,7 +1432,9 @@ function renderCatalog(){
 
   const q = state.query.trim().toLowerCase();
   if (q) list = list.filter(i =>
-    i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || TYPE_LABEL[i.type].toLowerCase().includes(q)
+    i.name.toLowerCase().includes(q) ||
+    i.desc.toLowerCase().includes(q) ||
+    TYPE_LABEL[i.type].toLowerCase().includes(q)
   );
 
   if (state.sort === "perf-asc") list.sort((a,b) => PERF_WEIGHT[a.perf] - PERF_WEIGHT[b.perf]);
@@ -1415,149 +1457,118 @@ function renderCatalog(){
     return;
   }
 
-  catalogGrid.innerHTML = list.map(item => {
-    const isFav = favorites.has(item.id);
-    return `<article class="card" data-id="${item.id}">
-      <div class="card-media" data-open-modal="${item.id}">
-        <img src="${getItemImage(item)}" alt="${escapeHtml(item.name)}" loading="lazy">
-        <div class="badges">
-          <span class="badge badge-type">${TYPE_LABEL[item.type]}</span>
-          <span class="badge badge-perf" data-perf="${item.perf}">${PERF_LABEL[item.perf]} нагрузка</span>
-        </div>
-      </div>
-      <button class="fav-btn ${isFav ? "is-fav" : ""}" type="button" data-fav="${item.id}" aria-label="Избранное">
-        <svg viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2">
-          <path d="M12 21s-7-4.35-9.33-8.5C.92 9.2 2.4 5.5 6 5.5c2 0 3.5 1.2 4 2.5.5-1.3 2-2.5 4-2.5 3.6 0 5.08 3.7 3.33 7C19 16.65 12 21 12 21z"/>
-        </svg>
-      </button>
-      <div class="card-body">
-        <div class="card-title-row">
-          <h3>${escapeHtml(item.name)}</h3>
-          <span class="perf-bars" data-perf="${item.perf}"><i></i><i></i><i></i></span>
-        </div>
-        <div class="card-meta">
-          <span>${escapeHtml(item.resolution)}</span>
-          <span>${escapeHtml(item.loader)}</span>
-          <span>${escapeHtml(item.size)}</span>
-        </div>
-        <p class="card-desc">${escapeHtml(item.desc)}</p>
-        <div class="card-actions">
-          <button class="btn btn-download" type="button" data-open-modal="${item.id}">Подробнее / Скачать</button>
-          <button class="btn-more" type="button" data-open-modal="${item.id}">↗</button>
-        </div>
-      </div>
-    </article>`;
-  }).join("");
-
-  catalogGrid.querySelectorAll("[data-open-modal]").forEach(el => {
-    el.addEventListener("click", (e) => {
-      if (e.target.closest("[data-fav]")) return;
-      openModal(el.dataset.openModal);
-    });
-  });
-  catalogGrid.querySelectorAll("[data-fav]").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      toggleFavorite(btn.dataset.fav);
-      renderCatalog();
-    });
-  });
+  catalogGrid.innerHTML = list.map(cardHTML).join("");
 }
 
-function toggleFavorite(id){
-  if (favorites.has(id)) favorites.delete(id);
-  else favorites.add(id);
+catalogGrid.addEventListener("click", e => {
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn){ e.stopPropagation(); toggleFav(favBtn.dataset.fav); return; }
+  const openEl = e.target.closest("[data-open-item]");
+  if (openEl){
+    const item = catalog.find(i => i.id === openEl.dataset.openItem);
+    if (item) openItemModal(item);
+  }
+});
+
+function toggleFav(id){
+  if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
   saveFavorites();
+  renderCatalog();
+  if (currentModalItem && currentModalItem.id === id){
+    modalFav.textContent = favorites.has(id) ? "Убрать из избранного" : "В избранное";
+  }
 }
 
-function syncChips(){
-  document.querySelectorAll(".chip[data-filter]").forEach(chip => {
-    const f = chip.dataset.filter;
-    const v = chip.dataset.value;
-    if (f === "type") chip.setAttribute("aria-pressed", state.type === v ? "true" : "false");
-    if (f === "perf") chip.setAttribute("aria-pressed", state.perf === v ? "true" : "false");
-    if (f === "fav") chip.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
-  });
-}
 document.querySelectorAll(".chip[data-filter]").forEach(chip => {
   chip.addEventListener("click", () => {
-    const f = chip.dataset.filter;
-    if (f === "type") state.type = chip.dataset.value;
-    else if (f === "perf") state.perf = chip.dataset.value;
+    const f = chip.dataset.filter, v = chip.dataset.value;
+    if (f === "type") state.type = v;
+    else if (f === "perf") state.perf = v;
     else if (f === "fav") state.favOnly = !state.favOnly;
     syncChips();
     renderCatalog();
   });
 });
+
 searchInput.addEventListener("input", () => { state.query = searchInput.value; renderCatalog(); });
 sortSelect.addEventListener("change", () => { state.sort = sortSelect.value; renderCatalog(); });
 
-/* Модальное окно каталога */
-let modalItem = null;
-function openModal(id){
-  const item = catalog.find(i => i.id === id);
-  if (!item) return;
-  modalItem = item;
+/* =========================================================
+   Модалка пакета
+   ========================================================= */
+let currentModalItem = null;
+
+function openItemModal(item){
+  currentModalItem = item;
   modalImg.src = getItemImage(item);
   modalImg.alt = item.name;
   modalTitle.textContent = item.name;
-  modalTags.innerHTML = `
-    <span class="modal-tag">${TYPE_LABEL[item.type]}</span>
-    <span class="modal-tag">${PERF_LABEL[item.perf]} нагрузка</span>
-    <span class="modal-tag">${escapeHtml(item.resolution)}</span>
-    <span class="modal-tag">${escapeHtml(item.loader)}</span>
-  `;
+  modalTags.innerHTML = [
+    `Тип: ${TYPE_LABEL[item.type]}`,
+    `Версия: ${item.version}`,
+    `Нагрузка: ${PERF_LABEL[item.perf]}`,
+    item.resolution,
+    item.loader,
+    item.size
+  ].map(t => `<span class="modal-tag">${escapeHtml(t)}</span>`).join("");
   modalDesc.textContent = item.desc;
-  modalNote.textContent = `Версия Minecraft: ${item.version} · Размер: ${item.size}`;
+  modalNote.textContent = "Пакет откроется на Modrinth — там актуальная версия и кнопка скачивания.";
   modalFav.textContent = favorites.has(item.id) ? "Убрать из избранного" : "В избранное";
   modalBackdrop.classList.add("is-open");
-  modalBackdrop.setAttribute("aria-hidden","false");
+  modalBackdrop.setAttribute("aria-hidden", "false");
 }
-function closeModal(){
+function closeItemModal(){
   modalBackdrop.classList.remove("is-open");
-  modalBackdrop.setAttribute("aria-hidden","true");
+  modalBackdrop.setAttribute("aria-hidden", "true");
+  currentModalItem = null;
 }
-document.getElementById("modal-close").addEventListener("click", closeModal);
-modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+
+document.getElementById("modal-close").addEventListener("click", closeItemModal);
+modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeItemModal(); });
 modalDownload.addEventListener("click", () => {
-  if (modalItem && modalItem.modrinthUrl) window.open(modalItem.modrinthUrl, "_blank", "noopener");
+  if (currentModalItem) window.open(currentModalItem.modrinthUrl, "_blank", "noopener");
 });
 modalFav.addEventListener("click", () => {
-  if (!modalItem) return;
-  toggleFavorite(modalItem.id);
-  modalFav.textContent = favorites.has(modalItem.id) ? "Убрать из избранного" : "В избранное";
-  renderCatalog();
+  if (currentModalItem) toggleFav(currentModalItem.id);
 });
 
 /* =========================================================
-   Аккаунт / Авторизация (локально)
+   Аккаунт / авторизация
    ========================================================= */
+function hashPass(s){
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return String(h);
+}
+
 let authMode = "register";
+
 function setAuthMode(mode){
   authMode = mode;
   authTabs.forEach(t => {
-    const active = t.dataset.authTab === mode;
-    t.classList.toggle("is-active", active);
-    t.setAttribute("aria-selected", active ? "true" : "false");
+    const on = t.dataset.authTab === mode;
+    t.classList.toggle("is-active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
   });
-  fieldEmail.hidden = mode !== "register";
   authTitle.textContent = mode === "register" ? "Регистрация в SharkVisuals" : "Вход в SharkVisuals";
   authSubmit.textContent = mode === "register" ? "Зарегистрироваться" : "Войти";
-  authHint.textContent = mode === "register" ? "После регистрации откроется профиль SharkVisuals." : "Введите ник и пароль от локального аккаунта.";
+  fieldEmail.hidden = mode !== "register";
+  authHint.textContent = mode === "register"
+    ? "После регистрации откроется профиль SharkVisuals."
+    : "Введите ник и пароль.";
   authError.textContent = "";
 }
-authTabs.forEach(t => t.addEventListener("click", () => setAuthMode(t.dataset.authTab)));
-setAuthMode("register");
-
-function openAuth(){
+function openAuth(mode = "register"){
+  setAuthMode(mode);
   authBackdrop.classList.add("is-open");
-  authBackdrop.setAttribute("aria-hidden","false");
-  authNick.focus();
+  authBackdrop.setAttribute("aria-hidden", "false");
+  setTimeout(() => authNick.focus(), 60);
 }
 function closeAuth(){
   authBackdrop.classList.remove("is-open");
-  authBackdrop.setAttribute("aria-hidden","true");
+  authBackdrop.setAttribute("aria-hidden", "true");
 }
+authTabs.forEach(t => t.addEventListener("click", () => setAuthMode(t.dataset.authTab)));
 authClose.addEventListener("click", closeAuth);
 authBackdrop.addEventListener("click", e => { if (e.target === authBackdrop) closeAuth(); });
 
@@ -1565,486 +1576,236 @@ authForm.addEventListener("submit", e => {
   e.preventDefault();
   authError.textContent = "";
   const nick = authNick.value.trim();
-  const email = authEmail.value.trim();
   const pass = authPass.value;
-
-  if (nick.length < 2){ authError.textContent = "Ник слишком короткий."; return; }
-  if (pass.length < 4){ authError.textContent = "Пароль минимум 4 символа."; return; }
+  if (nick.length < 2){ authError.textContent = "Ник минимум 2 символа"; return; }
+  if (pass.length < 4){ authError.textContent = "Пароль минимум 4 символа"; return; }
 
   const existing = users.find(u => u.nick.toLowerCase() === nick.toLowerCase());
 
   if (authMode === "register"){
-    if (existing){ authError.textContent = "Такой ник уже занят."; return; }
+    if (existing){ authError.textContent = "Такой ник уже занят"; return; }
     const u = {
-      id: uid(), nick, email, pass,
-      role: users.length === 0 ? "admin" : "player",
-      createdAt: new Date().toISOString(),
-      visits: 1, totalSeconds: 0, mcNick: "", mutedUntil: 0, bannerTheme: 0
+      id: uid(), nick, email: authEmail.value.trim(), passHash: hashPass(pass),
+      role: users.length ? "player" : "admin",
+      createdAt: new Date().toISOString(), visits: 1, totalSeconds: 0,
+      mcNick: "", mutedUntil: 0, bannerTheme: 0
     };
-    ensureUserDefaults(u);
     users.push(u);
     saveUsers();
     account = u;
     saveSession();
+    sessionStart = Date.now();
+    updateAccountUI();
+    updateProfileUI();
     closeAuth();
     openProfile();
     showToast("Аккаунт создан");
   } else {
-    if (!existing || existing.pass !== pass){
-      authError.textContent = "Неверный ник или пароль.";
-      return;
-    }
+    if (!existing){ authError.textContent = "Пользователь не найден"; return; }
+    if (existing.passHash !== hashPass(pass)){ authError.textContent = "Неверный пароль"; return; }
     account = existing;
-    ensureUserDefaults(account);
     account.visits = (account.visits || 0) + 1;
     saveUsers();
     saveSession();
+    sessionStart = Date.now();
+    updateAccountUI();
+    updateProfileUI();
     closeAuth();
     openProfile();
-    showToast("Вы вошли в аккаунт");
+    showToast("Вы вошли как " + account.nick);
   }
-  updateAccountHeader();
-  sessionSeconds = 0;
 });
 
-function updateAccountHeader(){
-  const av = document.getElementById("account-avatar");
-  const nm = document.getElementById("account-name");
-  if (account){
-    av.textContent = account.nick.slice(0,1).toUpperCase();
-    nm.textContent = account.nick;
-  } else {
-    av.textContent = "?";
-    nm.textContent = "Войти";
-  }
-}
-
 document.getElementById("account-btn").addEventListener("click", () => {
-  if (account) openProfile();
-  else openAuth();
+  if (account) openProfile(); else openAuth("register");
 });
 
 /* =========================================================
    Профиль
    ========================================================= */
-let sessionSeconds = 0;
-let sessionTimer = null;
+let sessionStart = Date.now();
+
+function updateAccountUI(){
+  const avatar = document.getElementById("account-avatar");
+  const name = document.getElementById("account-name");
+  if (account){
+    avatar.textContent = account.nick.slice(0, 1).toUpperCase();
+    name.textContent = account.nick;
+  } else {
+    avatar.textContent = "?";
+    name.textContent = "Войти";
+  }
+}
+
+function updateProfileUI(){
+  if (!account) return;
+  const nick = account.nick;
+  document.getElementById("profile-nick").textContent = nick;
+  document.getElementById("profile-avatar").textContent = nick.slice(0, 1).toUpperCase();
+  document.getElementById("profile-date").textContent = new Date(account.createdAt).toLocaleDateString("ru-RU");
+  document.getElementById("profile-role").textContent = account.role === "admin" ? "Администратор" : "Игрок";
+  document.getElementById("stats-nick").textContent = nick;
+  document.getElementById("mc-nick").value = account.mcNick || "";
+  document.getElementById("stats-visits").textContent = String(account.visits || 0);
+  document.getElementById("stats-servers").textContent = account.mcNick
+    ? `Minecraft: ${account.mcNick}`
+    : "Запусти игру или укажи свой ник Minecraft";
+  document.getElementById("admin-panel-btn").hidden = account.role !== "admin";
+  applyBannerTheme(account.bannerTheme || 0);
+  updateStatsTimers();
+}
+
+function updateStatsTimers(){
+  if (!account) return;
+  const sess = Math.floor((Date.now() - sessionStart) / 1000);
+  document.getElementById("stats-session").textContent = fmtDuration(sess);
+  document.getElementById("stats-total").textContent = fmtDuration((account.totalSeconds || 0) + sess);
+}
+setInterval(updateStatsTimers, 1000);
 
 function openProfile(){
-  if (!account) return;
-  profileBackdrop.classList.add("is-open");
-  profileBackdrop.setAttribute("aria-hidden","false");
+  if (!account){ openAuth("login"); return; }
   updateProfileUI();
-  startProfileTimer();
+  profileBackdrop.classList.add("is-open");
+  profileBackdrop.setAttribute("aria-hidden", "false");
 }
 function closeProfile(){
   profileBackdrop.classList.remove("is-open");
-  profileBackdrop.setAttribute("aria-hidden","true");
-  stopProfileTimer();
+  profileBackdrop.setAttribute("aria-hidden", "true");
 }
 document.getElementById("profile-close").addEventListener("click", closeProfile);
 profileBackdrop.addEventListener("click", e => { if (e.target === profileBackdrop) closeProfile(); });
 
-function updateProfileUI(){
-  if (!account) return;
-  document.getElementById("profile-avatar").textContent = account.nick.slice(0,1).toUpperCase();
-  document.getElementById("profile-nick").textContent = account.nick;
-  document.getElementById("profile-date").textContent = new Date(account.createdAt).toLocaleDateString("ru-RU");
-  const roleEl = document.getElementById("profile-role");
-  roleEl.textContent = account.role === "admin" ? "Администратор" : "Игрок";
-  roleEl.classList.toggle("role-admin", account.role === "admin");
-  document.getElementById("stats-nick").textContent = account.mcNick || account.nick;
-  document.getElementById("stats-visits").textContent = String(account.visits || 0);
-  document.getElementById("mc-nick").value = account.mcNick || "";
-  applyBannerTheme(account.bannerTheme || 0);
-  document.getElementById("admin-panel-btn").hidden = account.role !== "admin";
-  updateProfileTimers();
-}
-function updateProfileTimers(){
-  if (!account) return;
-  document.getElementById("stats-total").textContent = fmtDuration((account.totalSeconds || 0) + sessionSeconds);
-  document.getElementById("stats-session").textContent = fmtDuration(sessionSeconds);
-}
-function startProfileTimer(){
-  stopProfileTimer();
-  sessionTimer = setInterval(() => {
-    sessionSeconds++;
-    if (account){
-      account.totalSeconds = (account.totalSeconds || 0) + 1;
-      updateProfileTimers();
-    }
-  }, 1000);
-}
-function stopProfileTimer(){
-  if (sessionTimer){ clearInterval(sessionTimer); sessionTimer = null; }
-  if (account) saveUsers();
-}
-
 document.getElementById("profile-theme-btn").addEventListener("click", () => {
   if (!account) return;
-  account.bannerTheme = ((account.bannerTheme || 0) + 1) % bannerThemes.length;
+  account.bannerTheme = ((account.bannerTheme || 0) + 1) % 3;
+  saveUsers();
   applyBannerTheme(account.bannerTheme);
-  saveUsers();
 });
+
 document.getElementById("mc-save").addEventListener("click", () => {
-  if (!account) return;
-  account.mcNick = document.getElementById("mc-nick").value.trim();
+  if (!account){ openAuth("login"); return; }
+  const v = document.getElementById("mc-nick").value.trim().slice(0, 16);
+  account.mcNick = v;
   saveUsers();
-  document.getElementById("stats-nick").textContent = account.mcNick || account.nick;
+  document.getElementById("stats-servers").textContent = v ? `Minecraft: ${v}` : "Запусти игру или укажи свой ник Minecraft";
   showToast("Ник Minecraft сохранён");
 });
+
 document.getElementById("logout-btn").addEventListener("click", () => {
-  stopProfileTimer();
+  if (account){
+    account.totalSeconds = (account.totalSeconds || 0) + Math.floor((Date.now() - sessionStart) / 1000);
+    saveUsers();
+  }
   account = null;
   saveSession();
-  updateAccountHeader();
+  updateAccountUI();
   closeProfile();
   showToast("Вы вышли из аккаунта");
 });
 
 /* =========================================================
-   Админ-панель (локальная модерация)
+   Чат (Supabase + локальный фолбэк)
    ========================================================= */
-const adminPanelBtn = document.getElementById("admin-panel-btn");
-const adminClose = document.getElementById("admin-close");
+const LOCAL_CHAT_KEY = "sharkvisuals_chat_local_v1";
+let chatOpen = false;
+let unread = 0;
+let chatSubscribed = false;
 
-function openAdmin(){
-  if (!account || account.role !== "admin") return;
-  closeProfile();
-  adminBackdrop.classList.add("is-open");
-  adminBackdrop.setAttribute("aria-hidden","false");
-  document.getElementById("admin-who").textContent = account.nick;
-  renderAdminAll();
+function loadLocalChat(){
+  try{ const a = JSON.parse(safeGet(LOCAL_CHAT_KEY) || "[]"); return Array.isArray(a) ? a : []; }
+  catch(e){ return []; }
 }
-function closeAdmin(){
-  adminBackdrop.classList.remove("is-open");
-  adminBackdrop.setAttribute("aria-hidden","true");
+function saveLocalChat(list){ safeSet(LOCAL_CHAT_KEY, JSON.stringify(list.slice(-200))); }
+
+function setBadge(n){
+  unread = n;
+  chatBadge.hidden = n <= 0;
+  chatBadge.textContent = String(n);
 }
-adminPanelBtn.addEventListener("click", openAdmin);
-adminClose.addEventListener("click", closeAdmin);
-adminBackdrop.addEventListener("click", e => { if (e.target === adminBackdrop) closeAdmin(); });
+function scrollChat(){ chatScroll.scrollTop = chatScroll.scrollHeight; }
 
-document.querySelectorAll(".admin-tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".admin-tab").forEach(t => {
-      t.classList.toggle("is-active", t === tab);
-      t.setAttribute("aria-selected", t === tab ? "true" : "false");
-    });
-    document.querySelectorAll(".admin-pane").forEach(p => {
-      p.classList.toggle("is-active", p.id === "admin-pane-" + tab.dataset.adminTab);
-    });
-  });
-});
+function appendMessage(m){
+  const id = String(m.id ?? m.localId ?? uid());
+  if (renderedMsgIds.has(id)) return;
+  renderedMsgIds.add(id);
 
-function renderAdminAll(){
-  renderAdminStats();
-  renderAdminUsers();
-  renderAdminSettings();
-  renderAdminLog();
-}
-function renderAdminStats(){
-  const box = document.getElementById("admin-stats");
-  const totalUsers = users.length;
-  const admins = users.filter(u => u.role === "admin").length;
-  const muted = users.filter(u => u.mutedUntil > Date.now()).length;
-  const totalTime = users.reduce((s,u) => s + (u.totalSeconds || 0), 0);
-  box.innerHTML = `
-    <div class="admin-stat"><span>Всего аккаунтов</span><b>${totalUsers}</b></div>
-    <div class="admin-stat"><span>Админов</span><b>${admins}</b></div>
-    <div class="admin-stat"><span>В муте</span><b>${muted}</b></div>
-    <div class="admin-stat"><span>Наиграно всего</span><b>${fmtDuration(totalTime)}</b></div>
-  `;
-}
-function renderAdminUsers(){
-  const tbody = document.getElementById("admin-users-table");
-  const q = (document.getElementById("admin-user-search").value || "").trim().toLowerCase();
-  const list = users.filter(u => !q || u.nick.toLowerCase().includes(q));
-  document.getElementById("admin-users-count").textContent = `${list.length} из ${users.length}`;
+  const empty = chatMessagesEl.querySelector(".chat-empty");
+  if (empty) empty.remove();
 
-  if (!list.length){
-    tbody.innerHTML = `<tr><td colspan="5" class="admin-empty">Пользователей нет</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = list.map(u => {
-    const isMuted = u.mutedUntil > Date.now();
-    const left = isMuted ? Math.ceil((u.mutedUntil - Date.now())/60000) + " мин" : "Активен";
-    return `<tr>
-      <td><b>${escapeHtml(u.nick)}</b></td>
-      <td>${u.visits || 0}</td>
-      <td>${fmtDuration(u.totalSeconds || 0)}</td>
-      <td><span class="${isMuted ? "status-muted" : "status-ok"}">${isMuted ? "Мут ("+left+")" : "Активен"}</span></td>
-      <td>
-        <div class="admin-actions">
-          <button class="mini-btn warn" type="button" data-mute="${u.id}">${isMuted ? "Размутить" : "Мут 15м"}</button>
-          <button class="mini-btn" type="button" data-role="${u.id}">${u.role === "admin" ? "Сделать игроком" : "Сделать админом"}</button>
-          <button class="mini-btn danger" type="button" data-del="${u.id}">Удалить</button>
-        </div>
-      </td>
-    </tr>`;
-  }).join("");
-
-  tbody.querySelectorAll("[data-mute]").forEach(b => {
-    b.addEventListener("click", () => {
-      const u = users.find(x => x.id === b.dataset.mute);
-      if (!u) return;
-      if (u.mutedUntil > Date.now()){
-        u.mutedUntil = 0;
-        addModlog(`Снят мут с ${u.nick}`);
-      } else {
-        u.mutedUntil = Date.now() + 15*60*1000;
-        addModlog(`Выдан мут 15м: ${u.nick}`);
-      }
-      saveUsers();
-      renderAdminUsers();
-      updateMuteUI();
-    });
-  });
-  tbody.querySelectorAll("[data-role]").forEach(b => {
-    b.addEventListener("click", () => {
-      const u = users.find(x => x.id === b.dataset.role);
-      if (!u) return;
-      u.role = u.role === "admin" ? "player" : "admin";
-      addModlog(`Роль ${u.nick} -> ${u.role}`);
-      saveUsers();
-      renderAdminUsers();
-      if (account && u.id === account.id) updateProfileUI();
-    });
-  });
-  tbody.querySelectorAll("[data-del]").forEach(b => {
-    b.addEventListener("click", () => {
-      const u = users.find(x => x.id === b.dataset.del);
-      if (!u || (account && u.id === account.id)) return;
-      users = users.filter(x => x.id !== u.id);
-      addModlog(`Удалён аккаунт ${u.nick}`);
-      saveUsers();
-      renderAdminUsers();
-    });
-  });
-}
-document.getElementById("admin-user-search").addEventListener("input", renderAdminUsers);
-
-function renderAdminSettings(){
-  document.getElementById("admin-set-automute").checked = !!settings.autoMute;
-  document.getElementById("admin-set-minutes").value = settings.muteMinutes;
-}
-document.getElementById("admin-save-settings").addEventListener("click", () => {
-  settings.autoMute = document.getElementById("admin-set-automute").checked;
-  const m = Number(document.getElementById("admin-set-minutes").value);
-  settings.muteMinutes = (m >= 1 && m <= 240) ? Math.round(m) : 15;
-  saveSettings();
-  addModlog("Настройки модерации обновлены");
-  showToast("Настройки сохранены");
-});
-
-function renderAdminLog(){
-  const box = document.getElementById("admin-log");
-  if (!box) return;
-  if (!modlog.length){
-    box.innerHTML = `<div class="admin-empty">Журнал пуст</div>`;
-    return;
-  }
-  box.innerHTML = modlog.map(r => `<div class="log-row">
-    <span class="log-time">${new Date(r.time).toLocaleString("ru-RU")}</span>
-    <span>${escapeHtml(r.text)}</span>
-  </div>`).join("");
-}
-
-document.getElementById("admin-unmute-all").addEventListener("click", () => {
-  users.forEach(u => u.mutedUntil = 0);
-  saveUsers();
-  addModlog("Сняты муты со всех пользователей");
-  renderAdminUsers();
-  updateMuteUI();
-});
-document.getElementById("admin-open-chat").addEventListener("click", () => {
-  closeAdmin();
-  openChat();
-});
-document.getElementById("admin-go-broadcast").addEventListener("click", () => {
-  document.querySelector('.admin-tab[data-admin-tab="broadcast"]').click();
-});
-
-/* Рассылка в Supabase */
-document.getElementById("admin-broadcast-send").addEventListener("click", async () => {
-  const input = document.getElementById("admin-broadcast-input");
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = "";
-
-  if (!sb || !chatReady || !sbUser){
-    showToast("Чат ещё не подключён к Supabase");
-    return;
-  }
-
-  const { error } = await sb.from("messages").insert({
-    content: text,
-    nick: (account && account.nick) || "Админ",
-    user_id: sbUser.id,
-    is_system: true
-  });
-  if (error){
-    console.error(error);
-    showToast("Ошибка рассылки: " + error.message);
-  } else {
-    addModlog("Отправлена рассылка в чат");
-    showToast("Рассылка отправлена");
-  }
-});
-
-document.getElementById("admin-clear-chat").addEventListener("click", () => {
-  renderedMsgIds.clear();
-  chatMessagesEl.innerHTML = `<div class="chat-empty">Локальный список очищен.</div>`;
-  showToast("Локальный список очищен");
-});
-
-/* =========================================================
-   ЧАТ ЧЕРЕЗ SUPABASE (РАБОТАЕТ МЕЖДУ ПК)
-   ========================================================= */
-let chatInited = false;
-let chatSubscription = null;
-
-function openChat(){
-  chatBackdrop.classList.add("is-open");
-  chatBackdrop.setAttribute("aria-hidden","false");
-  chatBadge.hidden = true;
-  chatBadge.textContent = "0";
-  updateMuteUI();
-  scrollChatBottom();
-  if (!chatInited) initSupabaseChat();
-}
-function closeChat(){
-  chatBackdrop.classList.remove("is-open");
-  chatBackdrop.setAttribute("aria-hidden","true");
-}
-document.getElementById("chat-open-btn").addEventListener("click", openChat);
-document.getElementById("chat-close").addEventListener("click", closeChat);
-chatBackdrop.addEventListener("click", e => { if (e.target === chatBackdrop) closeChat(); });
-document.querySelectorAll("[data-open-chat]").forEach(el => el.addEventListener("click", openChat));
-
-async function initSupabaseChat(){
-  chatInited = true;
-  if (!sb){
-    chatMessagesEl.innerHTML = `<div class="chat-empty">Supabase SDK не загрузился.</div>`;
-    return;
-  }
-  try {
-    const { data: { session } } = await sb.auth.getSession();
-    if (session && session.user){
-      sbUser = session.user;
-    } else {
-      const { data, error } = await sb.auth.signInAnonymously();
-      if (error){
-        console.error("Anon auth error:", error);
-        chatMessagesEl.innerHTML = `<div class="chat-empty">Ошибка входа в чат.<br>Включите Anonymous Sign-Ins в Supabase → Authentication → Sign In / Providers.<br><small>${escapeHtml(error.message)}</small></div>`;
-        showToast("Включите Anonymous Sign-Ins в Supabase");
-        return;
-      }
-      sbUser = data.user;
-    }
-
-    await loadChatHistory();
-    subscribeChat();
-    chatReady = true;
-  } catch (e){
-    console.error(e);
-    chatMessagesEl.innerHTML = `<div class="chat-empty">Ошибка подключения чата.</div>`;
-  }
-}
-
-async function loadChatHistory(){
-  const { data, error } = await sb
-    .from("messages")
-    .select("*")
-    .order("created_at", { ascending: true })
-    .limit(200);
-
-  if (error){
-    console.error("Load chat error:", error);
-    chatMessagesEl.innerHTML = `<div class="chat-empty">Ошибка загрузки сообщений:<br><small>${escapeHtml(error.message)}</small></div>`;
-    return;
-  }
-  chatMessagesEl.innerHTML = "";
-  renderedMsgIds.clear();
-
-  if (!data || !data.length){
-    chatMessagesEl.innerHTML = `<div class="chat-empty">Сообщений пока нет. Напишите первым!</div>`;
-    chatCount.textContent = "0";
-    return;
-  }
-  data.forEach(renderChatMessage);
-  chatCount.textContent = String(data.length);
-  scrollChatBottom();
-}
-
-function subscribeChat(){
-  if (chatSubscription) sb.removeChannel(chatSubscription);
-  chatSubscription = sb
-    .channel("chat-room")
-    .on(
-      "postgres_changes",
-      { event: "INSERT", schema: "public", table: "messages" },
-      payload => {
-        const msg = payload.new;
-        if (!msg) return;
-        renderChatMessage(msg);
-        scrollChatBottom();
-        if (!chatBackdrop.classList.contains("is-open")){
-          const cur = Number(chatBadge.textContent || "0") + 1;
-          chatBadge.textContent = String(cur);
-          chatBadge.hidden = false;
-        }
-      }
-    )
-    .subscribe();
-}
-
-function renderChatMessage(msg){
-  if (!msg || !msg.content) return;
-  if (msg.id){
-    if (renderedMsgIds.has(msg.id)) return;
-    renderedMsgIds.add(msg.id);
-  }
-  const emptyEl = chatMessagesEl.querySelector(".chat-empty");
-  if (emptyEl) emptyEl.remove();
-
-  const isSelf = sbUser && msg.user_id === sbUser.id;
-
-  if (msg.is_system){
-    const div = document.createElement("div");
-    div.className = "chat-msg is-system";
-    div.innerHTML = `<span class="chat-msg-time">${fmtTime(msg.created_at)}</span> ${escapeHtml(msg.content)}`;
-    chatMessagesEl.appendChild(div);
-    return;
-  }
-
+  const role = m.role || "player";
+  const isSelf = account && m.nick && m.nick.toLowerCase() === account.nick.toLowerCase();
   const div = document.createElement("div");
-  div.className = "chat-msg" + (isSelf ? " is-self" : "");
-  div.innerHTML = `
-    <div class="chat-msg-head">
-      <b>${escapeHtml(msg.nick || "Гость")}</b>
-      <span class="chat-msg-time">${fmtTime(msg.created_at)}</span>
-    </div>
-    <div class="chat-msg-text">${escapeHtml(msg.content)}</div>
-  `;
+  div.className = "chat-msg"
+    + (isSelf ? " is-self" : "")
+    + (role === "admin" ? " is-admin" : "")
+    + (role === "system" ? " is-system" : "");
+
+  const time = fmtTime(m.created_at || m.time || new Date().toISOString());
+  if (role === "system"){
+    div.innerHTML = `<span class="chat-msg-time">${time}</span><span class="chat-msg-text">${escapeHtml(m.text)}</span>`;
+  } else {
+    div.innerHTML = `<div class="chat-msg-head">
+        <b>${escapeHtml(m.nick || "Игрок")}</b>
+        ${role === "admin" ? '<span class="chat-role">admin</span>' : ""}
+        <span class="chat-msg-time">${time}</span>
+      </div>
+      <div class="chat-msg-text">${escapeHtml(m.text)}</div>`;
+  }
   chatMessagesEl.appendChild(div);
+  chatCount.textContent = `${renderedMsgIds.size} сообщ.`;
+  scrollChat();
 }
 
-function scrollChatBottom(){
-  requestAnimationFrame(() => {
-    chatScroll.scrollTop = chatScroll.scrollHeight;
-  });
-}
-
-function updateMuteUI(){
-  if (!account){
-    chatMuteNote.hidden = true;
+function renderMessages(list){
+  renderedMsgIds.clear();
+  chatMessagesEl.innerHTML = "";
+  if (!list || !list.length){
+    chatMessagesEl.innerHTML = `<div class="chat-empty">Пока сообщений нет. Будь первым!</div>`;
+    chatCount.textContent = "0 сообщ.";
     return;
   }
-  if (account.mutedUntil > Date.now()){
-    const left = Math.ceil((account.mutedUntil - Date.now())/60000);
+  list.slice().sort((a, b) => new Date(a.created_at || a.time || 0) - new Date(b.created_at || b.time || 0))
+    .forEach(appendMessage);
+}
+
+async function initChat(){
+  if (chatReady || chatSubscribed) return;
+  chatSubscribed = true;
+
+  if (sb){
+    try{
+      // ВАЖНО: таблица должна называться "messages"
+      const { error } = await sb.from("messages").select("id").limit(1);
+      if (error) throw error;
+
+      chatReady = true;
+      const { data } = await sb.from("messages").select("*").order("created_at", { ascending: true }).limit(200);
+      renderMessages(data || []);
+
+      sb.channel("sharkvisuals_chat")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
+          appendMessage(payload.new);
+          const isSelf = account && payload.new.nick === account.nick;
+          if (!chatOpen && !isSelf) setBadge(unread + 1);
+        })
+        .subscribe();
+      return;
+    }catch(e){
+      console.warn("Supabase чат недоступен, работаю локально:", e);
+      chatSubscribed = false;
+    }
+  }
+  chatReady = false;
+  renderMessages(loadLocalChat());
+}
+
+function updateMuteNote(){
+  if (account && account.mutedUntil > Date.now()){
+    const min = Math.ceil((account.mutedUntil - Date.now()) / 60000);
     chatMuteNote.hidden = false;
     chatMuteNote.className = "chat-mute-note is-danger";
-    chatMuteNote.textContent = `Вы в муте ещё ${left} мин.`;
+    chatMuteNote.textContent = `Вы в муте ещё ${min} мин.`;
     chatInput.disabled = true;
     chatSendBtn.disabled = true;
   } else {
@@ -2053,139 +1814,303 @@ function updateMuteUI(){
     chatSendBtn.disabled = false;
   }
 }
-setInterval(updateMuteUI, 10000);
 
-function looksLikeLink(text){
-  return /(https?:\/\/|www\.|[a-z0-9-]+\.(com|ru|net|org|io|me|gg|pw|su|xyz|site|online))/i.test(text);
+function openChat(){
+  chatOpen = true;
+  chatBackdrop.classList.add("is-open");
+  chatBackdrop.setAttribute("aria-hidden", "false");
+  setBadge(0);
+  initChat();
+  updateMuteNote();
+  scrollChat();
+  setTimeout(() => chatInput.focus(), 60);
+}
+function closeChat(){
+  chatOpen = false;
+  chatBackdrop.classList.remove("is-open");
+  chatBackdrop.setAttribute("aria-hidden", "true");
 }
 
-async function sendChatMessage(){
+document.getElementById("chat-open-btn").addEventListener("click", openChat);
+document.querySelectorAll("[data-open-chat]").forEach(el => el.addEventListener("click", openChat));
+document.getElementById("chat-close").addEventListener("click", closeChat);
+chatBackdrop.addEventListener("click", e => { if (e.target === chatBackdrop) closeChat(); });
+chatInput.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); sendChat(); } });
+chatSendBtn.addEventListener("click", sendChat);
+
+async function sendChat(){
   const text = chatInput.value.trim();
   if (!text) return;
+  if (!account){ showToast("Войдите, чтобы писать в чат"); openAuth("login"); return; }
 
-  if (!sb || !chatReady || !sbUser){
-    showToast("Чат ещё подключается...");
-    if (!chatInited) initSupabaseChat();
-    return;
-  }
-
-  if (account && account.mutedUntil > Date.now()){
+  const now = Date.now();
+  if (account.mutedUntil && account.mutedUntil > now){
     showToast("Вы в муте");
-    updateMuteUI();
     return;
   }
 
-  // Автомут за ссылки (локально)
-  if (settings.autoMute && looksLikeLink(text)){
-    if (account){
-      account.mutedUntil = Date.now() + settings.muteMinutes * 60000;
-      saveUsers();
-      addModlog(`Автомут за ссылку: ${account.nick} (${settings.muteMinutes}м)`);
-      updateMuteUI();
-      showToast(`Ссылки запрещены — мут ${settings.muteMinutes} мин`);
-      return;
-    }
+  if (settings.autoMute && /(https?:\/\/|www\.)/i.test(text)){
+    account.mutedUntil = now + settings.muteMinutes * 60000;
+    saveUsers();
+    addModlog(`Автомут ${account.nick} на ${settings.muteMinutes} мин за ссылку`);
+    showToast("Ссылки запрещены — вы получили мут");
+    chatInput.value = "";
+    updateMuteNote();
+    return;
   }
 
+  const role = account.role === "admin" ? "admin" : "player";
+  const payload = { nick: account.nick, text, role };
   chatInput.value = "";
 
-  const { error } = await sb.from("messages").insert({
-    content: text,
-    nick: (account && account.nick) || "Гость",
-    user_id: sbUser.id,
-    is_system: false
-  });
-
-  if (error){
-    console.error("Send chat error:", error);
-    showToast("Ошибка отправки: " + error.message);
-    chatInput.value = text;
+  if (chatReady && sb){
+    try{
+      const { data, error } = await sb.from("messages").insert(payload).select().single();
+      if (error) throw error;
+      appendMessage(data);
+      return;
+    }catch(e){ console.warn("send error", e); }
   }
+  const local = loadLocalChat();
+  const m = { ...payload, id: uid(), created_at: new Date().toISOString() };
+  local.push(m);
+  saveLocalChat(local);
+  appendMessage(m);
 }
 
-chatSendBtn.addEventListener("click", sendChatMessage);
-chatInput.addEventListener("keydown", e => {
-  if (e.key === "Enter"){ e.preventDefault(); sendChatMessage(); }
+/* =========================================================
+   Админ-панель
+   ========================================================= */
+function openAdmin(){
+  if (!account || account.role !== "admin") return;
+  document.getElementById("admin-who").textContent = account.nick;
+  renderAdminOverview();
+  renderAdminUsers(document.getElementById("admin-user-search").value);
+  renderAdminLog();
+  loadAdminSettings();
+  adminBackdrop.classList.add("is-open");
+  adminBackdrop.setAttribute("aria-hidden", "false");
+}
+function closeAdmin(){
+  adminBackdrop.classList.remove("is-open");
+  adminBackdrop.setAttribute("aria-hidden", "true");
+}
+document.getElementById("admin-panel-btn").addEventListener("click", openAdmin);
+document.getElementById("admin-close").addEventListener("click", closeAdmin);
+adminBackdrop.addEventListener("click", e => { if (e.target === adminBackdrop) closeAdmin(); });
+
+document.querySelectorAll(".admin-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    const name = tab.dataset.adminTab;
+    document.querySelectorAll(".admin-tab").forEach(t => {
+      const on = t === tab;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".admin-pane").forEach(p => {
+      p.classList.toggle("is-active", p.id === "admin-pane-" + name);
+    });
+  });
 });
 
-/* Закрытие модалок по Escape */
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape"){
-    closeModal();
-    closeAuth();
-    closeProfile();
-    closeChat();
-    closeAdmin();
+function renderAdminOverview(){
+  const muted = users.filter(u => u.mutedUntil > Date.now()).length;
+  const admins = users.filter(u => u.role === "admin").length;
+  document.getElementById("admin-stats").innerHTML = [
+    ["Пользователей", users.length],
+    ["Админов", admins],
+    ["В муте", muted],
+    ["Сообщений в чате", renderedMsgIds.size]
+  ].map(([k, v]) => `<div class="admin-stat"><span>${k}</span><b>${v}</b></div>`).join("");
+}
+
+function renderAdminUsers(filter = ""){
+  const q = filter.trim().toLowerCase();
+  const list = users.filter(u => !q || u.nick.toLowerCase().includes(q));
+  document.getElementById("admin-users-count").textContent = `${list.length} из ${users.length}`;
+  const tbody = document.getElementById("admin-users-table");
+  if (!list.length){
+    tbody.innerHTML = `<tr><td colspan="5" class="admin-empty">Пользователи не найдены</td></tr>`;
+    return;
   }
+  tbody.innerHTML = list.map(u => {
+    const muted = u.mutedUntil > Date.now();
+    return `<tr>
+      <td><b>${escapeHtml(u.nick)}</b><br><span style="font-size:.72rem">${escapeHtml(u.email || "—")}</span></td>
+      <td>${u.visits || 0}</td>
+      <td>${fmtDuration(u.totalSeconds || 0)}</td>
+      <td>${muted
+        ? `<span class="status-muted">Мут до ${new Date(u.mutedUntil).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}</span>`
+        : `<span class="status-ok">Активен</span>`}
+        ${u.role === "admin" ? ' <span class="role-pill role-admin">admin</span>' : ""}</td>
+      <td><div class="admin-actions">
+        <button class="mini-btn ${muted ? "" : "warn"}" data-action="${muted ? "unmute" : "mute"}" data-nick="${escapeHtml(u.nick)}">${muted ? "Размутить" : "Мут 15м"}</button>
+        <button class="mini-btn" data-action="role" data-nick="${escapeHtml(u.nick)}">${u.role === "admin" ? "Снять админа" : "Сделать админом"}</button>
+      </div></td>
+    </tr>`;
+  }).join("");
+}
+
+document.getElementById("admin-user-search").addEventListener("input", e => renderAdminUsers(e.target.value));
+
+document.getElementById("admin-users-table").addEventListener("click", e => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const u = users.find(x => x.nick === btn.dataset.nick);
+  if (!u) return;
+  if (btn.dataset.action === "mute"){
+    u.mutedUntil = Date.now() + 15 * 60000;
+    addModlog(`Мут ${u.nick} на 15 мин`);
+  } else if (btn.dataset.action === "unmute"){
+    u.mutedUntil = 0;
+    addModlog(`Размут ${u.nick}`);
+  } else if (btn.dataset.action === "role"){
+    u.role = u.role === "admin" ? "player" : "admin";
+    addModlog(`${u.nick} — роль: ${u.role}`);
+  }
+  saveUsers();
+  renderAdminUsers(document.getElementById("admin-user-search").value);
+  renderAdminOverview();
+  if (account && u.id === account.id) updateProfileUI();
+});
+
+function renderAdminLog(){
+  const el = document.getElementById("admin-log");
+  if (!el) return;
+  if (!modlog.length){
+    el.innerHTML = `<div class="admin-empty">Журнал пуст</div>`;
+    return;
+  }
+  el.innerHTML = modlog.map(r =>
+    `<div class="log-row"><span class="log-time">${fmtTime(r.time)}</span><span>${escapeHtml(r.text)}</span></div>`
+  ).join("");
+}
+
+document.getElementById("admin-unmute-all").addEventListener("click", () => {
+  users.forEach(u => { u.mutedUntil = 0; });
+  saveUsers();
+  addModlog("Размучены все пользователи");
+  renderAdminUsers(document.getElementById("admin-user-search").value);
+  renderAdminOverview();
+  showToast("Все размучены");
+});
+
+document.getElementById("admin-open-chat").addEventListener("click", () => { closeAdmin(); openChat(); });
+document.getElementById("admin-go-broadcast").addEventListener("click", () => {
+  document.querySelector('.admin-tab[data-admin-tab="broadcast"]').click();
+});
+
+document.getElementById("admin-broadcast-send").addEventListener("click", async () => {
+  const ta = document.getElementById("admin-broadcast-input");
+  const text = ta.value.trim();
+  if (!text) return;
+
+  if (chatReady && sb){
+    try{
+      const { data, error } = await sb.from("messages").insert({ nick: "Система", text, role: "system" }).select().single();
+      if (error) throw error;
+      appendMessage(data);
+    }catch(e){
+      console.warn(e);
+      appendMessage({ id: uid(), nick: "Система", text, role: "system", created_at: new Date().toISOString() });
+    }
+  } else {
+    const m = { id: uid(), nick: "Система", text, role: "system", created_at: new Date().toISOString() };
+    const local = loadLocalChat();
+    local.push(m);
+    saveLocalChat(local);
+    appendMessage(m);
+  }
+  ta.value = "";
+  addModlog("Рассылка: " + text.slice(0, 60));
+  showToast("Рассылка отправлена");
+});
+
+document.getElementById("admin-clear-chat").addEventListener("click", () => {
+  renderedMsgIds.clear();
+  chatMessagesEl.innerHTML = `<div class="chat-empty">Чат очищен локально</div>`;
+  chatCount.textContent = "0 сообщ.";
+  saveLocalChat([]);
+  showToast("Локальный список очищен");
+});
+
+function loadAdminSettings(){
+  document.getElementById("admin-set-automute").checked = !!settings.autoMute;
+  document.getElementById("admin-set-minutes").value = settings.muteMinutes;
+}
+document.getElementById("admin-save-settings").addEventListener("click", () => {
+  settings.autoMute = document.getElementById("admin-set-automute").checked;
+  const m = Number(document.getElementById("admin-set-minutes").value);
+  settings.muteMinutes = (m >= 1 && m <= 240) ? Math.round(m) : 15;
+  saveSettings();
+  showToast("Настройки сохранены");
 });
 
 /* =========================================================
-   Фоновая анимация (ambient canvas)
+   Фоновая анимация
    ========================================================= */
 (function ambient(){
   const canvas = document.getElementById("ambient-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  let w, h, particles = [];
-  const COUNT = 34;
-
+  let w = 0, h = 0, dots = [];
   function resize(){
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-  }
-  function init(){
-    resize();
-    particles = Array.from({length: COUNT}, () => ({
-      x: Math.random()*w,
-      y: Math.random()*h,
-      r: 1 + Math.random()*2.5,
-      vx: (Math.random()-.5)*0.35,
-      vy: (Math.random()-.5)*0.35,
-      a: 0.15 + Math.random()*0.35
+    dots = Array.from({ length: Math.min(70, Math.floor(w / 22)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: 1 + Math.random() * 2,
+      vx: (Math.random() - .5) * .25,
+      vy: (Math.random() - .5) * .25,
+      a: .15 + Math.random() * .35
     }));
   }
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    const color = dark ? "125,211,252" : "8,145,178";
-    for (const p of particles){
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -10) p.x = w+10;
-      if (p.x > w+10) p.x = -10;
-      if (p.y < -10) p.y = h+10;
-      if (p.y > h+10) p.y = -10;
+  function tick(){
+    ctx.clearRect(0, 0, w, h);
+    for (const d of dots){
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > w) d.vx *= -1;
+      if (d.y < 0 || d.y > h) d.vy *= -1;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(${color},${p.a})`;
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(56,189,248,${d.a})`;
       ctx.fill();
     }
-    requestAnimationFrame(draw);
+    requestAnimationFrame(tick);
   }
   window.addEventListener("resize", resize);
-  init();
-  draw();
+  resize();
+  tick();
 })();
 
 /* =========================================================
-   Инициализация
+   Глобальные обработчики и инициализация
    ========================================================= */
-document.getElementById("year").textContent = new Date().getFullYear();
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  closeItemModal(); closeAuth(); closeProfile(); closeChat(); closeAdmin();
+});
+
+document.getElementById("year").textContent = String(new Date().getFullYear());
 document.getElementById("stat-total").textContent = String(catalog.length);
 
-loadSettings();
-loadModlog();
 loadUsers();
 loadSession();
-updateAccountHeader();
+loadSettings();
+loadModlog();
+
 syncChips();
 renderCatalog();
-updateProfileTimers();
-updateMuteUI();
 
 if (account){
-  sessionSeconds = 0;
-  startProfileTimer();
+  account.visits = (account.visits || 0) + 1;
+  saveUsers();
+  sessionStart = Date.now();
 }
-</script>
+updateAccountUI();
+if (account) updateProfileUI();
+updateMuteNote();
+
+initChat();
 </body>
 </html>
