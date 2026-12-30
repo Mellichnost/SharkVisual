@@ -2543,148 +2543,120 @@ syncFilterChips();
     "sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX"
   );
 
-  // 1. Добавляем кнопку "Чат" в шапку между Каталог и Discord
+  // Кнопка в шапке
   const nav = document.getElementById("nav");
-  const discordLink = nav.querySelector(".nav-cta");
+  const discord = nav.querySelector(".nav-cta");
   const chatBtn = document.createElement("button");
   chatBtn.className = "nav-link";
   chatBtn.type = "button";
-  chatBtn.id = "chat-nav-btn";
   chatBtn.textContent = "Чат";
-  nav.insertBefore(chatBtn, discordLink);
+  nav.insertBefore(chatBtn, discord);
 
-  // 2. Стили окна чата (в цветах сайта)
+  // Стили
   const style = document.createElement("style");
   style.textContent = `
-    .chat-backdrop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:var(--overlay-bg);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.2s}
-    .chat-backdrop.open{opacity:1;visibility:visible}
-    .chat-modal{width:100%;max-width:460px;height:540px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--modal-bg);border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-    .chat-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--profile-topbar-bg);font-weight:700}
-    .chat-top-left{display:flex;align-items:center;gap:8px}
-    .chat-status{width:8px;height:8px;border-radius:50%;background:#f59e0b}
-    .chat-status.ok{background:#10b981}
-    .chat-close{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface-solid);color:var(--text);cursor:pointer}
-    .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
-    .chat-row{max-width:85%;padding:8px 11px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.9rem;word-break:break-word}
-    .chat-row.own{align-self:flex-end;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);border-color:transparent}
-    .chat-row b{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px}
-    .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-    .chat-input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font:inherit}
-    .chat-send{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);font-weight:700;cursor:pointer}
-    .chat-send:disabled{opacity:.5;cursor:not-allowed}
+    .cb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:var(--overlay-bg);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.2s}
+    .cb.open{opacity:1;visibility:visible}
+    .cm{width:100%;max-width:460px;height:540px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--modal-bg);border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+    .ct{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--profile-topbar-bg);font-weight:700}
+    .cst{font-size:.75rem;font-weight:600;color:var(--muted);margin-left:8px}
+    .cx{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface-solid);color:var(--text);cursor:pointer}
+    .cmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .crow{max-width:85%;padding:8px 11px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.9rem;word-break:break-word}
+    .crow.own{align-self:flex-end;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);border-color:transparent}
+    .crow b{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px}
+    .cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+    .ci{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font:inherit}
+    .cs{padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--btn-primary-text);font-weight:700;cursor:pointer}
   `;
   document.head.appendChild(style);
 
-  // 3. Разметка окна
+  // Окно
   document.body.insertAdjacentHTML("beforeend", `
-    <div class="chat-backdrop" id="chat-backdrop">
-      <div class="chat-modal">
-        <div class="chat-top">
-          <div class="chat-top-left">
-            <i class="chat-status" id="chat-status"></i>
-            <span>Чат SharkVisuals</span>
-          </div>
-          <button class="chat-close" id="chat-close" type="button">✕</button>
+    <div class="cb" id="cb">
+      <div class="cm">
+        <div class="ct">
+          <span>Чат <span class="cst" id="cst">подключение...</span></span>
+          <button class="cx" id="cx">✕</button>
         </div>
-        <div class="chat-msgs" id="chat-msgs"></div>
-        <form class="chat-form" id="chat-form" autocomplete="off">
-          <input class="chat-input" id="chat-input" maxlength="500" placeholder="Написать сообщение...">
-          <button class="chat-send" id="chat-send" type="submit">→</button>
+        <div class="cmsgs" id="cmsgs"></div>
+        <form class="cf" id="cf" autocomplete="off">
+          <input class="ci" id="ci" maxlength="500" placeholder="Сообщение...">
+          <button class="cs" type="submit">→</button>
         </form>
       </div>
     </div>
   `);
 
-  const backdrop = document.getElementById("chat-backdrop");
-  const msgsBox = document.getElementById("chat-msgs");
-  const form = document.getElementById("chat-form");
-  const input = document.getElementById("chat-input");
-  const sendBtn = document.getElementById("chat-send");
-  const statusDot = document.getElementById("chat-status");
+  const cb = document.getElementById("cb");
+  const cmsgs = document.getElementById("cmsgs");
+  const cf = document.getElementById("cf");
+  const ci = document.getElementById("ci");
+  const cst = document.getElementById("cst");
 
-  // Ник: из профиля или гость
-  function getNick(){
-    try{
+  // Ник
+  let nick = sessionStorage.getItem("chat_nick");
+  if (!nick) {
+    try {
       const a = JSON.parse(localStorage.getItem("sharkvisuals_account_v1") || "null");
       const s = JSON.parse(localStorage.getItem("sharkvisuals_session_v1") || "null");
-      if (a && s && a.nick) return a.nick;
-    }catch(e){}
-    let g = sessionStorage.getItem("shark_chat_nick");
-    if (!g){
-      g = "Гость-" + Math.random().toString(36).slice(2,6).toUpperCase();
-      sessionStorage.setItem("shark_chat_nick", g);
-    }
-    return g;
+      if (a && s && a.nick) nick = a.nick;
+    } catch(e){}
+    if (!nick) nick = "Гость-" + Math.random().toString(36).slice(2,6).toUpperCase();
+    sessionStorage.setItem("chat_nick", nick);
   }
-  const myNick = getNick();
 
-  // Канал
-  const channel = sb.channel("shark-chat-room", {
-    config: { broadcast: { self: true } }
+  // Канал — новый, явно публичный
+  const channel = sb.channel("shark-chat-v2", {
+    config: {
+      broadcast: { self: true },
+      private: false
+    }
   });
-
-  sendBtn.disabled = true;
 
   channel
     .on("broadcast", { event: "msg" }, ({ payload }) => {
       if (!payload || !payload.text) return;
-      addMsg(payload.nick, payload.text);
+      add(payload.nick, payload.text);
     })
     .subscribe((status) => {
-      console.log("Chat status:", status);
-      if (status === "SUBSCRIBED"){
-        statusDot.classList.add("ok");
-        sendBtn.disabled = false;
+      console.log("CHAT:", status);
+      if (status === "SUBSCRIBED") {
+        cst.textContent = "🟢 онлайн";
       } else {
-        statusDot.classList.remove("ok");
+        cst.textContent = "🔴 " + status;
       }
     });
 
-  function addMsg(nick, text){
-    const row = document.createElement("div");
-    row.className = "chat-row" + (nick === myNick ? " own" : "");
+  function add(n, t){
+    const d = document.createElement("div");
+    d.className = "crow" + (n === nick ? " own" : "");
     const b = document.createElement("b");
-    b.textContent = nick;
-    row.appendChild(b);
-    row.appendChild(document.createTextNode(text));
-    msgsBox.appendChild(row);
-    msgsBox.scrollTop = msgsBox.scrollHeight;
+    b.textContent = n;
+    d.appendChild(b);
+    d.appendChild(document.createTextNode(t));
+    cmsgs.appendChild(d);
+    cmsgs.scrollTop = cmsgs.scrollHeight;
   }
 
-  function openChat(){
-    backdrop.classList.add("open");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => input.focus(), 50);
-    msgsBox.scrollTop = msgsBox.scrollHeight;
-    // закрываем мобильное меню, если открыто
-    document.getElementById("nav").classList.remove("is-open");
-    document.getElementById("burger").setAttribute("aria-expanded", "false");
-  }
+  chatBtn.onclick = () => {
+    cb.classList.add("open");
+    ci.focus();
+  };
+  document.getElementById("cx").onclick = () => cb.classList.remove("open");
+  cb.onclick = (e) => { if (e.target === cb) cb.classList.remove("open"); };
 
-  function closeChat(){
-    backdrop.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  chatBtn.addEventListener("click", openChat);
-  document.getElementById("chat-close").addEventListener("click", closeChat);
-  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeChat(); });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && backdrop.classList.contains("open")) closeChat();
-  });
-
-  form.addEventListener("submit", async (e) => {
+  cf.onsubmit = (e) => {
     e.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    input.value = "";
-    await channel.send({
+    const t = ci.value.trim();
+    if (!t) return;
+    ci.value = "";
+    channel.send({
       type: "broadcast",
       event: "msg",
-      payload: { nick: myNick, text }
+      payload: { nick, text: t }
     });
-  });
+  };
 })();
 </script>
 </body>
