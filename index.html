@@ -260,20 +260,56 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .modal-note{padding:13px 15px;border-radius:14px;font-size:.83rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);margin-bottom:18px}
 .modal-note b{color:var(--cyan)}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px}.modal-actions .btn{flex:1}
-.auth-modal{width:100%;max-width:440px;border-radius:22px;padding:26px}
-.auth-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.auth-head h3{font-size:1.2rem}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:18px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
-.auth-tab{padding:10px;border-radius:10px;font-size:.87rem;font-weight:800;color:var(--muted);transition:.18s}
-.auth-tab.is-active{color:var(--on-bright);background:linear-gradient(100deg,var(--cyan),var(--blue))}
+/* ===== АВТОРИЗАЦИЯ: сплит-карточка как на референсе ===== */
+.auth-modal{width:min(960px,100%);max-width:960px;min-height:560px;padding:0;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#0b0716;border:1px solid rgba(168,139,250,.22);box-shadow:0 50px 110px -40px rgba(0,0,0,.95),0 0 90px -30px rgba(139,92,246,.35)}
+.auth-media{position:relative;overflow:hidden;background:linear-gradient(160deg,#221641,#0d0819 55%,#171029)}
+.auth-media::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(196,181,253,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.06) 1px,transparent 1px);background-size:26px 26px}
+.auth-media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(80% 60% at 18% 8%,rgba(139,92,246,.28),transparent 60%),linear-gradient(90deg,transparent 72%,rgba(11,7,22,.5))}
+.auth-media img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.auth-fallback{position:absolute;inset:0;display:grid;place-items:center}
+.auth-fallback-logo{width:88px;height:88px;display:grid;place-items:center;background:linear-gradient(140deg,#8b5cf6,#6d28d9);clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%);box-shadow:0 20px 50px -16px rgba(139,92,246,.8)}
+.auth-fallback-logo svg{width:46px;height:46px}
+.auth-fallback-cap{position:absolute;left:20px;bottom:16px;font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#b9a7ff}
+.auth-px{position:absolute;display:block;width:14px;height:14px}
+.auth-px.p1{left:14%;top:16%;background:#8b5cf6;transform:rotate(12deg);opacity:.8}
+.auth-px.p2{right:16%;top:24%;background:#22d3ee;transform:rotate(-14deg);opacity:.7}
+.auth-px.p3{left:20%;bottom:22%;background:#c4b5fd;transform:rotate(24deg);opacity:.6}
+.auth-px.p4{right:22%;bottom:14%;background:#6d28d9;transform:rotate(-8deg);opacity:.8}
+.auth-panel{position:relative;padding:44px 46px 36px;display:flex;flex-direction:column;justify-content:center;background:#0b0716;color:#f2edff}
+.auth-panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.auth-panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 50% at 85% 0%,rgba(139,92,246,.14),transparent 60%)}
+.auth-panel>*{position:relative;z-index:1}
+.auth-x{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#cfc6e4}
+.auth-x:hover{color:#fff;border-color:rgba(196,181,253,.6)}
+.auth-switch{align-self:flex-start;color:#b9a7ff;font-weight:700;font-size:.86rem;margin-bottom:14px;transition:.15s}
+.auth-switch:hover{color:#d6c9ff;text-decoration:underline}
+.auth-panel h3{font-family:"Manrope",sans-serif;font-weight:800;font-size:clamp(1.7rem,3vw,2.15rem);letter-spacing:-.02em;color:#fff;margin-bottom:26px}
+.auth-panel .form-field{margin-bottom:16px}
+.auth-panel .form-field label{font-family:"Manrope",sans-serif;text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:600;color:#cfc6e4}
+.auth-panel .form-input{background:#0d0a18;border-color:#2b2342;color:#f2edff;border-radius:12px;padding:13px 15px}
+.auth-panel .form-input::placeholder{color:#6f6590}
+.auth-panel .form-input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.2);background:#0f0b1d}
+.auth-forgot{align-self:flex-start;color:#d9d2ee;font-size:.83rem;font-weight:600;margin:2px 0 16px}
+.auth-forgot:hover{color:#fff;text-decoration:underline}
+.auth-recover{padding:11px 13px;border-radius:12px;font-size:.8rem;line-height:1.5;color:#d9d2ee;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);margin-bottom:14px}
+.auth-recover b{color:#fff}
+.auth-recover a{color:#c4b5fd;font-weight:700;text-decoration:underline}
+.auth-recover a:hover{color:#e4d9ff}
+.auth-panel .form-error{color:#ff7b9d}
+.auth-submit{width:100%;padding:15px 22px;border-radius:999px;background:#e4d9ff;color:#17102b;font-weight:800;font-size:.95rem;box-shadow:0 16px 34px -16px rgba(196,168,255,.55)}
+.auth-submit:hover{background:#efe6ff;transform:translateY(-2px);box-shadow:0 20px 40px -16px rgba(196,168,255,.7)}
+.auth-submit.is-loading::after{border-color:rgba(23,16,43,.25);border-top-color:#17102b}
+.auth-hint{font-size:.76rem;color:#8d84a8;margin-top:14px}
+@media (max-width:780px){
+.auth-modal{grid-template-columns:1fr;min-height:0;max-height:calc(100vh - 32px);overflow-y:auto}
+.auth-media{height:180px}
+.auth-panel{padding:26px 22px}}
 .form-field{display:grid;gap:6px;margin-bottom:14px}
 .form-field label{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .form-input{width:100%;padding:12px 14px;border-radius:12px;font-size:.92rem;background:var(--surface-2);border:1px solid var(--line);transition:.2s}
 .form-input::placeholder{color:var(--muted)}
 .form-input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 13%,transparent)}
 .form-error{min-height:18px;font-size:.8rem;color:var(--red);margin-bottom:10px;font-weight:600}
-.auth-submit{width:100%}
-.auth-hint{font-size:.77rem;color:var(--muted);margin-top:12px;text-align:center}
 .profile-modal{width:100%;max-width:980px;border-radius:22px;overflow:hidden;max-height:calc(100vh - 36px);display:flex;flex-direction:column}
 .profile-topbar,.chat-topbar,.admin-topbar,.media-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex:none;background:var(--surface-2)}
 .profile-topbar-left,.chat-topbar-left,.admin-topbar-left,.media-topbar-left{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.96rem;flex-wrap:wrap;min-width:0}
@@ -750,19 +786,38 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 
 <div class="modal-backdrop" id="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true">
   <div class="auth-modal">
-    <div class="auth-head"><h3 id="auth-title">Вход в SharkVisuals</h3><button class="profile-close" id="auth-close" type="button" aria-label="Закрыть">✕</button></div>
-    <div class="auth-tabs" role="tablist" aria-label="Регистрация или вход">
-      <button class="auth-tab is-active" type="button" data-auth-tab="register" role="tab" aria-selected="true">Регистрация</button>
-      <button class="auth-tab" type="button" data-auth-tab="login" role="tab" aria-selected="false">Вход</button>
+    <div class="auth-media" aria-hidden="true">
+      <div class="auth-fallback">
+        <span class="auth-px p1"></span><span class="auth-px p2"></span><span class="auth-px p3"></span><span class="auth-px p4"></span>
+        <div class="auth-fallback-logo"><svg viewBox="0 0 24 24" fill="none"><path d="M2 20L14 4l3 6 5 2-6 3-4 5H2z" fill="#ffffff"/></svg></div>
+        <span class="auth-fallback-cap">SharkVisuals</span>
+      </div>
+      <img id="auth-img" src="sabaka.jpg" alt="" decoding="async" onerror="this.remove()">
     </div>
-    <form id="auth-form" novalidate>
-      <div class="form-field"><label for="auth-nick">Ник в SharkVisuals</label><input class="form-input" id="auth-nick" type="text" autocomplete="username" placeholder="Например, SharkPlayer" maxlength="24" required></div>
-      <div class="form-field" id="field-email"><label for="auth-email">Email (необязательно)</label><input class="form-input" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
-      <div class="form-field"><label for="auth-pass">Пароль</label><input class="form-input" id="auth-pass" type="password" autocomplete="current-password" placeholder="Минимум 4 символа" required></div>
-      <div class="form-error" id="auth-error" role="alert"></div>
-      <button class="btn btn-primary auth-submit" type="submit" id="auth-submit">Зарегистрироваться</button>
-      <p class="auth-hint" id="auth-hint">После регистрации откроется профиль SharkVisuals.</p>
-    </form>
+    <div class="auth-panel">
+      <button class="profile-close auth-x" id="auth-close" type="button" aria-label="Закрыть">✕</button>
+      <button class="auth-switch" id="auth-switch" type="button">Создать аккаунт</button>
+      <h3 id="auth-title">Вход в аккаунт</h3>
+      <form id="auth-form" novalidate>
+        <div class="form-field">
+          <label for="auth-nick">Никнейм</label>
+          <input class="form-input" id="auth-nick" type="text" autocomplete="username" placeholder="Например, SharkPlayer" maxlength="24" required>
+        </div>
+        <div class="form-field" id="field-email" hidden>
+          <label for="auth-email">Email (необязательно)</label>
+          <input class="form-input" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="auth-pass">Пароль</label>
+          <input class="form-input" id="auth-pass" type="password" autocomplete="current-password" placeholder="Минимум 4 символа" required>
+        </div>
+        <button class="auth-forgot" id="auth-forgot" type="button">Забыли пароль?</button>
+        <div class="auth-recover" id="auth-recover" hidden>Пароль сбрасывает владелец <b>Mellik</b> — напиши ему в <a href="https://discord.gg/NEPxGdNFDp" target="_blank" rel="noopener">Discord</a>, и он задаст новый пароль в панели владельца за минуту.</div>
+        <div class="form-error" id="auth-error" role="alert"></div>
+        <button class="btn auth-submit" type="submit" id="auth-submit">Войти</button>
+        <p class="auth-hint" id="auth-hint">Нет аккаунта? Нажми «Создать аккаунт» сверху.</p>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -1121,7 +1176,7 @@ themeToggleBtn.addEventListener("click",()=>{const c=document.documentElement.ge
 const $=id=>document.getElementById(id);
 const modalBackdrop=$("modal-backdrop"),modalImg=$("modal-img"),modalTitle=$("modal-title"),modalTags=$("modal-tags"),modalDesc=$("modal-desc"),modalNote=$("modal-note"),modalDownload=$("modal-download"),modalFav=$("modal-fav");
 const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop"),adminModal=$("admin-modal");
-const authForm=$("auth-form"),authNick=$("auth-nick"),authEmail=$("auth-email"),authPass=$("auth-pass"),authError=$("auth-error"),authSubmit=$("auth-submit"),authHint=$("auth-hint"),authTitle=$("auth-title"),fieldEmail=$("field-email"),authTabs=document.querySelectorAll(".auth-tab"),authClose=$("auth-close");
+const authForm=$("auth-form"),authNick=$("auth-nick"),authEmail=$("auth-email"),authPass=$("auth-pass"),authError=$("auth-error"),authSubmit=$("auth-submit"),authHint=$("auth-hint"),authTitle=$("auth-title"),fieldEmail=$("field-email"),authSwitch=$("auth-switch"),authForgot=$("auth-forgot"),authRecover=$("auth-recover"),authClose=$("auth-close");
 const chatScroll=$("chat-scroll"),chatMessagesEl=$("chat-messages"),chatInput=$("chat-input"),chatSendBtn=$("chat-send"),chatMuteNote=$("chat-mute-note"),chatBadge=$("chat-badge"),chatCount=$("chat-count"),chatStatusEl=$("chat-status"),chatStatusText=$("chat-status-text"),chatNewPill=$("chat-new-pill"),chatHint=$("chat-hint"),toastEl=$("toast");
 const accountBtn=$("account-btn"),accountAvatar=$("account-avatar"),accountName=$("account-name");
 const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn"),mediaPanelBtn=$("media-panel-btn"),ownerPanelBtn=$("owner-panel-btn");
@@ -1422,10 +1477,22 @@ function openModal(item){const fav=favorites.has(item.id);modalImg.src=getItemIm
 $("modal-close").addEventListener("click",()=>closeBackdrop(modalBackdrop));
 
 /* ============ АВТОРИЗАЦИЯ ============ */
-let authMode="register",authBusy=false;
-function setAuthMode(mode){authMode=mode;authTabs.forEach(t=>{const a=t.dataset.authTab===mode;t.classList.toggle("is-active",a);t.setAttribute("aria-selected",a?"true":"false")});fieldEmail.hidden=mode!=="register";authTitle.textContent=mode==="register"?"Регистрация в SharkVisuals":"Вход в SharkVisuals";authSubmit.textContent=mode==="register"?"Зарегистрироваться":"Войти";authHint.textContent=mode==="register"?(remoteUsers?"Аккаунт хранится на сервере и доступен с любого ПК.":"После регистрации откроется профиль SharkVisuals."):"Нет аккаунта? Нажмите «Регистрация».";authPass.autocomplete=mode==="register"?"new-password":"current-password";authError.textContent=""}
-function openAuth(){authForm.reset();authError.textContent="";setAuthMode("register");openBackdrop(authBackdrop);setTimeout(()=>authNick.focus(),100)}
-authTabs.forEach(t=>t.addEventListener("click",()=>setAuthMode(t.dataset.authTab)));
+let authMode="login",authBusy=false;
+function setAuthMode(mode){authMode=mode;
+  authSwitch.textContent=mode==="register"?"Уже есть аккаунт? Войти":"Создать аккаунт";
+  fieldEmail.hidden=mode!=="register";
+  authForgot.hidden=mode!=="login";
+  authRecover.hidden=true;
+  authTitle.textContent=mode==="register"?"Создать аккаунт":"Вход в аккаунт";
+  authSubmit.textContent=mode==="register"?"Создать аккаунт":"Войти";
+  authHint.textContent=mode==="register"
+    ?(remoteUsers?"Аккаунт хранится на сервере — вход с любого ПК.":"Аккаунт сохранится в этом браузере и уйдёт на сервер при появлении связи.")
+    :"Нет аккаунта? Нажми «Создать аккаунт» сверху.";
+  authPass.autocomplete=mode==="register"?"new-password":"current-password";
+  authError.textContent="";}
+function openAuth(){authForm.reset();authError.textContent="";setAuthMode("login");openBackdrop(authBackdrop);setTimeout(()=>authNick.focus(),100)}
+authSwitch.addEventListener("click",()=>setAuthMode(authMode==="register"?"login":"register"));
+authForgot.addEventListener("click",()=>{authRecover.hidden=!authRecover.hidden});
 authClose.addEventListener("click",()=>closeBackdrop(authBackdrop));
 function finishLogin(u,g){account=u;saveSession();upsertLocalUser(u);rolesMap.set(u.nick.toLowerCase(),u.role);closeBackdrop(authBackdrop);showToast(g+u.nick+"!");updateAccountUI();beginSession();renderProfile();refreshRoles()}
 async function upgradeHashIfNeeded(u,pass){
