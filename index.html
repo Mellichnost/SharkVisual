@@ -58,6 +58,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:74px 74px;-webkit-mask-image:radial-gradient(85% 65% at 50% 28%,#000 15%,transparent 92%);mask-image:radial-gradient(85% 65% at 50% 28%,#000 15%,transparent 92%)}
 #ambient{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none;opacity:.8}
 .bg-grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ===== живой halftone-фон (голубой поток) ===== */
+#flow-bg{position:fixed;inset:0;z-index:-4;width:100%;height:100%;display:none;pointer-events:none}
+.flow-scrim{position:fixed;inset:0;z-index:-3;pointer-events:none;display:none;background:linear-gradient(100deg,rgba(2,6,14,.5),rgba(2,6,14,.1) 46%,rgba(2,6,14,.28)),radial-gradient(130% 100% at 50% 115%,rgba(2,6,14,.5),transparent 62%)}
+html.gl-on #flow-bg{display:block}
+html.gl-on .flow-scrim{display:block}
+html.gl-on .bg,html.gl-on .bg-grid,html.gl-on #ambient,html.gl-on .bg-grain{display:none}
 .header-shell{position:fixed;left:0;right:0;top:0;z-index:70;padding:14px 20px 0;pointer-events:none}
 .navbar{pointer-events:auto;max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;height:64px;padding:0 10px 0 16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface-solid) 74%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 20px 44px -28px rgba(0,0,0,.9);transition:border-color .25s,background .35s}
 .navbar:hover{border-color:var(--line-2)}
@@ -588,10 +594,12 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </head>
 <body>
 
+<canvas id="flow-bg" aria-hidden="true"></canvas>
 <div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="bg-grid" aria-hidden="true"></div>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <div class="bg-grain" aria-hidden="true"></div>
+<div class="flow-scrim" aria-hidden="true"></div>
 
 <div class="header-shell">
   <header class="navbar" aria-label="Главная навигация">
@@ -1147,6 +1155,121 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============ ЖИВОЙ ФОН: голубой halftone-поток ============ */
+(function(){
+  const cv=document.getElementById("flow-bg");if(!cv)return;
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let gl=null;
+  try{gl=cv.getContext("webgl",{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:"low-power"})||cv.getContext("experimental-webgl");}catch(e){gl=null;}
+  if(!gl)return;
+  const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+  const FS=[
+"precision highp float;",
+"uniform vec2 uRes;uniform float uTime,uCell;uniform vec2 uMouse;",
+"float hash12(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}",
+"float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);",
+"float a=hash12(i),b=hash12(i+vec2(1.,0.)),c=hash12(i+vec2(0.,1.)),d=hash12(i+vec2(1.,1.));",
+"return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}",
+"float fbm(vec2 p){float a=.5,s=0.,n=0.;mat2 m=mat2(1.6,1.2,-1.2,1.6);",
+"for(int i=0;i<4;i++){s+=a*noise(p);n+=a;p=m*p;a*=.5;}return s/n;}",
+"float fbm2(vec2 p){return .667*noise(p)+.333*noise(p*2.1+7.3);}",
+"vec3 ramp(float t){",
+"vec3 deep=vec3(.004,.010,.026);",
+"vec3 azure=vec3(.16,.38,.95);",
+"vec3 cyan=vec3(.18,.88,1.);",
+"vec3 ice=vec3(.82,.96,1.);",
+"vec3 c=mix(deep,azure,smoothstep(0.,.45,t));",
+"c=mix(c,cyan,smoothstep(.35,.75,t));",
+"return mix(c,ice,smoothstep(.78,1.,t));}",
+"float field(vec2 uv){",
+"vec2 p=uv*1.35+vec2(uTime*.02,-uTime*.013)+(uMouse-.5)*.18;",
+"float t=uTime*.10;",
+"vec2 q=vec2(fbm(p+t*.6),fbm(p+vec2(5.2,1.3)-t*.35));",
+"vec2 r=vec2(fbm(p+1.9*q+vec2(1.7,9.2)+t*.45),fbm(p+1.9*q+vec2(8.3,2.8)-t*.28));",
+"float f=fbm(p+2.1*r);",
+"float v=clamp(f+.22*(q.x-q.y)+.10*r.x,0.,1.);",
+"float thr=.55;",
+"float I=pow(smoothstep(thr,thr+.5,v),1.6);",
+"return clamp(I*(.55+.45*q.y),0.,1.);}",
+"float glowField(vec2 uv){",
+"vec2 p=uv*1.1+(uMouse-.5)*.12;",
+"float t=uTime*.08;",
+"float g=fbm2(p+vec2(t*.5,-t*.3));",
+"return smoothstep(.6,1.,g);}",
+"void main(){",
+"vec2 frag=gl_FragCoord.xy;",
+"float mn=min(uRes.x,uRes.y);",
+"vec2 uv=(frag-.5*uRes)/mn;",
+"vec3 base=vec3(.006,.012,.028)+vec3(.02,.05,.14)*.35;",
+"float g=glowField(uv);",
+"vec3 col=base+ramp(g)*g*.2;",
+"vec2 ctr=(floor(frag/uCell)+.5)*uCell;",
+"float I=field((ctr-.5*uRes)/mn);",
+"float rad=uCell*.62*sqrt(I);",
+"float d=length(frag-ctr);",
+"float m=smoothstep(rad,rad-1.4,d)*step(.015,I);",
+"col+=ramp(I)*m*1.05;",
+"float gr=hash12(frag+vec2(fract(uTime*7.)*61.,fract(uTime*3.)*47.));",
+"col+=(gr-.5)*.04;",
+"vec2 vq=frag/uRes*2.-1.;",
+"col*=1.-.34*dot(vq*.72,vq*.72);",
+"gl_FragColor=vec4(clamp(col,0.,1.),1.);}"
+].join("\n");
+  function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.warn("flow-bg:",gl.getShaderInfoLog(sh));return null;}return sh;}
+  const vs=mk(gl.VERTEX_SHADER,VS),fs=mk(gl.FRAGMENT_SHADER,FS);
+  if(!vs||!fs)return;
+  const prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
+  gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,"a");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U={};["uRes","uTime","uCell","uMouse"].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+  window.__flowGL=true;
+
+  let W=0,H=0,dpr=1,raf=0,running=false,last=0,simT=Math.random()*80;
+  const mouse={x:.5,y:.5},mouseT={x:.5,y:.5};
+  function resize(){
+    dpr=Math.min(1.5,window.devicePixelRatio||1);
+    W=Math.max(2,Math.round(innerWidth*dpr));H=Math.max(2,Math.round(innerHeight*dpr));
+    cv.width=W;cv.height=H;gl.viewport(0,0,W,H);
+    draw();
+  }
+  function draw(){
+    gl.uniform2f(U.uRes,W,H);
+    gl.uniform1f(U.uTime,simT);
+    gl.uniform1f(U.uCell,6*dpr);
+    gl.uniform2f(U.uMouse,mouse.x,mouse.y);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    mouse.x+=(mouseT.x-mouse.x)*.05;mouse.y+=(mouseT.y-mouse.y)*.05;
+    simT+=dt*.5;
+    draw();
+  }
+  function start(){if(running||reduce)return;running=true;last=performance.now();raf=requestAnimationFrame(frame);}
+  function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;}
+  function isDark(){return document.documentElement.getAttribute("data-theme")!=="light";}
+  function syncTheme(){
+    if(isDark()){document.documentElement.classList.add("gl-on");resize();start();}
+    else{document.documentElement.classList.remove("gl-on");stop();}
+  }
+  new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden")stop();
+    else if(isDark())start();
+  });
+  if(!reduce)addEventListener("pointermove",e=>{mouseT.x=e.clientX/innerWidth;mouseT.y=1-e.clientY/innerHeight;},{passive:true});
+  let rzT=null;
+  addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(resize,140);});
+  addEventListener("beforeunload",stop);
+  syncTheme();
+})();
+</script>
 <script>
 /* ============ SUPABASE ============ */
 const SUPABASE_URL = "https://pmentofiqhesltvpragi.supabase.co";
@@ -2086,7 +2209,7 @@ async function autoReconnect(){
   reconnectBusy=false;
 }
 
-/* ============ ФОНОВЫЕ ЧАСТИЦЫ ============ */
+/* ============ ФОНОВЫЕ ЧАСТИЦЫ (запасной слой) ============ */
 (function(){
   const c=$("ambient");if(!c)return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){c.style.display="none";return}
@@ -2095,7 +2218,7 @@ async function autoReconnect(){
   const TONES=["45,225,255","76,111,255","168,85,247","34,224,197"];
   function mk(init){return{x:Math.random()*w,y:init?Math.random()*h:h+12,r:Math.random()*2.1+.5,s:Math.random()*.3+.07,a:Math.random()*.38+.1,p:Math.random()*6.28,c:TONES[(Math.random()*TONES.length)|0]}}
   function size(){const dpr=Math.min(2,window.devicePixelRatio||1);w=c.clientWidth||window.innerWidth;h=c.clientHeight||window.innerHeight;c.width=Math.floor(w*dpr);c.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.max(18,Math.min(72,Math.round(w*h/26000)));parts=[];for(let i=0;i<n;i++)parts.push(mk(true))}
-  function tick(){raf=requestAnimationFrame(tick);if(!running)return;ctx.clearRect(0,0,w,h);for(let i=0;i<parts.length;i++){const p=parts[i];p.y-=p.s;p.p+=.012;p.x+=Math.sin(p.p)*.22;if(p.y<-14){parts[i]=mk(false);continue}ctx.beginPath();ctx.fillStyle="rgba("+p.c+","+p.a+")";ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}}
+  function tick(){raf=requestAnimationFrame(tick);if(!running||document.documentElement.classList.contains("gl-on"))return;ctx.clearRect(0,0,w,h);for(let i=0;i<parts.length;i++){const p=parts[i];p.y-=p.s;p.p+=.012;p.x+=Math.sin(p.p)*.22;if(p.y<-14){parts[i]=mk(false);continue}ctx.beginPath();ctx.fillStyle="rgba("+p.c+","+p.a+")";ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}}
   let rt=null;
   window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(size,180)});
   document.addEventListener("visibilitychange",()=>{running=document.visibilityState==="visible"});
