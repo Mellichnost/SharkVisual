@@ -479,6 +479,12 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .owner-key-state[data-s="bad"]{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 12%,transparent)}
 .owner-key-state[data-s="direct"]{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 12%,transparent)}
 .owner-key .admin-muted{margin:10px 0 0}
+.owner-sync{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 15px;border-radius:14px;margin-bottom:14px;font-size:.8rem;font-weight:700;border:1px solid var(--line);background:var(--surface-2);color:var(--muted)}
+.owner-sync span{flex:1;min-width:180px}
+.owner-sync[data-s="ok"]{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 42%,transparent);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.owner-sync[data-s="bad"]{color:var(--red);border-color:color-mix(in srgb,var(--red) 42%,transparent);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.owner-sync[data-s="partial"]{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+.owner-sync[data-s="load"]{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 40%,transparent)}
 .owner-list{display:grid;gap:12px}
 .owner-user{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);transition:border-color .2s,background .2s}
 .owner-user:hover{border-color:var(--line-2)}
@@ -921,6 +927,8 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
           <span class="owner-lock">🔒 Защищён</span>
         </div>
 
+        <div class="owner-sync" id="owner-sync" data-s="load"><span id="owner-sync-text">Загружаем список аккаунтов с сервера…</span><button class="mini-btn gold" type="button" id="owner-sync-retry" hidden>Повторить</button></div>
+
         <div class="owner-key">
           <label for="owner-key">Ключ владельца (необязательно)</label>
           <div class="owner-key-row">
@@ -945,6 +953,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
           <div><b>бан / мут</b><span>Владелец не может быть заблокирован или замучен — ни админом, ни автомутом за ссылки.</span></div>
           <div><b>удаление</b><span>Удаление аккаунта владельца запрещено на уровне базы данных.</span></div>
           <div><b>ник</b><span>Ник Mellik закреплён за владельцем: другой пользователь не сможет его занять.</span></div>
+          <div><b>список</b><span>Если аккаунт есть в базе, но не виден здесь — нажмите «Повторить». При постоянной ошибке проверьте политику SELECT таблицы sv_users для роли anon.</span></div>
         </div>
       </section>
 
@@ -1098,6 +1107,7 @@ function extractUrls(t){ return String(t||"").match(/(https?:\/\/[^\s]+|www\.[^\
 function abortAfter(ms){ const c=new AbortController(); const t=setTimeout(()=>c.abort(), ms); return { signal:c.signal, clear:()=>clearTimeout(t) }; }
 function isAbortErr(e){ const m=(e&&(e.message||e.name))||""; return /abort/i.test(String(m)); }
 function netErrMsg(e){ return isAbortErr(e) ? "Сервер не отвечает — проверьте интернет и попробуйте ещё раз" : ("Ошибка сети: " + ((e&&e.message)||"неизвестно")); }
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 /* ============ ТЕМА ============ */
 const THEME_KEY="sharkvisuals_theme_v1";
@@ -1121,6 +1131,7 @@ const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin
 const mediaWho=$("media-who"),mediaOwn=$("media-own"),mediaOwnInfo=$("media-own-info"),mediaDeleteOwn=$("media-delete-own"),mediaFormTitle=$("media-form-title"),medError=$("med-error");
 const announceBar=$("announce-bar"),announceText=$("announce-text");
 const ownerTabBtn=$("owner-tab-btn"),ownerNickLabel=$("owner-nick-label"),ownerKeyInput=$("owner-key"),ownerKeySave=$("owner-key-save"),ownerKeyState=$("owner-key-state"),ownerStats=$("owner-stats"),ownerSearch=$("owner-search"),ownerList=$("owner-list"),ownerCount=$("owner-count"),ownerRefresh=$("owner-refresh");
+const ownerSyncBox=$("owner-sync"),ownerSyncText=$("owner-sync-text"),ownerSyncRetry=$("owner-sync-retry");
 
 /* ============ УТИЛИТЫ ============ */
 const FAV_KEY="sharkvisuals_favorites_v1",USERS_KEY="sharkvisuals_users_v1",SESSION_KEY="sharkvisuals_session_v1",MODLOG_KEY="sharkvisuals_modlog_v1",SETTINGS_KEY="sharkvisuals_settings_v1",CHAT_LOCAL_KEY="sharkvisuals_chat_v1",MIGRATED_KEY="sharkvisuals_migrated_v1",CATALOG_KEY="sharkvisuals_catalog_local_v2",SEED_KEY="sharkvisuals_seeded_v2",OWNER_KEY_STORE="sharkvisuals_owner_key_v1";
@@ -1135,7 +1146,7 @@ function fmtDuration(sec){sec=Math.max(0,Math.floor(sec));const h=String(Math.fl
 function plural(n,f){const a=n%10,b=n%100;if(a===1&&b!==11)return f[0];if(a>=2&&a<=4&&(b<10||b>=20))return f[1];return f[2]}
 function fmtPrice(p){p=Number(p)||0;return p>0?p.toLocaleString("ru-RU")+" ₽":"Бесплатно"}
 let toastTimer=null;
-function showToast(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("is-visible"),3000)}
+function showToast(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("is-visible"),3200)}
 async function sha256Hex(str){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}}catch(e){}return null}
 function fnvHex(str){const d=new TextEncoder().encode(str);let h=0x811c9dc5;for(const b of d){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 async function hashPass(pass){const hex=await sha256Hex("sv2:"+pass);return hex?"s2:"+hex:"g2:"+fnvHex("sv2:"+pass)}
@@ -1170,14 +1181,14 @@ function paintCatalogCounts(){const st=$("stat-total");if(st)st.textContent=cata
 async function loadCatalog(){
   let list=null;
   if(sb){
-    const t=abortAfter(8000);
+    const t=abortAfter(9000);
     try{
       const{data,error}=await sb.from("sv_catalog").select("*").order("name").abortSignal(t.signal);
       if(!error){remoteCatalog=true;list=data||[]}else remoteCatalog=false;
     }catch(e){remoteCatalog=false}
     t.clear();
     if(list&&list.length===0&&!safeGet(SEED_KEY)){
-      const t2=abortAfter(8000);
+      const t2=abortAfter(9000);
       try{
         const{data,error}=await sb.from("sv_catalog").insert(SEED_CONFIGS.map(catToRow)).select().abortSignal(t2.signal);
         if(!error&&data&&data.length){list=data;safeSet(SEED_KEY,"1")}
@@ -1202,7 +1213,7 @@ function loadSettingsLocal(){try{const raw=JSON.parse(safeGet(SETTINGS_KEY)||"nu
 function saveSettingsLocal(){safeSet(SETTINGS_KEY,JSON.stringify(settings))}
 async function loadRemoteSettings(){
   if(sb){
-    const t=abortAfter(8000);
+    const t=abortAfter(9000);
     try{
       const{data,error}=await sb.from("sv_settings").select("*").eq("id",1).maybeSingle().abortSignal(t.signal);
       if(error){remoteSettings=false}
@@ -1217,11 +1228,12 @@ function updateAnnouncement(){const t=(settings.announcement||"").trim();announc
 let modlog=[];
 function loadModlogLocal(){try{const raw=JSON.parse(safeGet(MODLOG_KEY)||"[]");if(Array.isArray(raw))modlog=raw}catch(e){modlog=[]}}
 async function addModlog(text){const entry={time:new Date().toISOString(),actor:account?account.nick:"system",text};modlog.unshift(entry);if(modlog.length>120)modlog.length=120;safeSet(MODLOG_KEY,JSON.stringify(modlog));if(sb&&remoteModlog){try{await sb.from("sv_modlog").insert({actor:entry.actor,text})}catch(e){}}renderAdminLog()}
-async function refreshModlog(){if(sb){const t=abortAfter(8000);try{const{data,error}=await sb.from("sv_modlog").select("*").order("created_at",{ascending:false}).limit(120).abortSignal(t.signal);if(!error&&data){remoteModlog=true;modlog=data.map(r=>({time:r.created_at,actor:r.actor||"system",text:r.text}));safeSet(MODLOG_KEY,JSON.stringify(modlog))}else remoteModlog=false}catch(e){remoteModlog=false}t.clear()}renderAdminLog()}
+async function refreshModlog(){if(sb){const t=abortAfter(9000);try{const{data,error}=await sb.from("sv_modlog").select("*").order("created_at",{ascending:false}).limit(120).abortSignal(t.signal);if(!error&&data){remoteModlog=true;modlog=data.map(r=>({time:r.created_at,actor:r.actor||"system",text:r.text}));safeSet(MODLOG_KEY,JSON.stringify(modlog))}else remoteModlog=false}catch(e){remoteModlog=false}t.clear()}renderAdminLog()}
 
 /* ============ ПОЛЬЗОВАТЕЛИ ============ */
 let users=[],account=null,session=null;
 let rolesMap=new Map();
+let usersSync={ok:false,at:0,err:"",count:null,partial:false,busy:false};
 function ensureUserDefaults(u){if(!u)return;if(!u.id)u.id=uid();if(!u.nick)u.nick="Player";if(!u.role)u.role="player";if(!u.createdAt)u.createdAt=new Date().toISOString();if(typeof u.visits!=="number")u.visits=0;if(typeof u.totalSeconds!=="number")u.totalSeconds=0;if(typeof u.mcNick!=="string")u.mcNick="";if(typeof u.mutedUntil!=="number")u.mutedUntil=0;if(typeof u.bannedUntil!=="number")u.bannedUntil=0;if(typeof u.premium!=="boolean")u.premium=false;if(typeof u.bannerTheme!=="number")u.bannerTheme=0;if(typeof u.passHash!=="string")u.passHash="";if(typeof u.passSalt!=="string")u.passSalt="";if(typeof u.pass!=="string")u.pass="";if(typeof u.email!=="string")u.email=""}
 function rowToUser(r){return{id:r.id,nick:r.nick,email:r.email||"",passHash:r.pass_hash||"",passSalt:r.pass_salt||"",role:r.role||"player",createdAt:r.created_at,visits:r.visits||0,totalSeconds:r.total_seconds||0,mcNick:r.mc_nick||"",mutedUntil:Number(r.muted_until)||0,bannedUntil:Number(r.banned_until)||0,premium:!!r.premium,bannerTheme:r.banner_theme||0}}
 function userToRow(u){return{nick:u.nick,nick_lower:u.nick.toLowerCase(),email:u.email||"",pass_hash:u.passHash||"",pass_salt:u.passSalt||"",role:u.role||"player",created_at:u.createdAt,visits:u.visits||0,total_seconds:u.totalSeconds||0,mc_nick:u.mcNick||"",muted_until:u.mutedUntil||0,banned_until:u.bannedUntil||0,premium:!!u.premium,banner_theme:u.bannerTheme||0}}
@@ -1240,14 +1252,35 @@ function isBanned(u){return !!u&&u.role!=="owner"&&u.bannedUntil&&u.bannedUntil>
 function roleLabel(r){return r==="owner"?"Владелец":r==="admin"?"Админ":r==="media"?"Медиа":"Игрок"}
 function rolePill(r){const cls=r==="owner"?"role-owner":r==="admin"?"role-admin":r==="media"?"role-media":"";return `<span class="role-pill ${cls}">${roleLabel(r)}</span>`}
 function seedRolesFromUsers(){users.forEach(u=>rolesMap.set(u.nick.toLowerCase(),u.role))}
-async function refreshRoles(){if(!sb||!remoteUsers)return;try{const{data,error}=await sb.from("sv_users").select("nick,role");if(!error&&data){rolesMap=new Map(data.map(r=>[r.nick.toLowerCase(),r.role]));if(account)rolesMap.set(account.nick.toLowerCase(),account.role);if(isChatOpen())renderChat(false)}}catch(e){}}
+async function refreshRoles(){if(!sb||!remoteUsers)return;try{const{data,error}=await sb.from("sv_users").select("nick,role").limit(1000);if(!error&&data){rolesMap=new Map(data.map(r=>[r.nick.toLowerCase(),r.role]));if(account)rolesMap.set(account.nick.toLowerCase(),account.role);if(isChatOpen())renderChat(false)}}catch(e){}}
+
+/* Надёжная загрузка списка: 3 попытки, растущий таймаут, без потери данных при сбое */
+async function fetchRemoteUsers(){
+  const waits=[12000,18000,26000];
+  let lastErr="";
+  for(let i=0;i<waits.length;i++){
+    const t=abortAfter(waits[i]);
+    try{
+      const{data,error,count}=await sb.from("sv_users").select("*",{count:"exact"}).order("created_at",{ascending:true}).limit(1000).abortSignal(t.signal);
+      if(error)throw error;
+      return {ok:true,rows:data||[],count:typeof count==="number"?count:null};
+    }catch(e){
+      lastErr=isAbortErr(e)?"Сервер не ответил вовремя":(e&&e.message?e.message:"Ошибка сети");
+    }finally{t.clear()}
+    if(i<waits.length-1)await sleep(600*(i+1));
+  }
+  return {ok:false,err:lastErr};
+}
 async function loadSelf(){
   if(!sb)return;
-  if(account&&account.id){
-    const t=abortAfter(8000);
+  if(account){
+    const t=abortAfter(9000);
     try{
-      let{data,error}=await sb.from("sv_users").select("*").eq("id",account.id).maybeSingle().abortSignal(t.signal);
-      if(!error&&!data){
+      const byId=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(account.id||""));
+      let{data,error}=byId
+        ? await sb.from("sv_users").select("*").eq("id",account.id).maybeSingle().abortSignal(t.signal)
+        : await sb.from("sv_users").select("*").eq("nick_lower",account.nick.toLowerCase()).maybeSingle().abortSignal(t.signal);
+      if(!error&&!data&&byId){
         const r2=await sb.from("sv_users").select("*").eq("nick_lower",account.nick.toLowerCase()).maybeSingle().abortSignal(t.signal);
         data=r2.data;error=r2.error;
       }
@@ -1268,41 +1301,54 @@ async function loadSelf(){
     }catch(e){remoteUsers=false}
     t.clear();
   }else{
-    const t=abortAfter(6000);
+    const t=abortAfter(7000);
     try{const{error}=await sb.from("sv_users").select("id").limit(1).abortSignal(t.signal);remoteUsers=!error}catch(e){remoteUsers=false}
     t.clear();
   }
 }
 async function migrateLocalUsers(){
-  if(!remoteUsers||safeGet(MIGRATED_KEY))return;
+  if(!remoteUsers||!sb||safeGet(MIGRATED_KEY))return;
   const local=users.slice();
-  safeSet(MIGRATED_KEY,"1");
-  if(!local.length)return;
-  await Promise.all(local.map(async u=>{
+  if(!local.length){safeSet(MIGRATED_KEY,"1");return}
+  let failed=0;
+  for(const u of local){
     ensureUserDefaults(u);
     let ph=u.passHash, salt=u.passSalt||"";
     if(!ph&&u.pass){ph=await hashPass(u.pass);salt=""}
     else if(ph&&!ph.startsWith("s2:")&&!ph.startsWith("g2:")&&!salt){salt=u.nick.toLowerCase()}
-    try{await sb.from("sv_users").upsert(userToRow(Object.assign({},u,{passHash:ph,passSalt:salt})),{onConflict:"nick_lower",ignoreDuplicates:true})}catch(e){}
-  }));
-  if(account)await loadSelf();
+    const t=abortAfter(12000);
+    try{
+      const{error}=await sb.from("sv_users").upsert(userToRow(Object.assign({},u,{passHash:ph,passSalt:salt})),{onConflict:"nick_lower",ignoreDuplicates:true}).abortSignal(t.signal);
+      if(error)throw error;
+    }catch(e){failed++;console.warn("migrate:",e)}
+    t.clear();
+  }
+  if(!failed){safeSet(MIGRATED_KEY,"1");if(account)await loadSelf()}
 }
 async function refreshUsers(){
-  if(!remoteUsers||!sb){renderAdminOverview();renderAdminUsers();renderOwnerPanel();return}
+  if(!sb){renderAdminOverview();renderAdminUsers();renderOwnerPanel();return}
+  if(usersSync.busy)return;
+  usersSync.busy=true;renderOwnerSync(true);
   commitSession();
   const lt=account?{id:account.id,total:account.totalSeconds,visits:account.visits}:null;
-  const t=abortAfter(10000);
-  try{
-    const{data,error}=await sb.from("sv_users").select("*").order("created_at",{ascending:true}).abortSignal(t.signal);
-    if(error)throw error;
-    users=(data||[]).map(rowToUser);
+  const res=await fetchRemoteUsers();
+  if(res.ok){
+    remoteUsers=true;
+    users=res.rows.map(rowToUser);
     if(users.length&&!users.some(isStaff)){users[0].role="admin";try{await sb.from("sv_users").update({role:"admin"}).eq("id",users[0].id)}catch(e){}}
-    if(lt){const f=users.find(u=>u.id===lt.id);if(f){f.totalSeconds=Math.max(f.totalSeconds,lt.total);f.visits=Math.max(f.visits,lt.visits);account=f;saveSession()}else if(account){forceLogoutDeleted()}}
+    const partial=res.count!=null&&res.count>users.length;
+    if(lt){
+      const f=users.find(u=>u.id===lt.id)||users.find(u=>u.nick.toLowerCase()===(account?account.nick.toLowerCase():""));
+      if(f){f.totalSeconds=Math.max(f.totalSeconds,lt.total);f.visits=Math.max(f.visits,lt.visits);account=f;saveSession()}
+      else if(account&&safeGet(MIGRATED_KEY)&&!partial){forceLogoutDeleted()}
+    }
     seedRolesFromUsers();saveUsersLocal();
-  }catch(e){console.warn("refreshUsers:",e)}
-  t.clear();
+    usersSync={ok:true,at:Date.now(),err:"",count:res.count,partial,busy:false};
+  }else{
+    usersSync={ok:false,at:usersSync.at,err:res.err,count:null,partial:false,busy:false};
+  }
   renderAdminOverview();renderAdminUsers();renderOwnerPanel();updateAccountUI();if(account)renderProfile();
-  if(adminUsersUpdated)adminUsersUpdated.textContent="обновлено "+fmtTime(new Date().toISOString());
+  if(adminUsersUpdated)adminUsersUpdated.textContent=usersSync.ok?("обновлено "+fmtTime(new Date(usersSync.at).toISOString())):"нет связи с сервером";
 }
 async function updateUserRemote(u,fields){if(remoteUsers&&u&&u.id){try{const{error}=await sb.from("sv_users").update(fields).eq("id",u.id);if(error)throw error}catch(e){console.warn("updateUser:",e);showToast("Сервер: "+(e.message||"действие отклонено"));return false}}saveUsersLocal();return true}
 function ensureFirstAdmin(u){
@@ -1397,11 +1443,16 @@ authForm.addEventListener("submit",async e=>{e.preventDefault();if(authBusy)retu
   if(authMode==="register"&&email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authError.textContent="Некорректный email";return}
   authBusy=true;authSubmit.disabled=true;authSubmit.classList.add("is-loading");const prev=authSubmit.textContent;authSubmit.textContent=authMode==="register"?"Создаём аккаунт…":"Входим…";
   try{
+    if(!remoteUsers&&sb){
+      const pr=abortAfter(7000);
+      try{const{error}=await sb.from("sv_users").select("id").limit(1).abortSignal(pr.signal);remoteUsers=!error}catch(e){remoteUsers=false}
+      pr.clear();
+    }
     if(remoteUsers){const nl=nick.toLowerCase();
       if(authMode==="register"){
         const ph=await hashPass(pass);
         const nu={nick,email,passHash:ph,passSalt:"",role:"player",createdAt:new Date().toISOString(),visits:0,totalSeconds:0,mcNick:"",mutedUntil:0,bannedUntil:0,premium:false,bannerTheme:0};
-        const t=abortAfter(12000);let data,error;
+        const t=abortAfter(15000);let data,error;
         try{({data,error}=await sb.from("sv_users").insert(userToRow(nu)).select().single().abortSignal(t.signal))}finally{t.clear()}
         if(error){
           if(error.code==="23505"||/duplicate/i.test(error.message||""))authError.textContent="Ник уже занят";
@@ -1411,7 +1462,7 @@ authForm.addEventListener("submit",async e=>{e.preventDefault();if(authBusy)retu
         const u=rowToUser(data);finishLogin(u,"Аккаунт создан! Добро пожаловать, ");ensureFirstAdmin(u);
         if(isOwner(u))showToast("Владелец проекта вошёл в систему");
       }else{
-        const t=abortAfter(12000);let data,error;
+        const t=abortAfter(15000);let data,error;
         try{({data,error}=await sb.from("sv_users").select("*").eq("nick_lower",nl).maybeSingle().abortSignal(t.signal))}finally{t.clear()}
         if(error){authError.textContent=isAbortErr(error)?"Сервер не отвечает — попробуйте ещё раз":(error.message||"Ошибка");return}
         if(!data){authError.textContent="Пользователь не найден";return}
@@ -1429,6 +1480,7 @@ authForm.addEventListener("submit",async e=>{e.preventDefault();if(authBusy)retu
         const role=(nick.toLowerCase()===OWNER_NICK&&!hasOwner)?"owner":(users.length===0?"admin":"player");
         const nu={id:uid(),nick,email,passHash:ph,passSalt:"",role,createdAt:new Date().toISOString(),visits:0,totalSeconds:0,mcNick:"",mutedUntil:0,bannedUntil:0,premium:false,bannerTheme:0};
         finishLogin(nu,"Аккаунт создан! Добро пожаловать, ");
+        showToast("⚠ Нет связи с сервером: аккаунт пока только в этом браузере. Он уйдёт на сервер автоматически, когда связь появится.");
       }else{
         const u=users.find(x=>x.nick.toLowerCase()===nick.toLowerCase());
         if(!u){authError.textContent="Пользователь не найден";return}
@@ -1552,7 +1604,7 @@ function subscribeChat(){if(!sb||!remoteChat)return;try{removeChatChannel();chat
 async function connectChat(){
   if(chatConnected||chatConnecting||!sb)return;
   chatConnecting=true;
-  const t=abortAfter(8000);
+  const t=abortAfter(9000);
   try{
     const{data,error}=await sb.from("messages").select("*").order("id",{ascending:true}).limit(200).abortSignal(t.signal);
     if(error)throw error;
@@ -1634,10 +1686,30 @@ chatMessagesEl.addEventListener("click",async e=>{
     if(remoteChat){try{await sb.from("messages").delete().eq("id",id)}catch(err){showToast("Ошибка удаления");return}}
     chatMessages=chatMessages.filter(x=>x.id!==id);renderChat(false);addModlog(`Удалено сообщение #${id}`);showToast("Сообщение удалено у всех")}});
 
-/* ============ ВЛАДЕЛЕЦ: ДЕЙСТВИЯ БЕЗ ОБЯЗАТЕЛЬНОГО КЛЮЧА ============ */
-let ownerRpcMode="direct"; // direct | rpc
+/* ============ ВЛАДЕЛЕЦ ============ */
+let ownerRpcMode="direct";
 function getOwnerKey(){return safeGet(OWNER_KEY_STORE)||""}
 function setOwnerKeyState(s,text){ownerKeyState.dataset.s=s;ownerKeyState.textContent=text}
+function renderOwnerSync(loading){
+  if(!ownerSyncBox)return;
+  if(loading||usersSync.busy){ownerSyncBox.dataset.s="load";ownerSyncText.textContent="Загружаем список аккаунтов с сервера…";ownerSyncRetry.hidden=true;return}
+  if(!sb){ownerSyncBox.dataset.s="bad";ownerSyncText.textContent="Supabase не инициализирован — показаны только локальные аккаунты этого браузера.";ownerSyncRetry.hidden=false;return}
+  if(usersSync.ok){
+    if(usersSync.partial){
+      ownerSyncBox.dataset.s="partial";
+      ownerSyncText.textContent=`База сообщает ${usersSync.count} аккаунтов, а отдала ${users.length}. Проверьте политику SELECT таблицы sv_users для роли anon.`;
+      ownerSyncRetry.hidden=false;
+    }else{
+      ownerSyncBox.dataset.s="ok";
+      ownerSyncText.textContent=`Сервер · ${users.length} ${plural(users.length,["аккаунт","аккаунта","аккаунтов"])} · обновлено ${fmtTime(new Date(usersSync.at).toISOString())}`;
+      ownerSyncRetry.hidden=true;
+    }
+  }else{
+    ownerSyncBox.dataset.s="bad";
+    ownerSyncText.textContent=(usersSync.err?usersSync.err+" — ":"")+"список может быть неполным. Проверьте интернет и нажмите «Повторить».";
+    ownerSyncRetry.hidden=false;
+  }
+}
 async function ownerRpc(action,target,value){
   const t=abortAfter(12000);
   try{
@@ -1649,8 +1721,6 @@ async function ownerRpc(action,target,value){
 async function ownerAction(action,u,value){
   if(!account||!isOwner(account))throw new Error("Только владелец");
   if(isOwner(u)&&(action==="role"||action==="delete"))throw new Error("Владельца нельзя изменить или удалить");
-  /* Серверный путь — только если ключ уже подтверждён. Любая его проблема
-     (нет функции, неверный ключ, сеть) НЕ блокирует: работаем напрямую. */
   if(remoteUsers&&sb&&ownerRpcMode==="rpc"&&getOwnerKey()){
     try{
       const res=await ownerRpc(action,u.id,value);
@@ -1728,7 +1798,8 @@ ownerKeySave.addEventListener("click",async()=>{
 ownerKeyInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ownerKeySave.click()}});
 function renderOwnerPanel(){
   if(!ownerList)return;
-  if(!account||!isOwner(account)){ownerList.innerHTML="";return}
+  if(!account||!isOwner(account)){ownerList.innerHTML="";renderOwnerSync();return}
+  renderOwnerSync();
   ownerNickLabel.textContent=account.nick;
   if(!ownerKeyInput.value)ownerKeyInput.value=getOwnerKey();
   if(ownerRpcMode==="rpc")setOwnerKeyState("ok","Ключ принят");
@@ -1743,7 +1814,7 @@ function renderOwnerPanel(){
   const q=(ownerSearch.value||"").trim().toLowerCase();
   const list=users.filter(u=>!q||u.nick.toLowerCase().includes(q)||(u.mcNick||"").toLowerCase().includes(q))
     .sort((a,b)=>(a.role==="owner"?-1:b.role==="owner"?1:a.nick.localeCompare(b.nick,"ru")));
-  ownerCount.textContent=list.length+" "+plural(list.length,["аккаунт","аккаунта","аккаунтов"]);
+  ownerCount.textContent=list.length+" "+plural(list.length,["аккаунт","аккаунта","аккаунтов"])+(usersSync.ok?" · сервер":" · только этот браузер");
   if(!list.length){ownerList.innerHTML=`<div class="admin-empty">${users.length?"Никто не найден по запросу":"Аккаунтов пока нет"}</div>`;return}
   ownerList.innerHTML=list.map(u=>{
     const own=isOwner(u),self=account.id===u.id,banned=isBanned(u),muted=u.mutedUntil&&u.mutedUntil>Date.now();
@@ -1775,7 +1846,8 @@ function renderOwnerPanel(){
     </div>`}).join("");
 }
 ownerSearch.addEventListener("input",renderOwnerPanel);
-ownerRefresh.addEventListener("click",async()=>{await refreshUsers();showToast("Список аккаунтов обновлён")});
+ownerRefresh.addEventListener("click",async()=>{ownerRefresh.disabled=true;await refreshUsers();ownerRefresh.disabled=false;showToast(usersSync.ok?"Список аккаунтов обновлён с сервера":"Не удалось связаться с сервером")});
+ownerSyncRetry.addEventListener("click",async()=>{ownerSyncRetry.disabled=true;await refreshUsers();ownerSyncRetry.disabled=false;showToast(usersSync.ok?"Список загружен с сервера":"Сервер всё ещё не отвечает")});
 ownerList.addEventListener("click",async e=>{
   const btn=e.target.closest("[data-oa]");if(!btn)return;
   if(!account||!isOwner(account)){showToast("Доступ только у владельца");return}
@@ -1812,7 +1884,11 @@ ownerList.addEventListener("click",async e=>{
 function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==="admin").length,to=users.filter(isOwner).length,tm=users.filter(u=>u.mutedUntil&&u.mutedUntil>Date.now()).length,tb=users.filter(u=>isBanned(u)).length,tmed=users.filter(u=>u.role==="media").length,ts=users.reduce((s,u)=>s+(u.totalSeconds||0),0);
   adminStats.innerHTML=`${to?`<div class="admin-stat gold"><span>Владелец</span><b>${escapeHtml((users.find(isOwner)||{}).nick||"—")}</b></div>`:""}<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>Медиа</span><b>${tmed}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
   if(remoteChat&&sb){sb.from("messages").select("id",{count:"exact",head:true}).then(({count})=>{const el=$("admin-stat-msgs");if(el&&typeof count==="number")el.textContent=count}).catch(()=>{})}
-  if(adminModeNote){if(remoteUsers){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Владелец защищён триггерами базы: снять роль, забанить или удалить его невозможно."}else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent="Supabase недоступен — показаны только локальные пользователи этого браузера."}}}
+  if(adminModeNote){
+    if(usersSync.ok&&!usersSync.partial){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Список обновляется автоматически. Владелец защищён триггерами базы: снять роль, забанить или удалить его невозможно."}
+    else if(usersSync.partial){adminModeNote.className="admin-note is-warn";adminModeNote.textContent=`База сообщает ${usersSync.count} аккаунтов, но отдаёт ${users.length}. Проверьте политику SELECT таблицы sv_users для роли anon — она должна разрешать чтение всех строк.`}
+    else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent=(usersSync.err?usersSync.err+". ":"")+"Показаны данные этого браузера. Нажмите «Обновить данные», чтобы повторить запрос к серверу."}
+  }}
 function renderAdminUsers(){const f=users.slice();adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
   if(!f.length){adminUsersTable.innerHTML=`<tr><td colspan="5" class="admin-empty">Пользователей пока нет</td></tr>`;return}
   const staffCount=users.filter(isStaff).length;
@@ -1854,7 +1930,7 @@ $("admin-cat-table").addEventListener("click",async e=>{const ed=e.target.closes
 function activateAdminTab(target){
   document.querySelectorAll(".admin-tab").forEach(x=>{const a=x.dataset.adminTab===target;x.classList.toggle("is-active",a);x.setAttribute("aria-selected",a?"true":"false")});
   document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("is-active",p.id==="admin-pane-"+target));
-  if(target==="owner")renderOwnerPanel();
+  if(target==="owner"){renderOwnerPanel();refreshUsers()}
   if(target==="overview")renderAdminOverview();
   if(target==="users")refreshUsers();
   if(target==="log")refreshModlog();
@@ -1871,21 +1947,21 @@ async function openAdmin(){
   adminTopIcon.innerHTML=own?'<path d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-2 10H5L3 8z"/><path d="M5 20h14"/>':'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>';
   adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||"";
   openBackdrop(adminBackdrop);
-  activateAdminTab(own?"owner":"overview");
   renderAdminOverview();renderAdminUsers();renderAdminCatalog();renderAdminLog();renderOwnerPanel();
-  refreshUsers();loadRemoteSettings();refreshModlog();
+  activateAdminTab(own?"owner":"overview");
+  loadRemoteSettings();refreshModlog();
   if(adminTimer)clearInterval(adminTimer);
   adminTimer=setInterval(()=>{
     if(!adminBackdrop.classList.contains("is-open"))return;
     const active=document.querySelector(".admin-pane.is-active");if(!active)return;
-    if(active.id==="admin-pane-users"||active.id==="admin-pane-overview")refreshUsers();
+    if(active.id==="admin-pane-users"||active.id==="admin-pane-overview"||active.id==="admin-pane-owner")refreshUsers();
     else if(active.id==="admin-pane-log")refreshModlog();
   },8000);
 }
 adminPanelBtn.addEventListener("click",()=>{closeBackdrop(profileBackdrop);openAdmin()});
 ownerPanelBtn.addEventListener("click",()=>{closeBackdrop(profileBackdrop);openAdmin()});
 adminClose.addEventListener("click",()=>closeBackdrop(adminBackdrop));
-$("admin-refresh-users").addEventListener("click",async()=>{await refreshUsers();showToast("Список обновлён")});
+$("admin-refresh-users").addEventListener("click",async()=>{await refreshUsers();showToast(usersSync.ok?"Список обновлён с сервера":"Сервер не отвечает")});
 $("admin-refresh-all").addEventListener("click",async()=>{await refreshUsers();await refreshModlog();await loadRemoteSettings();await loadCatalog();showToast("Данные обновлены")});
 $("admin-refresh-log").addEventListener("click",async()=>{await refreshModlog();showToast("Журнал обновлён")});
 adminUsersTable.addEventListener("click",async e=>{const btn=e.target.closest("[data-a]");if(!btn||btn.disabled)return;const u=users.find(x=>x.id===btn.dataset.id);if(!u)return;
@@ -1930,11 +2006,14 @@ async function autoReconnect(){
   if(!remoteSettings)jobs.push(loadRemoteSettings());
   if(!remoteUsers)jobs.push(loadSelf());
   if(!remoteChat)jobs.push(connectChat());
+  const needUsers=adminBackdrop.classList.contains("is-open")&&!usersSync.ok;
+  if(needUsers)jobs.push(refreshUsers());
   if(!jobs.length)return;
   reconnectBusy=true;
   const had=remoteUsers;
   await Promise.allSettled(jobs);
-  if(!had&&remoteUsers){showToast("Supabase подключён — данные синхронизированы");migrateLocalUsers()}
+  if(remoteUsers&&!safeGet(MIGRATED_KEY))await migrateLocalUsers();
+  if(!had&&remoteUsers)showToast("Supabase подключён — данные синхронизированы");
   reconnectBusy=false;
 }
 
@@ -1962,12 +2041,12 @@ async function init(){
   if(account&&account.nick.toLowerCase()===OWNER_NICK&&!users.some(u=>isOwner(u)&&u.id!==account.id)){account.role="owner";upsertLocalUser(account);saveSession()}
   syncChips();updateAccountUI();updateChatHint();updateAnnouncement();
   if(!loadCatalogLocal())catalog=SEED_CONFIGS.map(x=>Object.assign({},x));
-  paintCatalogCounts();renderCatalog();renderAdminCatalog();
+  paintCatalogCounts();renderCatalog();renderAdminCatalog();renderOwnerSync();
   if(account){if(isBanned(account))forceLogoutBanned();else{beginSession();renderProfile()}}
   initChat();
-  const selfJob=loadSelf().then(()=>{if(remoteUsers)migrateLocalUsers()});
+  const selfJob=loadSelf().then(async()=>{if(remoteUsers){await migrateLocalUsers();if(isStaff(account))await refreshUsers()}});
   Promise.allSettled([loadCatalog(),loadRemoteSettings(),selfJob]);
-  setInterval(autoReconnect,25000);
+  setInterval(autoReconnect,20000);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 </script>
