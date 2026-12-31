@@ -922,13 +922,13 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         </div>
 
         <div class="owner-key">
-          <label for="owner-key">Ключ владельца</label>
+          <label for="owner-key">Ключ владельца (необязательно)</label>
           <div class="owner-key-row">
-            <input class="form-input" id="owner-key" type="password" placeholder="Введите ключ владельца" autocomplete="off" data-lpignore="true" data-1p-ignore="true">
+            <input class="form-input" id="owner-key" type="password" placeholder="Можно оставить пустым" autocomplete="off" data-lpignore="true" data-1p-ignore="true">
             <button class="btn btn-owner btn-sm" type="button" id="owner-key-save" style="padding:11px 18px;font-size:.85rem">Проверить ключ</button>
-            <span class="owner-key-state" id="owner-key-state" data-s="idle">Не проверен</span>
+            <span class="owner-key-state" id="owner-key-state" data-s="idle">Прямой режим</span>
           </div>
-          <p class="admin-muted">Ключ подтверждает смену ников, паролей, ролей и удаление на сервере. Хранится только в этом браузере.</p>
+          <p class="admin-muted">Все действия работают сразу, без ключа. Ключ лишь включает дополнительное серверное подтверждение; защита владельца действует в базе независимо от него.</p>
         </div>
 
         <div class="admin-stats" id="owner-stats"></div>
@@ -1634,76 +1634,95 @@ chatMessagesEl.addEventListener("click",async e=>{
     if(remoteChat){try{await sb.from("messages").delete().eq("id",id)}catch(err){showToast("Ошибка удаления");return}}
     chatMessages=chatMessages.filter(x=>x.id!==id);renderChat(false);addModlog(`Удалено сообщение #${id}`);showToast("Сообщение удалено у всех")}});
 
-/* ============ ВЛАДЕЛЕЦ: RPC + ПАНЕЛЬ ============ */
-let ownerRpcMode="unknown";
+/* ============ ВЛАДЕЛЕЦ: ДЕЙСТВИЯ БЕЗ ОБЯЗАТЕЛЬНОГО КЛЮЧА ============ */
+let ownerRpcMode="direct"; // direct | rpc
 function getOwnerKey(){return safeGet(OWNER_KEY_STORE)||""}
 function setOwnerKeyState(s,text){ownerKeyState.dataset.s=s;ownerKeyState.textContent=text}
-function rpcMissing(e){const m=(e&&e.message)||"";return e&&(e.code==="PGRST202"||/Could not find the function|does not exist|schema cache/i.test(m))}
 async function ownerRpc(action,target,value){
   const t=abortAfter(12000);
   try{
     const{data,error}=await sb.rpc("sv_owner_action",{p_token:getOwnerKey(),p_action:action,p_target:target,p_value:value}).abortSignal(t.signal);
     if(error)throw error;
-    ownerRpcMode="rpc";
     return data;
   }finally{t.clear()}
 }
 async function ownerAction(action,u,value){
   if(!account||!isOwner(account))throw new Error("Только владелец");
   if(isOwner(u)&&(action==="role"||action==="delete"))throw new Error("Владельца нельзя изменить или удалить");
-  if(remoteUsers&&sb){
+  /* Серверный путь — только если ключ уже подтверждён. Любая его проблема
+     (нет функции, неверный ключ, сеть) НЕ блокирует: работаем напрямую. */
+  if(remoteUsers&&sb&&ownerRpcMode==="rpc"&&getOwnerKey()){
     try{
       const res=await ownerRpc(action,u.id,value);
       setOwnerKeyState("ok","Ключ принят");
       return res||"Готово";
     }catch(e){
-      if(rpcMissing(e)){ownerRpcMode="direct";setOwnerKeyState("direct","Прямой режим")}
-      else throw e;
+      ownerRpcMode="direct";
+      setOwnerKeyState("direct","Прямой режим");
     }
   }
   if(action==="nick"){
     const nn=String(value).trim();
     if(nn.length<2)throw new Error("Ник слишком короткий");
+    if(!/^[A-Za-zА-Яа-яЁё0-9_\- ]+$/.test(nn))throw new Error("Ник: только буквы, цифры, _ и -");
     if(users.some(x=>x.id!==u.id&&x.nick.toLowerCase()===nn.toLowerCase()))throw new Error("Ник уже занят");
     if(nn.toLowerCase()===OWNER_NICK&&!isOwner(u))throw new Error("Ник Mellik закреплён за владельцем");
-    const salt=(isLegacyHash(u)&&!u.passSalt)?u.nick.toLowerCase():u.passSalt;
+    const oldNick=u.nick;
+    const salt=(isLegacyHash(u)&&!u.passSalt)?u.nick.toLowerCase():(u.passSalt||"");
+    if(remoteUsers){
+      const ok=await updateUserRemote(u,{nick:nn,nick_lower:nn.toLowerCase(),pass_salt:salt});
+      if(!ok)throw new Error("Сервер отклонил смену ника");
+    }
     u.nick=nn;u.passSalt=salt;
-    if(remoteUsers){const ok=await updateUserRemote(u,{nick:nn,nick_lower:nn.toLowerCase(),pass_salt:salt});if(!ok)throw new Error("Сервер отклонил смену ника")}
+    rolesMap.delete(oldNick.toLowerCase());rolesMap.set(nn.toLowerCase(),u.role);
+    upsertLocalUser(u);
     return "Ник изменён на "+nn;
   }
   if(action==="pass"){
     if(String(value).length<4)throw new Error("Пароль слишком короткий");
     const ph=await hashPass(value);
+    if(remoteUsers){
+      const ok=await updateUserRemote(u,{pass_hash:ph,pass_salt:""});
+      if(!ok)throw new Error("Сервер отклонил смену пароля");
+    }
     u.passHash=ph;u.passSalt="";u.pass="";
-    if(remoteUsers){const ok=await updateUserRemote(u,{pass_hash:ph,pass_salt:""});if(!ok)throw new Error("Сервер отклонил смену пароля")}
+    upsertLocalUser(u);
     return "Пароль обновлён";
   }
   if(action==="role"){
     if(!["player","media","admin"].includes(value))throw new Error("Недопустимая роль");
+    if(remoteUsers){
+      const ok=await updateUserRemote(u,{role:value});
+      if(!ok)throw new Error("Сервер отклонил смену роли");
+    }
     u.role=value;
-    if(remoteUsers){const ok=await updateUserRemote(u,{role:value});if(!ok)throw new Error("Сервер отклонил смену роли")}
+    rolesMap.set(u.nick.toLowerCase(),value);
+    upsertLocalUser(u);
     return "Роль обновлена";
   }
   if(action==="delete"){
     if(remoteUsers){try{const{error}=await sb.from("sv_users").delete().eq("id",u.id);if(error)throw error}catch(e){throw new Error(e.message||"Ошибка удаления")}}
     users=users.filter(x=>x.id!==u.id);saveUsersLocal();
+    rolesMap.delete(u.nick.toLowerCase());
     return "Пользователь удалён";
   }
   throw new Error("Неизвестное действие");
 }
 ownerKeySave.addEventListener("click",async()=>{
   const key=ownerKeyInput.value.trim();
-  if(!key){setOwnerKeyState("bad","Ключ не задан");showToast("Введите ключ владельца");return}
+  if(!key){ownerRpcMode="direct";safeRemove(OWNER_KEY_STORE);setOwnerKeyState("direct","Прямой режим");showToast("Ключ не нужен — панель работает напрямую");return}
   safeSet(OWNER_KEY_STORE,key);
   ownerKeySave.disabled=true;ownerKeySave.classList.add("is-loading");
   try{
     if(remoteUsers&&sb){
       await ownerRpc("ping",null,"");
+      ownerRpcMode="rpc";
       setOwnerKeyState("ok","Ключ принят");showToast("Ключ владельца подтверждён");
     }else{ownerRpcMode="direct";setOwnerKeyState("direct","Локальный режим");showToast("Ключ сохранён локально")}
   }catch(e){
-    if(rpcMissing(e)){ownerRpcMode="direct";setOwnerKeyState("direct","Прямой режим");showToast("SQL-функция не установлена — работаю напрямую")}
-    else{setOwnerKeyState("bad","Ключ отклонён");showToast(e.message||"Ключ отклонён")}
+    ownerRpcMode="direct";
+    setOwnerKeyState("direct","Прямой режим");
+    showToast("Ключ не подошёл — панель продолжает работать напрямую");
   }finally{ownerKeySave.disabled=false;ownerKeySave.classList.remove("is-loading")}
 });
 ownerKeyInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ownerKeySave.click()}});
@@ -1712,11 +1731,8 @@ function renderOwnerPanel(){
   if(!account||!isOwner(account)){ownerList.innerHTML="";return}
   ownerNickLabel.textContent=account.nick;
   if(!ownerKeyInput.value)ownerKeyInput.value=getOwnerKey();
-  if(ownerKeyState.dataset.s==="idle"){
-    if(ownerRpcMode==="direct")setOwnerKeyState("direct","Прямой режим");
-    else if(getOwnerKey())setOwnerKeyState("idle","Ключ сохранён");
-    else setOwnerKeyState("idle","Не проверен");
-  }
+  if(ownerRpcMode==="rpc")setOwnerKeyState("ok","Ключ принят");
+  else setOwnerKeyState("direct","Прямой режим");
   const total=users.length,admins=users.filter(u=>u.role==="admin").length,media=users.filter(u=>u.role==="media").length,players=users.filter(u=>u.role==="player").length;
   ownerStats.innerHTML=`
     <div class="admin-stat gold"><span>Владелец</span><b>${escapeHtml(account.nick)}</b></div>
@@ -1787,7 +1803,8 @@ ownerList.addEventListener("click",async e=>{
     if(account&&u.id===account.id){saveSession();updateAccountUI();renderProfile();rolesMap.set(account.nick.toLowerCase(),account.role)}
   }catch(err){
     showToast(err.message||"Действие отклонено");
-    btn.disabled=false;btn.textContent=label;
+  }finally{
+    if(document.body.contains(btn)){btn.disabled=false;btn.textContent=label}
   }
 });
 
