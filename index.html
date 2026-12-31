@@ -692,7 +692,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
       <div class="catalog-toolbar">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input class="search-input" id="search-input" type="search" placeholder="Поиск по названию или описанию..." aria-label="Поиск по каталогу">
+          <input class="search-input" id="search-input" type="search" placeholder="Поиск по названию или описанию..." aria-label="Поиск по каталогу" autocomplete="off" data-lpignore="true" data-1p-ignore="true">
         </div>
         <select class="sort-select" id="sort-select" aria-label="Сортировка каталога">
           <option value="default">По умолчанию</option>
@@ -800,7 +800,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
           <div>
             <div class="stats-servers-title" style="margin-bottom:8px">Minecraft</div>
             <div class="mc-form">
-              <input class="mc-input" id="mc-nick" type="text" placeholder="Ник Minecraft" maxlength="16">
+              <input class="mc-input" id="mc-nick" type="text" placeholder="Ник Minecraft" maxlength="16" autocomplete="off">
               <button class="mc-save" type="button" id="mc-save">Сохранить</button>
             </div>
           </div>
@@ -871,14 +871,14 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
       <div class="admin-block">
         <h4 id="media-form-title">Мой конфиг</h4>
         <div class="cat-grid">
-          <input class="form-input" id="med-f-name" placeholder="Название*" maxlength="60">
+          <input class="form-input" id="med-f-name" placeholder="Название*" maxlength="60" autocomplete="off">
           <select class="form-input" id="med-f-type"><option value="pvp">PvP-конфиг</option><option value="fps">FPS-конфиг</option><option value="server">Под сервер</option><option value="visual">Визуальный</option></select>
           <select class="form-input" id="med-f-perf"><option value="low">Нагрузка: низкая</option><option value="medium">Нагрузка: средняя</option><option value="high">Нагрузка: высокая</option></select>
           <input class="form-input" id="med-f-price" type="number" min="0" max="30" step="1" placeholder="Цена, ₽ (0–30)">
-          <input class="form-input" id="med-f-funpay" placeholder="Ссылка на лот FunPay* (funpay.com/...)">
-          <input class="form-input" id="med-f-version" placeholder="Версия MC (1.21)">
-          <input class="form-input" id="med-f-extra" placeholder="Состав (12 файлов)">
-          <input class="form-input" id="med-f-img" placeholder="URL аватарки/скриншота">
+          <input class="form-input" id="med-f-funpay" placeholder="Ссылка на лот FunPay* (funpay.com/...)" autocomplete="off">
+          <input class="form-input" id="med-f-version" placeholder="Версия MC (1.21)" autocomplete="off">
+          <input class="form-input" id="med-f-extra" placeholder="Состав (12 файлов)" autocomplete="off">
+          <input class="form-input" id="med-f-img" placeholder="URL аватарки/скриншота" autocomplete="off">
           <input class="form-input" id="med-f-c1" type="color" value="#8b5cf6" title="Цвет заглушки 1">
           <input class="form-input" id="med-f-c2" type="color" value="#6d28d9" title="Цвет заглушки 2">
         </div>
@@ -924,7 +924,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         <div class="owner-key">
           <label for="owner-key">Ключ владельца</label>
           <div class="owner-key-row">
-            <input class="form-input" id="owner-key" type="password" placeholder="Введите ключ владельца" autocomplete="off">
+            <input class="form-input" id="owner-key" type="password" placeholder="Введите ключ владельца" autocomplete="off" data-lpignore="true" data-1p-ignore="true">
             <button class="btn btn-owner btn-sm" type="button" id="owner-key-save" style="padding:11px 18px;font-size:.85rem">Проверить ключ</button>
             <span class="owner-key-state" id="owner-key-state" data-s="idle">Не проверен</span>
           </div>
@@ -934,7 +934,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         <div class="admin-stats" id="owner-stats"></div>
 
         <div class="admin-toolbar">
-          <input class="search-input" id="owner-search" type="search" placeholder="Поиск по нику или Minecraft-нику..." aria-label="Поиск пользователя">
+          <input class="search-input" id="owner-search" type="search" placeholder="Поиск по нику или Minecraft-нику..." aria-label="Поиск пользователя" autocomplete="off" data-lpignore="true" data-1p-ignore="true">
           <button class="mini-btn gold" type="button" id="owner-refresh">Обновить</button>
           <span class="admin-count" id="owner-count"></span>
         </div>
@@ -969,7 +969,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 
       <section class="admin-pane" id="admin-pane-users" role="tabpanel">
         <div class="admin-toolbar">
-          <input class="search-input" id="admin-user-search" type="search" placeholder="Поиск по нику..." aria-label="Поиск пользователя">
           <button class="mini-btn" type="button" id="admin-refresh-users">Обновить</button>
           <span class="admin-count" id="admin-users-count"></span>
           <span class="admin-updated" id="admin-users-updated"></span>
@@ -991,15 +990,15 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         <div class="admin-block" id="cat-form-wrap" hidden>
           <h4 id="cat-form-title">Новый конфиг</h4>
           <div class="cat-grid">
-            <input class="form-input" id="cat-f-name" placeholder="Название*" maxlength="60">
+            <input class="form-input" id="cat-f-name" placeholder="Название*" maxlength="60" autocomplete="off">
             <select class="form-input" id="cat-f-type"><option value="pvp">PvP-конфиг</option><option value="fps">FPS-конфиг</option><option value="server">Под сервер</option><option value="visual">Визуальный</option></select>
             <select class="form-input" id="cat-f-perf"><option value="low">Нагрузка: низкая</option><option value="medium">Нагрузка: средняя</option><option value="high">Нагрузка: высокая</option></select>
             <input class="form-input" id="cat-f-price" type="number" min="0" step="1" placeholder="Цена, ₽">
-            <input class="form-input" id="cat-f-funpay" placeholder="Ссылка на лот FunPay*">
-            <input class="form-input" id="cat-f-version" placeholder="Версия MC (1.21)">
-            <input class="form-input" id="cat-f-client" placeholder="Клиент (Vanilla / Sodium)">
-            <input class="form-input" id="cat-f-extra" placeholder="Состав (12 файлов)">
-            <input class="form-input" id="cat-f-img" placeholder="URL картинки (необязательно)">
+            <input class="form-input" id="cat-f-funpay" placeholder="Ссылка на лот FunPay*" autocomplete="off">
+            <input class="form-input" id="cat-f-version" placeholder="Версия MC (1.21)" autocomplete="off">
+            <input class="form-input" id="cat-f-client" placeholder="Клиент (Vanilla / Sodium)" autocomplete="off">
+            <input class="form-input" id="cat-f-extra" placeholder="Состав (12 файлов)" autocomplete="off">
+            <input class="form-input" id="cat-f-img" placeholder="URL картинки (необязательно)" autocomplete="off">
             <input class="form-input" id="cat-f-c1" type="color" value="#0891b2" title="Цвет заглушки 1">
             <input class="form-input" id="cat-f-c2" type="color" value="#2563eb" title="Цвет заглушки 2">
           </div>
@@ -1118,7 +1117,7 @@ const accountBtn=$("account-btn"),accountAvatar=$("account-avatar"),accountName=
 const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn"),mediaPanelBtn=$("media-panel-btn"),ownerPanelBtn=$("owner-panel-btn");
 const statsNick=$("stats-nick"),statsVisits=$("stats-visits"),statsTotal=$("stats-total"),statsSession=$("stats-session"),statsStatus=$("stats-status"),statsDot=$("stats-dot"),mcNick=$("mc-nick"),mcSave=$("mc-save");
 const chatOpenBtn=$("chat-open-btn"),chatClose=$("chat-close");
-const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin-mode-note"),adminUsersTable=$("admin-users-table"),adminUsersCount=$("admin-users-count"),adminUsersUpdated=$("admin-users-updated"),adminUserSearch=$("admin-user-search"),adminLogEl=$("admin-log"),adminClose=$("admin-close"),adminTopIcon=$("admin-top-icon");
+const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin-mode-note"),adminUsersTable=$("admin-users-table"),adminUsersCount=$("admin-users-count"),adminUsersUpdated=$("admin-users-updated"),adminLogEl=$("admin-log"),adminClose=$("admin-close"),adminTopIcon=$("admin-top-icon");
 const mediaWho=$("media-who"),mediaOwn=$("media-own"),mediaOwnInfo=$("media-own-info"),mediaDeleteOwn=$("media-delete-own"),mediaFormTitle=$("media-form-title"),medError=$("med-error");
 const announceBar=$("announce-bar"),announceText=$("announce-text");
 const ownerTabBtn=$("owner-tab-btn"),ownerNickLabel=$("owner-nick-label"),ownerKeyInput=$("owner-key"),ownerKeySave=$("owner-key-save"),ownerKeyState=$("owner-key-state"),ownerStats=$("owner-stats"),ownerSearch=$("owner-search"),ownerList=$("owner-list"),ownerCount=$("owner-count"),ownerRefresh=$("owner-refresh");
@@ -1797,8 +1796,8 @@ function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==
   adminStats.innerHTML=`${to?`<div class="admin-stat gold"><span>Владелец</span><b>${escapeHtml((users.find(isOwner)||{}).nick||"—")}</b></div>`:""}<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>Медиа</span><b>${tmed}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
   if(remoteChat&&sb){sb.from("messages").select("id",{count:"exact",head:true}).then(({count})=>{const el=$("admin-stat-msgs");if(el&&typeof count==="number")el.textContent=count}).catch(()=>{})}
   if(adminModeNote){if(remoteUsers){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Владелец защищён триггерами базы: снять роль, забанить или удалить его невозможно."}else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent="Supabase недоступен — показаны только локальные пользователи этого браузера."}}}
-function renderAdminUsers(){const q=(adminUserSearch.value||"").trim().toLowerCase();const f=users.filter(u=>!q||u.nick.toLowerCase().includes(q)||(u.mcNick||"").toLowerCase().includes(q));adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
-  if(!f.length){adminUsersTable.innerHTML=`<tr><td colspan="5" class="admin-empty">${users.length?"Никто не найден по запросу":"Пользователей пока нет"}</td></tr>`;return}
+function renderAdminUsers(){const f=users.slice();adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
+  if(!f.length){adminUsersTable.innerHTML=`<tr><td colspan="5" class="admin-empty">Пользователей пока нет</td></tr>`;return}
   const staffCount=users.filter(isStaff).length;
   adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===account.id;const own=isOwner(u);const lastStaff=isStaff(u)&&staffCount<=1;
     const status=own?'<span class="status-owner">🔒 Защищён</span>':banned?`<span class="status-ban">Бан ${u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil)}</span>`:muted?`<span class="status-muted">Мут до ${fmtTime(new Date(u.mutedUntil).toISOString())}</span>`:'<span class="status-ok">Активен</span>';
@@ -1869,7 +1868,6 @@ async function openAdmin(){
 adminPanelBtn.addEventListener("click",()=>{closeBackdrop(profileBackdrop);openAdmin()});
 ownerPanelBtn.addEventListener("click",()=>{closeBackdrop(profileBackdrop);openAdmin()});
 adminClose.addEventListener("click",()=>closeBackdrop(adminBackdrop));
-adminUserSearch.addEventListener("input",renderAdminUsers);
 $("admin-refresh-users").addEventListener("click",async()=>{await refreshUsers();showToast("Список обновлён")});
 $("admin-refresh-all").addEventListener("click",async()=>{await refreshUsers();await refreshModlog();await loadRemoteSettings();await loadCatalog();showToast("Данные обновлены")});
 $("admin-refresh-log").addEventListener("click",async()=>{await refreshModlog();showToast("Журнал обновлён")});
