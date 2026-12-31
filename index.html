@@ -188,14 +188,10 @@ html[data-theme="light"] .bento-overlay{background:linear-gradient(180deg,transp
 .section-head p{color:var(--foam-dim);font-size:.95rem}
 .catalog-toolbar{display:grid;grid-template-columns:1fr auto;gap:14px;margin-bottom:16px}
 .search-box{position:relative;display:flex;align-items:center}
-.search-box>svg{position:absolute;left:15px;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.search-box svg{position:absolute;left:15px;width:18px;height:18px;color:var(--muted);pointer-events:none}
 .search-input{width:100%;padding:14px 16px 14px 44px;border-radius:14px;font-size:.92rem;background:var(--surface);border:1px solid var(--line);transition:.2s}
 .search-input::placeholder{color:var(--muted)}
 .search-input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 14%,transparent)}
-.search-input.has-clear{padding-right:44px!important}
-.input-clear{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.68rem;line-height:1;color:var(--muted);background:var(--hi);border:1px solid var(--line);transition:.15s;z-index:2}
-.input-clear:hover{color:var(--red);border-color:var(--red)}
-.toolbar-search{flex:1;min-width:200px}
 .sort-select{padding:14px 16px;border-radius:14px;font-size:.88rem;font-weight:700;background:var(--surface);border:1px solid var(--line);cursor:pointer;min-width:200px}
 .sort-select:focus{outline:none;border-color:var(--cyan)}
 .sort-select option{background:var(--surface-solid);color:var(--foam)}
@@ -278,10 +274,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .form-error{min-height:18px;font-size:.8rem;color:var(--red);margin-bottom:10px;font-weight:600}
 .auth-submit{width:100%}
 .auth-hint{font-size:.77rem;color:var(--muted);margin-top:12px;text-align:center}
-.pass-target{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.85rem;color:var(--muted);margin-bottom:16px}
-.pass-target b{color:var(--foam);font-family:"Unbounded",sans-serif;font-size:.9rem}
-.pass-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.pass-tools .mini-btn{padding:7px 12px}
 .profile-modal{width:100%;max-width:980px;border-radius:22px;overflow:hidden;max-height:calc(100vh - 36px);display:flex;flex-direction:column}
 .profile-topbar,.chat-topbar,.admin-topbar,.media-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex:none;background:var(--surface-2)}
 .profile-topbar-left,.chat-topbar-left,.admin-topbar-left,.media-topbar-left{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.96rem;flex-wrap:wrap;min-width:0}
@@ -336,7 +328,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .mc-save:hover{transform:translateY(-2px)}
 .profile-footer-actions{padding:0 22px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .profile-footer-actions .btn-danger{margin-left:auto}
-#chat-backdrop{z-index:92}#admin-backdrop{z-index:94}#media-backdrop{z-index:95}#auth-backdrop{z-index:96}#pass-backdrop{z-index:97}
+#chat-backdrop{z-index:92}#admin-backdrop{z-index:94}#media-backdrop{z-index:95}#auth-backdrop{z-index:96}
 .chat-modal{width:100%;max-width:920px;height:min(830px,calc(100vh - 40px));border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .chat-count{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;color:var(--muted)}
 .chat-status{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:.7rem;font-weight:800;color:var(--muted);background:var(--hi);border:1px solid var(--line)}
@@ -411,7 +403,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .admin-note{padding:13px 15px;border-radius:14px;font-size:.81rem;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line-2)}
 .admin-note.is-warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent)}
 .admin-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.admin-toolbar .search-input{padding:11px 14px}
+.admin-toolbar .search-input{flex:1;min-width:200px;padding:11px 14px}
 .admin-count{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--muted);font-weight:700}
 .admin-updated{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
 .admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
@@ -700,8 +692,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
       <div class="catalog-toolbar">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input class="search-input has-clear" id="catalog-find" type="text" role="searchbox" inputmode="search" name="sv-catalog-q" placeholder="Поиск по названию или описанию..." aria-label="Поиск по каталогу" autocomplete="off" autocapitalize="off" spellcheck="false" readonly data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-          <button class="input-clear" type="button" data-clear="catalog-find" aria-label="Очистить поиск" hidden>✕</button>
+          <input class="search-input" id="search-input" type="search" placeholder="Поиск по названию или описанию..." aria-label="Поиск по каталогу">
         </div>
         <select class="sort-select" id="sort-select" aria-label="Сортировка каталога">
           <option value="default">По умолчанию</option>
@@ -769,28 +760,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
   </div>
 </div>
 
-<div class="modal-backdrop" id="pass-backdrop" role="dialog" aria-modal="true" aria-labelledby="pass-title" aria-hidden="true">
-  <div class="auth-modal">
-    <div class="auth-head"><h3 id="pass-title">Смена пароля</h3><button class="profile-close" id="pass-close" type="button" aria-label="Закрыть">✕</button></div>
-    <div class="pass-target" id="pass-target"></div>
-    <form id="pass-form" novalidate>
-      <div class="form-field">
-        <label for="pass-new">Новый пароль</label>
-        <input class="form-input" id="pass-new" type="password" autocomplete="new-password" placeholder="Минимум 4 символа" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-        <div class="pass-tools">
-          <button class="mini-btn" type="button" id="pass-toggle">Показать</button>
-          <button class="mini-btn gold" type="button" id="pass-gen">Сгенерировать</button>
-          <button class="mini-btn" type="button" id="pass-copy">Скопировать</button>
-        </div>
-      </div>
-      <div class="form-field"><label for="pass-confirm">Повторите пароль</label><input class="form-input" id="pass-confirm" type="password" autocomplete="new-password" placeholder="Ещё раз" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div>
-      <div class="form-error" id="pass-error" role="alert"></div>
-      <button class="btn btn-primary auth-submit" type="submit" id="pass-submit">Сохранить пароль</button>
-      <p class="auth-hint" id="pass-hint">Пользователь сможет войти с новым паролем со следующего входа.</p>
-    </form>
-  </div>
-</div>
-
 <div class="modal-backdrop" id="profile-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-title" aria-hidden="true">
   <div class="profile-modal">
     <div class="profile-topbar">
@@ -831,7 +800,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
           <div>
             <div class="stats-servers-title" style="margin-bottom:8px">Minecraft</div>
             <div class="mc-form">
-              <input class="mc-input" id="mc-nick" type="text" placeholder="Ник Minecraft" maxlength="16" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+              <input class="mc-input" id="mc-nick" type="text" placeholder="Ник Minecraft" maxlength="16">
               <button class="mc-save" type="button" id="mc-save">Сохранить</button>
             </div>
           </div>
@@ -872,7 +841,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
       <button class="chat-new-pill" type="button" id="chat-new-pill" hidden>↓ Новые сообщения</button>
       <div class="chat-mute-note" id="chat-mute-note" hidden></div>
       <div class="chat-input-row">
-        <input class="chat-input" id="chat-input" type="text" maxlength="400" placeholder="Напишите сообщение..." autocomplete="off" aria-label="Сообщение в чат" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+        <input class="chat-input" id="chat-input" type="text" maxlength="400" placeholder="Напишите сообщение..." autocomplete="off" aria-label="Сообщение в чат">
         <button class="btn btn-primary chat-send" type="button" id="chat-send">Отправить</button>
       </div>
       <div class="chat-hint" id="chat-hint">За отправку сторонних ссылок — мут 15 минут.</div>
@@ -902,14 +871,14 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
       <div class="admin-block">
         <h4 id="media-form-title">Мой конфиг</h4>
         <div class="cat-grid">
-          <input class="form-input" id="med-f-name" placeholder="Название*" maxlength="60" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+          <input class="form-input" id="med-f-name" placeholder="Название*" maxlength="60">
           <select class="form-input" id="med-f-type"><option value="pvp">PvP-конфиг</option><option value="fps">FPS-конфиг</option><option value="server">Под сервер</option><option value="visual">Визуальный</option></select>
           <select class="form-input" id="med-f-perf"><option value="low">Нагрузка: низкая</option><option value="medium">Нагрузка: средняя</option><option value="high">Нагрузка: высокая</option></select>
           <input class="form-input" id="med-f-price" type="number" min="0" max="30" step="1" placeholder="Цена, ₽ (0–30)">
-          <input class="form-input" id="med-f-funpay" placeholder="Ссылка на лот FunPay* (funpay.com/...)" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-          <input class="form-input" id="med-f-version" placeholder="Версия MC (1.21)" autocomplete="off">
-          <input class="form-input" id="med-f-extra" placeholder="Состав (12 файлов)" autocomplete="off">
-          <input class="form-input" id="med-f-img" placeholder="URL аватарки/скриншота" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+          <input class="form-input" id="med-f-funpay" placeholder="Ссылка на лот FunPay* (funpay.com/...)">
+          <input class="form-input" id="med-f-version" placeholder="Версия MC (1.21)">
+          <input class="form-input" id="med-f-extra" placeholder="Состав (12 файлов)">
+          <input class="form-input" id="med-f-img" placeholder="URL аватарки/скриншота">
           <input class="form-input" id="med-f-c1" type="color" value="#8b5cf6" title="Цвет заглушки 1">
           <input class="form-input" id="med-f-c2" type="color" value="#6d28d9" title="Цвет заглушки 2">
         </div>
@@ -955,7 +924,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         <div class="owner-key">
           <label for="owner-key">Ключ владельца</label>
           <div class="owner-key-row">
-            <input class="form-input" id="owner-key" type="password" placeholder="Введите ключ владельца" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+            <input class="form-input" id="owner-key" type="password" placeholder="Введите ключ владельца" autocomplete="off">
             <button class="btn btn-owner btn-sm" type="button" id="owner-key-save" style="padding:11px 18px;font-size:.85rem">Проверить ключ</button>
             <span class="owner-key-state" id="owner-key-state" data-s="idle">Не проверен</span>
           </div>
@@ -965,10 +934,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         <div class="admin-stats" id="owner-stats"></div>
 
         <div class="admin-toolbar">
-          <div class="search-box toolbar-search">
-            <input class="search-input has-clear" id="owner-filter" type="text" role="searchbox" inputmode="search" name="sv-owner-q" placeholder="Поиск по нику или Minecraft-нику..." aria-label="Поиск пользователя" autocomplete="off" autocapitalize="off" spellcheck="false" readonly data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-            <button class="input-clear" type="button" data-clear="owner-filter" aria-label="Очистить поиск" hidden>✕</button>
-          </div>
+          <input class="search-input" id="owner-search" type="search" placeholder="Поиск по нику или Minecraft-нику..." aria-label="Поиск пользователя">
           <button class="mini-btn gold" type="button" id="owner-refresh">Обновить</button>
           <span class="admin-count" id="owner-count"></span>
         </div>
@@ -1003,10 +969,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 
       <section class="admin-pane" id="admin-pane-users" role="tabpanel">
         <div class="admin-toolbar">
-          <div class="search-box toolbar-search">
-            <input class="search-input has-clear" id="roster-filter" type="text" role="searchbox" inputmode="search" name="sv-roster-q" placeholder="Поиск по нику..." aria-label="Поиск пользователя" autocomplete="off" autocapitalize="off" spellcheck="false" readonly data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-            <button class="input-clear" type="button" data-clear="roster-filter" aria-label="Очистить поиск" hidden>✕</button>
-          </div>
+          <input class="search-input" id="admin-user-search" type="search" placeholder="Поиск по нику..." aria-label="Поиск пользователя">
           <button class="mini-btn" type="button" id="admin-refresh-users">Обновить</button>
           <span class="admin-count" id="admin-users-count"></span>
           <span class="admin-updated" id="admin-users-updated"></span>
@@ -1028,15 +991,15 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         <div class="admin-block" id="cat-form-wrap" hidden>
           <h4 id="cat-form-title">Новый конфиг</h4>
           <div class="cat-grid">
-            <input class="form-input" id="cat-f-name" placeholder="Название*" maxlength="60" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+            <input class="form-input" id="cat-f-name" placeholder="Название*" maxlength="60">
             <select class="form-input" id="cat-f-type"><option value="pvp">PvP-конфиг</option><option value="fps">FPS-конфиг</option><option value="server">Под сервер</option><option value="visual">Визуальный</option></select>
             <select class="form-input" id="cat-f-perf"><option value="low">Нагрузка: низкая</option><option value="medium">Нагрузка: средняя</option><option value="high">Нагрузка: высокая</option></select>
             <input class="form-input" id="cat-f-price" type="number" min="0" step="1" placeholder="Цена, ₽">
-            <input class="form-input" id="cat-f-funpay" placeholder="Ссылка на лот FunPay*" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-            <input class="form-input" id="cat-f-version" placeholder="Версия MC (1.21)" autocomplete="off">
-            <input class="form-input" id="cat-f-client" placeholder="Клиент (Vanilla / Sodium)" autocomplete="off">
-            <input class="form-input" id="cat-f-extra" placeholder="Состав (12 файлов)" autocomplete="off">
-            <input class="form-input" id="cat-f-img" placeholder="URL картинки (необязательно)" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+            <input class="form-input" id="cat-f-funpay" placeholder="Ссылка на лот FunPay*">
+            <input class="form-input" id="cat-f-version" placeholder="Версия MC (1.21)">
+            <input class="form-input" id="cat-f-client" placeholder="Клиент (Vanilla / Sodium)">
+            <input class="form-input" id="cat-f-extra" placeholder="Состав (12 файлов)">
+            <input class="form-input" id="cat-f-img" placeholder="URL картинки (необязательно)">
             <input class="form-input" id="cat-f-c1" type="color" value="#0891b2" title="Цвет заглушки 1">
             <input class="form-input" id="cat-f-c2" type="color" value="#2563eb" title="Цвет заглушки 2">
           </div>
@@ -1148,18 +1111,17 @@ themeToggleBtn.addEventListener("click",()=>{const c=document.documentElement.ge
 /* ============ DOM ============ */
 const $=id=>document.getElementById(id);
 const modalBackdrop=$("modal-backdrop"),modalImg=$("modal-img"),modalTitle=$("modal-title"),modalTags=$("modal-tags"),modalDesc=$("modal-desc"),modalNote=$("modal-note"),modalDownload=$("modal-download"),modalFav=$("modal-fav");
-const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop"),passBackdrop=$("pass-backdrop"),adminModal=$("admin-modal");
+const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop"),adminModal=$("admin-modal");
 const authForm=$("auth-form"),authNick=$("auth-nick"),authEmail=$("auth-email"),authPass=$("auth-pass"),authError=$("auth-error"),authSubmit=$("auth-submit"),authHint=$("auth-hint"),authTitle=$("auth-title"),fieldEmail=$("field-email"),authTabs=document.querySelectorAll(".auth-tab"),authClose=$("auth-close");
-const passForm=$("pass-form"),passNew=$("pass-new"),passConfirm=$("pass-confirm"),passError=$("pass-error"),passSubmit=$("pass-submit"),passTarget=$("pass-target"),passClose=$("pass-close"),passToggle=$("pass-toggle"),passGen=$("pass-gen"),passCopy=$("pass-copy"),passHint=$("pass-hint");
 const chatScroll=$("chat-scroll"),chatMessagesEl=$("chat-messages"),chatInput=$("chat-input"),chatSendBtn=$("chat-send"),chatMuteNote=$("chat-mute-note"),chatBadge=$("chat-badge"),chatCount=$("chat-count"),chatStatusEl=$("chat-status"),chatStatusText=$("chat-status-text"),chatNewPill=$("chat-new-pill"),chatHint=$("chat-hint"),toastEl=$("toast");
 const accountBtn=$("account-btn"),accountAvatar=$("account-avatar"),accountName=$("account-name");
 const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn"),mediaPanelBtn=$("media-panel-btn"),ownerPanelBtn=$("owner-panel-btn");
 const statsNick=$("stats-nick"),statsVisits=$("stats-visits"),statsTotal=$("stats-total"),statsSession=$("stats-session"),statsStatus=$("stats-status"),statsDot=$("stats-dot"),mcNick=$("mc-nick"),mcSave=$("mc-save");
 const chatOpenBtn=$("chat-open-btn"),chatClose=$("chat-close");
-const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin-mode-note"),adminUsersTable=$("admin-users-table"),adminUsersCount=$("admin-users-count"),adminUsersUpdated=$("admin-users-updated"),adminUserSearch=$("roster-filter"),adminLogEl=$("admin-log"),adminClose=$("admin-close"),adminTopIcon=$("admin-top-icon");
+const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin-mode-note"),adminUsersTable=$("admin-users-table"),adminUsersCount=$("admin-users-count"),adminUsersUpdated=$("admin-users-updated"),adminUserSearch=$("admin-user-search"),adminLogEl=$("admin-log"),adminClose=$("admin-close"),adminTopIcon=$("admin-top-icon");
 const mediaWho=$("media-who"),mediaOwn=$("media-own"),mediaOwnInfo=$("media-own-info"),mediaDeleteOwn=$("media-delete-own"),mediaFormTitle=$("media-form-title"),medError=$("med-error");
 const announceBar=$("announce-bar"),announceText=$("announce-text");
-const ownerTabBtn=$("owner-tab-btn"),ownerNickLabel=$("owner-nick-label"),ownerKeyInput=$("owner-key"),ownerKeySave=$("owner-key-save"),ownerKeyState=$("owner-key-state"),ownerStats=$("owner-stats"),ownerSearch=$("owner-filter"),ownerList=$("owner-list"),ownerCount=$("owner-count"),ownerRefresh=$("owner-refresh");
+const ownerTabBtn=$("owner-tab-btn"),ownerNickLabel=$("owner-nick-label"),ownerKeyInput=$("owner-key"),ownerKeySave=$("owner-key-save"),ownerKeyState=$("owner-key-state"),ownerStats=$("owner-stats"),ownerSearch=$("owner-search"),ownerList=$("owner-list"),ownerCount=$("owner-count"),ownerRefresh=$("owner-refresh");
 
 /* ============ УТИЛИТЫ ============ */
 const FAV_KEY="sharkvisuals_favorites_v1",USERS_KEY="sharkvisuals_users_v1",SESSION_KEY="sharkvisuals_session_v1",MODLOG_KEY="sharkvisuals_modlog_v1",SETTINGS_KEY="sharkvisuals_settings_v1",CHAT_LOCAL_KEY="sharkvisuals_chat_v1",MIGRATED_KEY="sharkvisuals_migrated_v1",CATALOG_KEY="sharkvisuals_catalog_local_v2",SEED_KEY="sharkvisuals_seeded_v2",OWNER_KEY_STORE="sharkvisuals_owner_key_v1";
@@ -1188,24 +1150,6 @@ async function checkPass(u,pass){
 }
 function isLegacyHash(u){const st=u.passHash||"";return !!st&&!st.startsWith("s2:")&&!st.startsWith("g2:")}
 function downloadJson(filename,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-async function copyToClipboard(text){try{await navigator.clipboard.writeText(text);return true}catch(e){}try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}catch(e){return false}}
-function generatePassword(){const abc="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%";const arr=new Uint32Array(12);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(arr);else for(let i=0;i<12;i++)arr[i]=Math.floor(Math.random()*4294967295);let s="";for(let i=0;i<12;i++)s+=abc[arr[i]%abc.length];return s}
-
-/* ============ АНТИАВТОЗАПОЛНЕНИЕ ПОИСКА ============ */
-function wireSearchInputs(){
-  document.querySelectorAll(".search-input").forEach(inp=>{
-    const unlock=()=>inp.removeAttribute("readonly");
-    inp.addEventListener("focus",unlock);
-    inp.addEventListener("pointerdown",unlock);
-  });
-  document.querySelectorAll(".input-clear").forEach(btn=>{
-    const inp=$(btn.dataset.clear);if(!inp)return;
-    const sync=()=>{btn.hidden=!inp.value};
-    btn.addEventListener("click",()=>{inp.removeAttribute("readonly");inp.value="";inp.dispatchEvent(new Event("input"));inp.focus();sync()});
-    inp.addEventListener("input",sync);
-    sync();
-  });
-}
 
 /* ============ КАТАЛОГ ============ */
 const TYPE_LABEL={pvp:"PvP-конфиг",fps:"FPS-конфиг",server:"Под сервер",visual:"Визуальный"};
@@ -1296,13 +1240,6 @@ function saveSession(){if(account){session={nick:account.nick,id:account.id};saf
 function isBanned(u){return !!u&&u.role!=="owner"&&u.bannedUntil&&u.bannedUntil>Date.now()}
 function roleLabel(r){return r==="owner"?"Владелец":r==="admin"?"Админ":r==="media"?"Медиа":"Игрок"}
 function rolePill(r){const cls=r==="owner"?"role-owner":r==="admin"?"role-admin":r==="media"?"role-media":"";return `<span class="role-pill ${cls}">${roleLabel(r)}</span>`}
-function canChangePass(u){
-  if(!account||!isStaff(account)||!u)return false;
-  if(isOwner(account))return true;
-  if(isOwner(u))return false;
-  if(u.id===account.id)return true;
-  return !isStaff(u);
-}
 function seedRolesFromUsers(){users.forEach(u=>rolesMap.set(u.nick.toLowerCase(),u.role))}
 async function refreshRoles(){if(!sb||!remoteUsers)return;try{const{data,error}=await sb.from("sv_users").select("nick,role");if(!error&&data){rolesMap=new Map(data.map(r=>[r.nick.toLowerCase(),r.role]));if(account)rolesMap.set(account.nick.toLowerCase(),account.role);if(isChatOpen())renderChat(false)}}catch(e){}}
 async function loadSelf(){
@@ -1401,11 +1338,11 @@ if(heroArt){const svg=heroArt.querySelector("svg");heroArt.addEventListener("mou
 let adminTimer=null;
 function openBackdrop(el){el.classList.add("is-open");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function closeBackdrop(el){el.classList.remove("is-open");el.setAttribute("aria-hidden","true");if(el===adminBackdrop&&adminTimer){clearInterval(adminTimer);adminTimer=null}if(!document.querySelector(".modal-backdrop.is-open"))document.body.style.overflow=""}
-[modalBackdrop,authBackdrop,passBackdrop,profileBackdrop,chatBackdrop,adminBackdrop,mediaBackdrop].forEach(b=>b.addEventListener("click",e=>{if(e.target===b)closeBackdrop(b)}));
+[modalBackdrop,authBackdrop,profileBackdrop,chatBackdrop,adminBackdrop,mediaBackdrop].forEach(b=>b.addEventListener("click",e=>{if(e.target===b)closeBackdrop(b)}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop.is-open").forEach(b=>closeBackdrop(b))});
 
 /* ============ КАТАЛОГ: РЕНДЕР ============ */
-const catalogGrid=$("catalog-grid"),statVisible=$("stat-visible"),searchInput=$("catalog-find"),sortSelect=$("sort-select");
+const catalogGrid=$("catalog-grid"),statVisible=$("stat-visible"),searchInput=$("search-input"),sortSelect=$("sort-select");
 function makePlaceholder(c1,c2,name){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="520" cy="70" r="90" fill="rgba(255,255,255,.12)"/><circle cx="110" cy="290" r="130" fill="rgba(255,255,255,.08)"/><text x="32" y="315" fill="rgba(255,255,255,.92)" font-family="Arial,sans-serif" font-size="28" font-weight="700">${escapeHtml(name)}</text></svg>`;return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
 function getItemImage(item){return item.image||makePlaceholder(item.c1,item.c2,item.name)}
 function perfBars(p){return`<span class="perf-bars" data-perf="${p}" title="Нагрузка на ПК: ${PERF_LABEL[p]||p}"><i></i><i></i><i></i></span>`}
@@ -1421,7 +1358,7 @@ function syncChips(){document.querySelectorAll('.chip[data-filter="type"]').forE
 function renderCatalog(){const items=catalog.filter(i=>{if(state.type!=="all"&&i.type!==state.type)return false;if(state.perf!=="all"&&i.perf!==state.perf)return false;if(state.favOnly&&!favorites.has(i.id))return false;if(state.query){const q=state.query;if(!(i.name||"").toLowerCase().includes(q)&&!(i.desc||"").toLowerCase().includes(q))return false}return true});
   items.sort((a,b)=>{switch(state.sort){case"price-asc":return(a.price||0)-(b.price||0);case"price-desc":return(b.price||0)-(a.price||0);case"perf-asc":return(PERF_WEIGHT[a.perf]||0)-(PERF_WEIGHT[b.perf]||0);case"perf-desc":return(PERF_WEIGHT[b.perf]||0)-(PERF_WEIGHT[a.perf]||0);case"name":return a.name.localeCompare(b.name,"ru");default:return 0}});
   statVisible.textContent=items.length;
-  if(!items.length){catalogGrid.innerHTML=`<div class="empty">Ничего не найдено. <button class="btn btn-ghost" type="button" id="reset-filters">Сбросить фильтры</button></div>`;const r=$("reset-filters");if(r)r.addEventListener("click",()=>{state.type="all";state.perf="all";state.favOnly=false;state.query="";state.sort="default";searchInput.value="";searchInput.dispatchEvent(new Event("input"));sortSelect.value="default";syncChips();renderCatalog()});return}
+  if(!items.length){catalogGrid.innerHTML=`<div class="empty">Ничего не найдено. <button class="btn btn-ghost" type="button" id="reset-filters">Сбросить фильтры</button></div>`;const r=$("reset-filters");if(r)r.addEventListener("click",()=>{state.type="all";state.perf="all";state.favOnly=false;state.query="";state.sort="default";searchInput.value="";sortSelect.value="default";syncChips();renderCatalog()});return}
   catalogGrid.innerHTML=items.map(cardHTML).join("")}
 function toggleFavorite(id){const now=!favorites.has(id);if(now)favorites.add(id);else favorites.delete(id);saveFavorites();renderCatalog();if(modalBackdrop.classList.contains("is-open")&&modalFav.dataset.itemId===id)modalFav.textContent=now?"Убрать из избранного":"В избранное"}
 catalogGrid.addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(f){e.stopPropagation();toggleFavorite(f.dataset.fav);return}const d=e.target.closest("[data-download]");if(d){e.stopPropagation();const it=catalog.find(i=>i.id===d.dataset.download);if(it){if(it.funpayUrl){showToast("Открываю лот FunPay: "+it.name);window.open(it.funpayUrl,"_blank","noopener")}else showToast("Ссылка на FunPay не указана")}return}const m=e.target.closest("[data-more]");if(m){e.stopPropagation();const it=catalog.find(i=>i.id===m.dataset.more);if(it)openModal(it);return}const md=e.target.closest("[data-open-item]");if(md){const it=catalog.find(i=>i.id===md.dataset.openItem);if(it)openModal(it)}});
@@ -1508,67 +1445,6 @@ authForm.addEventListener("submit",async e=>{e.preventDefault();if(authBusy)retu
 function updateAccountUI(){if(account){accountName.textContent=account.nick;accountAvatar.textContent=account.nick.slice(0,1).toUpperCase();accountBtn.classList.toggle("is-owner",isOwner(account))}else{accountName.textContent="Войти";accountAvatar.textContent="?";accountBtn.classList.remove("is-owner")}}
 accountBtn.addEventListener("click",()=>{if(account)openProfile();else openAuth()});
 
-/* ============ СМЕНА ПАРОЛЯ (МОДАЛКА) ============ */
-let passTargetId=null,passBusy=false;
-function openPassModal(u){
-  if(!canChangePass(u)){showToast("Недостаточно прав для смены пароля");return}
-  passTargetId=u.id;
-  passTarget.innerHTML=`Аккаунт: <b>${escapeHtml(u.nick)}</b> ${rolePill(u.role)}${account&&u.id===account.id?' <span class="role-pill">Это вы</span>':""}`;
-  passForm.reset();passError.textContent="";
-  passNew.type="password";passConfirm.type="password";passToggle.textContent="Показать";
-  passHint.textContent=isOwner(account)
-    ?"Пароль меняется сразу на сервере. Если включён серверный контроль — потребуется ключ владельца."
-    :"Пользователь сможет войти с новым паролем со следующего входа.";
-  openBackdrop(passBackdrop);
-  setTimeout(()=>passNew.focus(),100);
-}
-passClose.addEventListener("click",()=>closeBackdrop(passBackdrop));
-passToggle.addEventListener("click",()=>{
-  const show=passNew.type==="password";
-  passNew.type=show?"text":"password";passConfirm.type=show?"text":"password";
-  passToggle.textContent=show?"Скрыть":"Показать";
-});
-passGen.addEventListener("click",()=>{
-  const p=generatePassword();
-  passNew.value=p;passConfirm.value=p;
-  passNew.type="text";passConfirm.type="text";passToggle.textContent="Скрыть";
-  passError.textContent="";
-  showToast("Пароль сгенерирован — скопируйте и передайте пользователю");
-});
-passCopy.addEventListener("click",async()=>{
-  if(!passNew.value){showToast("Сначала введите или сгенерируйте пароль");return}
-  const ok=await copyToClipboard(passNew.value);
-  showToast(ok?"Пароль скопирован в буфер обмена":"Не удалось скопировать — выделите вручную");
-});
-passForm.addEventListener("submit",async e=>{
-  e.preventDefault();if(passBusy)return;passError.textContent="";
-  const u=users.find(x=>x.id===passTargetId);
-  if(!u){passError.textContent="Пользователь не найден — обновите список";return}
-  if(!canChangePass(u)){passError.textContent="Недостаточно прав для смены пароля";return}
-  const v=passNew.value.trim(),c=passConfirm.value.trim();
-  if(v.length<4){passError.textContent="Пароль слишком короткий (мин. 4 символа)";return}
-  if(v!==c){passError.textContent="Пароли не совпадают";return}
-  passBusy=true;passSubmit.disabled=true;passSubmit.classList.add("is-loading");const prev=passSubmit.textContent;passSubmit.textContent="Сохраняем…";
-  try{
-    if(isOwner(account)){
-      await ownerAction("pass",u,v);
-    }else{
-      const ph=await hashPass(v);
-      u.passHash=ph;u.passSalt="";u.pass="";
-      const ok=await updateUserRemote(u,{pass_hash:ph,pass_salt:""});
-      if(!ok)throw new Error("Сервер отклонил смену пароля");
-    }
-    addModlog(`Смена пароля: ${u.nick}`);
-    closeBackdrop(passBackdrop);
-    showToast(`Пароль обновлён для ${u.nick}`);
-    await refreshUsers();
-  }catch(err){
-    passError.textContent=err.message||"Не удалось сменить пароль";
-  }finally{
-    passBusy=false;passSubmit.disabled=false;passSubmit.classList.remove("is-loading");passSubmit.textContent=prev;
-  }
-});
-
 /* ============ СТАТИСТИКА ============ */
 let statsTimer=null,statsSyncTimer=null,sessionStart=0;
 function commitSession(){if(account&&sessionStart){account.totalSeconds=(account.totalSeconds||0)+Math.floor((Date.now()-sessionStart)/1000);sessionStart=Date.now()}}
@@ -1600,8 +1476,8 @@ $("profile-close").addEventListener("click",()=>closeBackdrop(profileBackdrop));
 $("profile-theme-btn").addEventListener("click",()=>{if(!account)return;account.bannerTheme=((account.bannerTheme||0)+1)%3;applyBannerTheme(account.bannerTheme);updateUserRemote(account,{banner_theme:account.bannerTheme});showToast("Оформление изменено")});
 mcSave.addEventListener("click",()=>{if(!account)return;const n=mcNick.value.trim().slice(0,16);account.mcNick=n;updateUserRemote(account,{mc_nick:n});statsNick.textContent=n||account.nick;showToast(n?"Ник Minecraft сохранён":"Ник Minecraft очищен")});
 logoutBtn.addEventListener("click",async()=>{if(!confirm("Выйти из аккаунта?"))return;await pushStats();stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(mediaBackdrop);updateAccountUI();showToast("Вы вышли из аккаунта")});
-function forceLogoutBanned(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(chatBackdrop);closeBackdrop(mediaBackdrop);closeBackdrop(passBackdrop);updateAccountUI();showToast("Ваш аккаунт заблокирован администрацией")}
-function forceLogoutDeleted(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(mediaBackdrop);closeBackdrop(passBackdrop);updateAccountUI();showToast("Аккаунт был удалён администратором")}
+function forceLogoutBanned(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(chatBackdrop);closeBackdrop(mediaBackdrop);updateAccountUI();showToast("Ваш аккаунт заблокирован администрацией")}
+function forceLogoutDeleted(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(mediaBackdrop);updateAccountUI();showToast("Аккаунт был удалён администратором")}
 
 /* ============ МЕДИА-ПАНЕЛЬ ============ */
 const medF={name:$("med-f-name"),type:$("med-f-type"),perf:$("med-f-perf"),price:$("med-f-price"),funpay:$("med-f-funpay"),version:$("med-f-version"),extra:$("med-f-extra"),img:$("med-f-img"),c1:$("med-f-c1"),c2:$("med-f-c2"),desc:$("med-f-desc")};
@@ -1865,8 +1741,8 @@ function renderOwnerPanel(){
         <span class="owner-user-meta">${u.visits||0} заходов · ${fmtDuration(u.totalSeconds||0)}${u.mcNick?" · MC: "+escapeHtml(u.mcNick):""}</span>
       </div>
       <div class="owner-fields">
-        <div class="owner-field"><label>Ник</label><div class="owner-inline"><input class="form-input" data-f="nick" value="${escapeHtml(u.nick)}" maxlength="24" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"><button class="mini-btn gold" type="button" data-oa="nick">Сменить</button></div></div>
-        <div class="owner-field"><label>Новый пароль</label><div class="owner-inline"><input class="form-input" data-f="pass" type="password" placeholder="Минимум 4 символа" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other"><button class="mini-btn gold" type="button" data-oa="pass">Задать</button></div></div>
+        <div class="owner-field"><label>Ник</label><div class="owner-inline"><input class="form-input" data-f="nick" value="${escapeHtml(u.nick)}" maxlength="24" autocomplete="off"><button class="mini-btn gold" type="button" data-oa="nick">Сменить</button></div></div>
+        <div class="owner-field"><label>Новый пароль</label><div class="owner-inline"><input class="form-input" data-f="pass" type="text" placeholder="Минимум 4 символа" autocomplete="off"><button class="mini-btn gold" type="button" data-oa="pass">Задать</button></div></div>
       </div>
       <div class="owner-actions">
         ${own?'<span class="role-pill role-owner">Роль закреплена</span>':`
@@ -1926,12 +1802,10 @@ function renderAdminUsers(){const q=(adminUserSearch.value||"").trim().toLowerCa
   const staffCount=users.filter(isStaff).length;
   adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===account.id;const own=isOwner(u);const lastStaff=isStaff(u)&&staffCount<=1;
     const status=own?'<span class="status-owner">🔒 Защищён</span>':banned?`<span class="status-ban">Бан ${u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil)}</span>`:muted?`<span class="status-muted">Мут до ${fmtTime(new Date(u.mutedUntil).toISOString())}</span>`:'<span class="status-ok">Активен</span>';
-    const passBtn=canChangePass(u)?`<button class="mini-btn gold" type="button" data-a="pass" data-id="${u.id}" title="Сменить пароль">Пароль</button>`:"";
-    const actions=own?(passBtn||'<span class="admin-mc">Доступно только владельцу</span>':`
+    const actions=own?'<span class="admin-mc">Доступно только владельцу</span>':`
       ${muted?`<button class="mini-btn" type="button" data-a="unmute" data-id="${u.id}">Размутить</button>`:`<button class="mini-btn warn" type="button" data-a="mute" data-id="${u.id}">Мут ${settings.muteMinutes}м</button>`}
       ${banned?`<button class="mini-btn" type="button" data-a="unban" data-id="${u.id}">Разбанить</button>`:`<button class="mini-btn danger" type="button" data-a="ban" data-id="${u.id}">Бан 24ч</button>`}
       <button class="mini-btn star ${u.premium?"on":""}" type="button" data-a="prem" data-id="${u.id}" title="Премиум">★</button>
-      ${passBtn}
       ${u.role!=="admin"?`<button class="mini-btn" type="button" data-a="promote" data-id="${u.id}">В админы</button>`:`<button class="mini-btn" type="button" data-a="demote" data-id="${u.id}" ${lastStaff?'disabled title="Последний админ"':""}>Снять админа</button>`}
       ${u.role!=="media"?`<button class="mini-btn violet" type="button" data-a="tomedia" data-id="${u.id}">В медиа</button>`:`<button class="mini-btn violet" type="button" data-a="unmedia" data-id="${u.id}">Снять медиа</button>`}
       ${(!self&&!lastStaff)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}`;
@@ -2000,10 +1874,8 @@ $("admin-refresh-users").addEventListener("click",async()=>{await refreshUsers()
 $("admin-refresh-all").addEventListener("click",async()=>{await refreshUsers();await refreshModlog();await loadRemoteSettings();await loadCatalog();showToast("Данные обновлены")});
 $("admin-refresh-log").addEventListener("click",async()=>{await refreshModlog();showToast("Журнал обновлён")});
 adminUsersTable.addEventListener("click",async e=>{const btn=e.target.closest("[data-a]");if(!btn||btn.disabled)return;const u=users.find(x=>x.id===btn.dataset.id);if(!u)return;
-  const a=btn.dataset.a;
-  if(a==="pass"){if(!canChangePass(u)){showToast("Недостаточно прав");return}openPassModal(u);return}
   if(isOwner(u)){showToast("Владелец защищён — действие недоступно");return}
-  btn.disabled=true;
+  const a=btn.dataset.a;btn.disabled=true;
   const staffCount=users.filter(isStaff).length;
   if(a==="unmute"){u.mutedUntil=0;await updateUserRemote(u,{muted_until:0});addModlog(`Размучен ${u.nick}`);showToast("Размучен "+u.nick)}
   else if(a==="mute"){u.mutedUntil=Date.now()+settings.muteMinutes*60000;await updateUserRemote(u,{muted_until:u.mutedUntil});addModlog(`Мут ${u.nick} на ${settings.muteMinutes} мин.`);showToast(`Мут: ${u.nick}`)}
@@ -2071,7 +1943,6 @@ async function autoReconnect(){
 /* ============ INIT ============ */
 async function init(){
   const y=$("year");if(y)y.textContent=new Date().getFullYear();
-  wireSearchInputs();
   loadUsersLocal();loadSettingsLocal();loadModlogLocal();loadSessionLocal();
   if(account&&account.nick.toLowerCase()===OWNER_NICK&&!users.some(u=>isOwner(u)&&u.id!==account.id)){account.role="owner";upsertLocalUser(account);saveSession()}
   syncChips();updateAccountUI();updateChatHint();updateAnnouncement();
