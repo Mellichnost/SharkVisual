@@ -162,6 +162,7 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .bento-main{position:relative;min-height:270px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(140deg,var(--surface-2),var(--surface-solid));display:flex;flex-direction:column;justify-content:flex-end;padding:26px;cursor:pointer;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s}
 .bento-main:hover{transform:translateY(-5px);border-color:var(--line-2);box-shadow:0 40px 80px -34px rgba(0,0,0,.95),var(--glow)}
 .bento-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.9;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.bento-photo{opacity:1;filter:saturate(1.06) contrast(1.03)}
 .bento-main:hover .bento-art{transform:scale(1.06)}
 .bento-overlay{position:relative;z-index:1;margin:-26px;padding:70px 26px 26px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--abyss) 88%,transparent) 62%)}
 html[data-theme="light"] .bento-overlay{background:linear-gradient(180deg,transparent,rgba(255,255,255,.92) 62%)}
@@ -260,7 +261,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .modal-note{padding:13px 15px;border-radius:14px;font-size:.83rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);margin-bottom:18px}
 .modal-note b{color:var(--cyan)}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px}.modal-actions .btn{flex:1}
-/* ===== АВТОРИЗАЦИЯ: сплит-карточка как на референсе ===== */
+/* ===== АВТОРИЗАЦИЯ: сплит-карточка ===== */
 .auth-modal{width:min(960px,100%);max-width:960px;min-height:560px;padding:0;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#0b0716;border:1px solid rgba(168,139,250,.22);box-shadow:0 50px 110px -40px rgba(0,0,0,.95),0 0 90px -30px rgba(139,92,246,.35)}
 .auth-media{position:relative;overflow:hidden;background:linear-gradient(160deg,#221641,#0d0819 55%,#171029)}
 .auth-media::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(196,181,253,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.06) 1px,transparent 1px);background-size:26px 26px}
@@ -691,6 +692,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
               <path d="M190 198L430 78" stroke="var(--blue)" stroke-width="3" opacity=".65"/>
               <rect x="268" y="112" width="22" height="22" fill="#ffffff" transform="rotate(25 268 112)"/><rect x="342" y="136" width="18" height="18" fill="var(--cyan)" transform="rotate(-18 342 136)"/>
             </svg>
+            <img class="bento-art bento-photo" src="fon1.png" alt="" decoding="async" onerror="this.remove()">
             <div class="bento-overlay">
               <div class="bento-kicker">01 / Конфигурации</div>
               <h3>Готовые конфиги под PvP и FPS</h3>
