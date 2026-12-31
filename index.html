@@ -19,6 +19,7 @@
 --line:rgba(125,205,235,.14);--line-2:rgba(125,205,235,.30);
 --foam:#e9f6ff;--foam-dim:#bad4e5;--muted:#8099ad;
 --cyan:#2de1ff;--teal:#22e0c5;--blue:#4c6fff;--violet:#a855f7;--amber:#ffb020;--magenta:#ff2e88;--lime:#b8ff3c;--red:#ff4d5e;
+--gold:#ffc247;--gold-2:#ff8a3d;--on-gold:#2a1600;
 --on-bright:#04121a;--grid:rgba(125,205,235,.05);--hi:rgba(255,255,255,.045);
 --shadow:0 30px 70px -30px rgba(0,0,0,.95);--glow:0 0 40px -10px rgba(45,225,255,.55);
 --scrim:rgba(2,5,10,.76);--a1:rgba(45,225,255,.20);--a2:rgba(76,111,255,.20);--a3:rgba(168,85,247,.15);--grain:.055}
@@ -28,6 +29,7 @@ html[data-theme="light"]{
 --line:rgba(8,60,80,.14);--line-2:rgba(8,90,120,.32);
 --foam:#08151f;--foam-dim:#233b4d;--muted:#5c7183;
 --cyan:#0a9ec4;--teal:#0d9488;--blue:#3b4fe0;--violet:#7c3aed;--amber:#b45309;--magenta:#db2777;--lime:#4d7c0f;--red:#dc2626;
+--gold:#c2820a;--gold-2:#d2691e;--on-gold:#fff;
 --on-bright:#fff;--grid:rgba(8,80,110,.06);--hi:rgba(8,60,80,.035);
 --shadow:0 26px 60px -30px rgba(10,50,70,.42);--glow:0 0 34px -12px rgba(10,158,196,.5);
 --scrim:rgba(18,38,52,.42);--a1:rgba(10,158,196,.18);--a2:rgba(59,79,224,.14);--a3:rgba(124,58,237,.12);--grain:.03}
@@ -45,7 +47,6 @@ h1,h2,h3,h4{font-family:"Unbounded","Manrope",sans-serif;font-weight:800;line-he
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 .wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}main{flex:1}
-/* фон */
 .bg{position:fixed;inset:0;z-index:-4;pointer-events:none;overflow:hidden;background:radial-gradient(120% 85% at 50% -10%,var(--abyss-2),var(--abyss) 55%,var(--abyss-3))}
 .bg i{position:absolute;display:block;border-radius:50%;filter:blur(90px);will-change:transform}
 .bg .b1{width:60vw;height:60vw;left:-14vw;top:-20vw;background:var(--a1);animation:d1 26s ease-in-out infinite alternate}
@@ -57,7 +58,6 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:74px 74px;-webkit-mask-image:radial-gradient(85% 65% at 50% 28%,#000 15%,transparent 92%);mask-image:radial-gradient(85% 65% at 50% 28%,#000 15%,transparent 92%)}
 #ambient{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none;opacity:.8}
 .bg-grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* навигация */
 .header-shell{position:fixed;left:0;right:0;top:0;z-index:70;padding:14px 20px 0;pointer-events:none}
 .navbar{pointer-events:auto;max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;height:64px;padding:0 10px 0 16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface-solid) 74%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 20px 44px -28px rgba(0,0,0,.9);transition:border-color .25s,background .35s}
 .navbar:hover{border-color:var(--line-2)}
@@ -88,7 +88,9 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .chat-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:var(--magenta);color:#fff;font-size:.62rem;font-weight:800;line-height:1;box-shadow:0 0 12px rgba(255,46,136,.6)}
 .account-btn{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid var(--line);background:var(--hi);font-weight:700;font-size:.85rem;transition:.18s}
 .account-btn:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.account-btn.is-owner{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .account-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:.75rem;font-weight:800;text-transform:uppercase;background:linear-gradient(140deg,var(--cyan),var(--blue));color:var(--on-bright)}
+.account-btn.is-owner .account-avatar{background:linear-gradient(140deg,var(--gold),var(--gold-2));color:var(--on-gold)}
 .account-name{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--hi);align-items:center;justify-content:center;flex:none}
 .burger span{display:block;width:18px;height:2px;background:var(--foam);position:relative;border-radius:2px;transition:background .2s}
@@ -99,7 +101,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
 .announce-bar{pointer-events:auto;max-width:1280px;margin:10px auto 0;display:flex;gap:12px;align-items:flex-start;padding:11px 16px;border-radius:14px;font-size:.85rem;font-weight:600;background:linear-gradient(100deg,color-mix(in srgb,var(--amber) 16%,transparent),transparent);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent)}
 .announce-bar b{color:var(--amber);flex:none;font-weight:800}
-/* появление */
 .view{display:none}.view.is-active{display:block}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -116,7 +117,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .view.is-active .bento-tile:nth-child(4){animation-delay:.4s}
 .view.is-active .catalog-toolbar{animation-delay:.06s}
 .view.is-active .filters{animation-delay:.12s}
-/* hero */
 .hero{padding:132px 0 34px;position:relative}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 32%,transparent)}
@@ -137,10 +137,14 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .btn-danger:hover{background:color-mix(in srgb,var(--red) 22%,transparent);transform:translateY(-2px)}
 .btn-media{background:linear-gradient(100deg,var(--violet),#6d28d9);color:#fff;box-shadow:0 16px 34px -16px rgba(168,85,247,.7)}
 .btn-media:hover{transform:translateY(-3px)}
+.btn-owner{background:linear-gradient(100deg,var(--gold),var(--gold-2));color:var(--on-gold);box-shadow:0 16px 34px -16px rgba(255,170,60,.8)}
+.btn-owner:hover{transform:translateY(-3px);box-shadow:0 22px 46px -16px rgba(255,170,60,.95)}
+.btn-owner::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 .btn.is-loading{color:transparent!important;pointer-events:none}
 .btn.is-loading::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite}
-.btn-primary.is-loading::after{border-color:rgba(0,0,0,.25);border-top-color:var(--on-bright)}
+.btn-primary.is-loading::after,.btn-owner.is-loading::after{border-color:rgba(0,0,0,.25);border-top-color:var(--on-bright)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-stats{display:flex;flex-wrap:wrap;gap:10px}
 .stat-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:13px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;color:var(--muted);font-weight:600;backdrop-filter:blur(8px)}
@@ -153,7 +157,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .sonar i:nth-child(3){width:96%;aspect-ratio:1;border-color:color-mix(in srgb,var(--violet) 18%,transparent);animation:rot 60s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 .hero-art>svg{position:relative;width:100%;max-width:470px;height:auto;filter:drop-shadow(0 26px 46px rgba(0,0,0,.5));transition:transform .12s ease-out;will-change:transform}
-/* bento */
 .bento-section{padding:10px 0 70px}
 .bento{display:grid;grid-template-columns:1.45fr .95fr;gap:18px}
 .bento-main{position:relative;min-height:270px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(140deg,var(--surface-2),var(--surface-solid));display:flex;flex-direction:column;justify-content:flex-end;padding:26px;cursor:pointer;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -175,7 +178,6 @@ html[data-theme="light"] .bento-overlay{background:linear-gradient(180deg,transp
 .bento-tile p{font-size:.8rem;color:var(--muted);font-weight:500}
 .tile-arrow{color:var(--cyan);font-size:1.15rem;flex:none;transition:transform .2s}
 .bento-tile:hover .tile-arrow{transform:translate(3px,-3px)}
-/* каталог */
 .catalog-view{padding:118px 0 80px}
 .catalog-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
 .back-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:700;color:var(--muted);border:1px solid var(--line);background:var(--hi);transition:.18s}
@@ -240,7 +242,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .btn-more:hover{color:var(--foam);border-color:var(--line-2)}
 .empty{grid-column:1/-1;padding:56px 24px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:20px;background:var(--surface)}
 .empty button{margin-top:16px}
-/* модалки */
 .modal-backdrop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s;overflow-y:auto}
 .modal-backdrop.is-open{opacity:1;visibility:visible}
 .modal,.auth-modal,.profile-modal,.chat-modal,.admin-modal,.media-modal{position:relative;background:var(--surface-solid);border:1px solid var(--line-2);box-shadow:0 40px 90px -30px rgba(0,0,0,.95);transform:translateY(14px) scale(.985);transition:transform .26s cubic-bezier(.2,.8,.3,1),background .35s}
@@ -293,6 +294,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .profile-left{display:grid;gap:14px;align-content:start}
 .profile-avatar-wrap{display:grid;justify-items:center;gap:10px;padding:4px 0}
 .profile-avatar{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;font-family:"Unbounded",sans-serif;font-size:2rem;font-weight:800;color:var(--on-bright);background:linear-gradient(140deg,var(--cyan),var(--blue));box-shadow:0 0 0 4px var(--surface-solid),0 0 0 6px color-mix(in srgb,var(--cyan) 45%,transparent),var(--glow);text-transform:uppercase}
+.profile-avatar.is-owner{background:linear-gradient(140deg,var(--gold),var(--gold-2));color:var(--on-gold);box-shadow:0 0 0 4px var(--surface-solid),0 0 0 6px color-mix(in srgb,var(--gold) 55%,transparent),0 0 40px -10px rgba(255,170,60,.7)}
 .profile-nick{font-family:"Unbounded",sans-serif;font-size:1.12rem;font-weight:800}
 .profile-card{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
 .profile-card h5{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
@@ -302,6 +304,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .role-pill{padding:4px 11px;border-radius:99px;font-size:.72rem;font-weight:800;color:var(--foam);background:var(--hi);border:1px solid var(--line)}
 .role-pill.role-admin{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 45%,transparent);background:color-mix(in srgb,var(--cyan) 12%,transparent)}
 .role-pill.role-media{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 50%,transparent);background:color-mix(in srgb,var(--violet) 14%,transparent)}
+.role-pill.role-owner{color:var(--on-gold);border-color:transparent;background:linear-gradient(100deg,var(--gold),var(--gold-2));box-shadow:0 6px 16px -8px rgba(255,170,60,.9)}
 .profile-stats{padding:20px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line);display:grid;gap:14px;align-content:start}
 .stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .stats-head-left{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -325,7 +328,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .mc-save:hover{transform:translateY(-2px)}
 .profile-footer-actions{padding:0 22px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .profile-footer-actions .btn-danger{margin-left:auto}
-/* чат */
 #chat-backdrop{z-index:92}#admin-backdrop{z-index:94}#media-backdrop{z-index:95}#auth-backdrop{z-index:96}
 .chat-modal{width:100%;max-width:920px;height:min(830px,calc(100vh - 40px));border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .chat-count{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;color:var(--muted)}
@@ -344,13 +346,16 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .chat-msg.is-self{align-self:flex-end;border-radius:16px 16px 5px 16px;background:linear-gradient(120deg,color-mix(in srgb,var(--cyan) 18%,var(--surface-solid)),color-mix(in srgb,var(--blue) 16%,var(--surface-solid)));border-color:color-mix(in srgb,var(--cyan) 38%,transparent)}
 .chat-msg.is-admin{border-color:color-mix(in srgb,var(--magenta) 48%,transparent)}
 .chat-msg.is-media-msg{border-color:color-mix(in srgb,var(--violet) 52%,transparent)}
+.chat-msg.is-owner-msg{border-color:color-mix(in srgb,var(--gold) 62%,transparent);box-shadow:0 12px 30px -20px rgba(255,170,60,.7)}
 .chat-msg.is-system{align-self:center;max-width:92%;text-align:center;background:transparent;border:1px dashed var(--line-2);color:var(--muted);font-size:.79rem;padding:8px 14px;border-radius:99px;box-shadow:none}
 .chat-msg.is-pending{opacity:.6}
 .chat-msg.is-failed{border-color:var(--red);opacity:1}
 .chat-msg-head{display:flex;align-items:center;gap:8px;font-size:.73rem;color:var(--muted);margin-bottom:4px}
 .chat-msg-head b{color:var(--cyan);font-size:.8rem;font-weight:800}
+.chat-msg.is-owner-msg .chat-msg-head b{color:var(--gold)}
 .chat-role{padding:2px 8px;border-radius:99px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:linear-gradient(100deg,var(--magenta),#f43f5e)}
 .chat-role.is-media{background:linear-gradient(100deg,var(--violet),#6d28d9)}
+.chat-role.is-owner{background:linear-gradient(100deg,var(--gold),var(--gold-2));color:var(--on-gold)}
 .chat-msg-time{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--muted);opacity:.85}
 .chat-msg-text{color:var(--foam);word-break:break-word;white-space:pre-wrap}
 .chat-msg.is-system .chat-msg-time{margin-right:5px;opacity:.7}
@@ -371,18 +376,24 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .chat-input:disabled{opacity:.55;cursor:not-allowed}
 .chat-send{padding:13px 22px;border-radius:13px}
 .chat-hint{margin-top:9px;font-size:.73rem;color:var(--muted)}
-/* админ */
 .admin-modal{width:100%;max-width:1060px;height:min(850px,calc(100vh - 40px));border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.admin-modal.is-owner{border-color:color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 40px 90px -30px rgba(120,60,0,.75)}
+.admin-modal.is-owner .admin-topbar{background:linear-gradient(100deg,color-mix(in srgb,var(--gold) 20%,transparent),color-mix(in srgb,var(--gold-2) 10%,transparent));border-bottom-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.admin-modal.is-owner .admin-topbar-left svg{color:var(--gold)}
 .admin-who{padding:3px 10px;border-radius:99px;font-size:.71rem;font-weight:800;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 36%,transparent)}
+.admin-modal.is-owner .admin-who{color:var(--on-gold);background:linear-gradient(100deg,var(--gold),var(--gold-2));border-color:transparent}
 .admin-tabs{display:flex;gap:6px;padding:11px 16px;border-bottom:1px solid var(--line);flex:none;overflow-x:auto;background:var(--abyss-2)}
 .admin-tab{padding:9px 15px;border-radius:11px;font-size:.83rem;font-weight:800;color:var(--muted);border:1px solid transparent;white-space:nowrap;transition:.18s}
 .admin-tab:hover{color:var(--foam);background:var(--hi)}
 .admin-tab.is-active{color:var(--on-bright);background:linear-gradient(100deg,var(--cyan),var(--blue));box-shadow:0 10px 22px -12px rgba(45,225,255,.9)}
+.admin-tab[data-admin-tab="owner"]{color:var(--gold)}
+.admin-tab[data-admin-tab="owner"].is-active{color:var(--on-gold);background:linear-gradient(100deg,var(--gold),var(--gold-2));box-shadow:0 10px 22px -12px rgba(255,170,60,.95)}
 .admin-scroll{flex:1;overflow-y:auto;padding:20px}
 .admin-pane{display:none}.admin-pane.is-active{display:block;animation:fade .25s ease}
 .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;margin-bottom:18px}
 .admin-stat{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);position:relative;overflow:hidden}
 .admin-stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--blue))}
+.admin-stat.gold::before{background:linear-gradient(180deg,var(--gold),var(--gold-2))}
 .admin-stat span{display:block;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .admin-stat b{font-family:"Unbounded",sans-serif;font-size:1.35rem;line-height:1.1}
 .admin-quick{margin-bottom:16px}
@@ -401,6 +412,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .admin-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--muted)}
 .admin-table tbody tr{transition:background .15s}
 .admin-table tbody tr:hover{background:var(--hi)}
+.admin-table tbody tr.row-owner{background:color-mix(in srgb,var(--gold) 8%,transparent)}
 .admin-table tr:last-child td{border-bottom:0}
 .admin-table td b{color:var(--foam)}
 .admin-mc{display:block;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:3px}
@@ -410,12 +422,14 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .mini-btn.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
 .mini-btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
 .mini-btn.violet{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 45%,transparent)}
+.mini-btn.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
 .mini-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .mini-btn.star{color:var(--amber)}
 .mini-btn.star.on{color:#fff;background:linear-gradient(100deg,var(--amber),#f97316);border-color:transparent}
 .status-muted{color:var(--red);font-weight:800}
 .status-ban{color:var(--violet);font-weight:800}
 .status-ok{color:var(--teal);font-weight:700}
+.status-owner{color:var(--gold);font-weight:800}
 .admin-empty{padding:26px;text-align:center;color:var(--muted)}
 .admin-block{padding:18px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line)}
 .admin-block+.admin-block{margin-top:14px}
@@ -433,7 +447,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px}
 .cat-grid .form-input{padding:10px 12px;font-size:.85rem}
 .cat-grid input[type="color"]{padding:4px;height:42px;cursor:pointer}
-/* медиа */
 .media-modal{width:100%;max-width:780px;height:min(780px,calc(100vh - 40px));border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border-color:color-mix(in srgb,var(--violet) 55%,transparent);box-shadow:0 40px 90px -30px rgba(76,29,149,.9)}
 .media-topbar{background:linear-gradient(100deg,color-mix(in srgb,var(--violet) 22%,transparent),color-mix(in srgb,var(--blue) 12%,transparent));border-bottom-color:color-mix(in srgb,var(--violet) 40%,transparent)}
 .media-topbar-left svg{width:19px;height:19px;color:var(--violet)}
@@ -446,7 +459,45 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .media-own-info{font-size:.87rem;color:var(--muted)}
 .media-own-info b{color:var(--foam)}
 .media-error{min-height:18px;font-size:.8rem;color:var(--red);font-weight:600}
-/* футер */
+/* ===== ВЛАДЕЛЕЦ ===== */
+.owner-hero{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;margin-bottom:14px;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--gold) 16%,transparent),color-mix(in srgb,var(--gold-2) 7%,transparent));
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);position:relative;overflow:hidden}
+.owner-hero::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%);pointer-events:none}
+.owner-crown{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;color:var(--on-gold);background:linear-gradient(140deg,var(--gold),var(--gold-2));box-shadow:0 14px 30px -14px rgba(255,170,60,.95)}
+.owner-crown svg{width:26px;height:26px}
+.owner-hero-body{flex:1;min-width:0}
+.owner-hero-body h4{font-size:1.05rem;margin-bottom:6px}
+.owner-hero-body p{font-size:.83rem;color:var(--foam-dim);max-width:62ch}
+.owner-lock{flex:none;align-self:center;padding:6px 13px;border-radius:99px;font-size:.72rem;font-weight:800;color:var(--on-gold);background:linear-gradient(100deg,var(--gold),var(--gold-2));white-space:nowrap}
+.owner-key{padding:16px 18px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px}
+.owner-key>label{display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.owner-key-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.owner-key-row .form-input{flex:1;min-width:200px}
+.owner-key-state{padding:5px 12px;border-radius:99px;font-size:.72rem;font-weight:800;border:1px solid var(--line);color:var(--muted);background:var(--hi);white-space:nowrap}
+.owner-key-state[data-s="ok"]{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 45%,transparent);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.owner-key-state[data-s="bad"]{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.owner-key-state[data-s="direct"]{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+.owner-key .admin-muted{margin:10px 0 0}
+.owner-list{display:grid;gap:12px}
+.owner-user{padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);transition:border-color .2s,background .2s}
+.owner-user:hover{border-color:var(--line-2)}
+.owner-user.is-owner{border-color:color-mix(in srgb,var(--gold) 50%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 9%,var(--surface-2)),var(--surface-2))}
+.owner-user-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.owner-user-head b{font-family:"Unbounded",sans-serif;font-size:.95rem}
+.owner-user-meta{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
+.owner-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.owner-field label{display:block;font-family:"JetBrains Mono",monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.owner-inline{display:flex;gap:8px}
+.owner-inline .form-input{flex:1;min-width:0;padding:10px 12px;font-size:.85rem}
+.owner-inline .mini-btn{flex:none;padding:8px 13px}
+.owner-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.owner-actions select{padding:8px 12px;border-radius:10px;font-size:.78rem;font-weight:700;background:var(--surface-solid);border:1px solid var(--line);cursor:pointer}
+.owner-actions select option{background:var(--surface-solid);color:var(--foam)}
+.owner-note{margin-top:11px;padding:9px 12px;border-radius:11px;font-size:.76rem;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px dashed color-mix(in srgb,var(--gold) 45%,transparent)}
+.owner-guard{display:grid;gap:8px;margin-top:14px}
+.owner-guard div{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.79rem;color:var(--foam-dim)}
+.owner-guard b{color:var(--gold);flex:none;font-family:"JetBrains Mono",monospace;font-size:.72rem}
 .site-footer{position:relative;padding:52px 0 34px;margin-top:24px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,var(--surface))}
 .site-footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent)}
 .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-bottom:26px;border-bottom:1px solid var(--line)}
@@ -460,7 +511,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .toast{position:fixed;right:20px;bottom:20px;z-index:120;max-width:370px;padding:14px 17px 14px 20px;border-radius:14px;background:var(--surface-solid);border:1px solid var(--line-2);color:var(--foam);font-size:.85rem;font-weight:700;box-shadow:0 26px 54px -20px rgba(0,0,0,.95);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .toast::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--cyan),var(--blue))}
 .toast.is-visible{opacity:1;transform:none}
-/* адаптив */
 @media (max-width:1000px){
 .hero-grid{grid-template-columns:1fr}.hero-art{min-height:300px;order:-1}.hero-art>svg{max-width:380px}
 .bento{grid-template-columns:1fr}.catalog-toolbar{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}}
@@ -473,7 +523,9 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .nav button.nav-link.is-active::after{left:12px;right:auto;width:20px;bottom:6px}
 .hero{padding:112px 0 26px}.catalog-view{padding:104px 0 56px}
 .chat-modal,.admin-modal,.media-modal{height:calc(100vh - 32px);max-width:100%;border-radius:18px}
-.chat-msg{max-width:88%}}
+.chat-msg{max-width:88%}
+.owner-fields{grid-template-columns:1fr}
+.owner-hero{flex-wrap:wrap}.owner-lock{align-self:flex-start}}
 @media (max-width:560px){
 .wrap{padding:0 16px}.grid{grid-template-columns:1fr}
 .btn,.btn-discord-footer{width:100%}.hero-actions{width:100%}.card-actions{grid-template-columns:1fr}
@@ -483,7 +535,9 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .toast{left:14px;right:14px;bottom:14px;max-width:none}
 .chat-input-row{grid-template-columns:1fr}.chat-send{width:100%}.chat-composer{padding:12px}
 .chat-topbar,.admin-topbar,.media-topbar,.profile-topbar{padding:12px 14px}
-.admin-scroll,.media-scroll{padding:14px}.hero h1{font-size:clamp(2.1rem,9vw,3rem)}}
+.admin-scroll,.media-scroll{padding:14px}.hero h1{font-size:clamp(2.1rem,9vw,3rem)}
+.owner-inline{flex-wrap:wrap}.owner-inline .mini-btn{width:100%}
+.owner-user-meta{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 #ambient,.bg i{display:none}}
@@ -753,6 +807,10 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         </div>
       </div>
       <div class="profile-footer-actions">
+        <button class="btn btn-owner" type="button" id="owner-panel-btn" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-2 10H5L3 8z"/><path d="M5 20h14"/></svg>
+          Главная Админка (Владелец)
+        </button>
         <button class="btn btn-media" type="button" id="media-panel-btn" hidden>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l14-6v14L3 13v-2z"/><path d="M17 8a4 4 0 010 8"/><path d="M7 13v6h4v-6"/></svg>
           Медиа-панель
@@ -835,15 +893,16 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 
 <div class="modal-backdrop" id="admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-title" aria-hidden="true">
-  <div class="admin-modal">
+  <div class="admin-modal" id="admin-modal">
     <div class="admin-topbar">
       <div class="admin-topbar-left" id="admin-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <svg id="admin-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
         <span>Админ-панель</span><span class="admin-who" id="admin-who"></span>
       </div>
       <div class="admin-topbar-right"><button class="profile-close" id="admin-close" type="button" aria-label="Закрыть админ-панель">✕</button></div>
     </div>
     <div class="admin-tabs" role="tablist" aria-label="Разделы админ-панели">
+      <button class="admin-tab" type="button" data-admin-tab="owner" role="tab" aria-selected="false" id="owner-tab-btn" hidden>👑 Владелец</button>
       <button class="admin-tab is-active" type="button" data-admin-tab="overview" role="tab" aria-selected="true">Обзор</button>
       <button class="admin-tab" type="button" data-admin-tab="users" role="tab" aria-selected="false">Пользователи</button>
       <button class="admin-tab" type="button" data-admin-tab="catalog" role="tab" aria-selected="false">Каталог</button>
@@ -852,6 +911,43 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
       <button class="admin-tab" type="button" data-admin-tab="log" role="tab" aria-selected="false">Журнал</button>
     </div>
     <div class="admin-scroll">
+      <section class="admin-pane" id="admin-pane-owner" role="tabpanel">
+        <div class="owner-hero">
+          <span class="owner-crown" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-2 10H5L3 8z"/><path d="M5 20h14"/></svg></span>
+          <div class="owner-hero-body">
+            <h4>Главная админка · <span id="owner-nick-label">Владелец</span></h4>
+            <p>Полный контроль над аккаунтами: смена ников и паролей, роли, блокировки и удаление. Владелец защищён от снятия роли, бана, мута и удаления — и в интерфейсе, и триггерами в базе данных.</p>
+          </div>
+          <span class="owner-lock">🔒 Защищён</span>
+        </div>
+
+        <div class="owner-key">
+          <label for="owner-key">Ключ владельца</label>
+          <div class="owner-key-row">
+            <input class="form-input" id="owner-key" type="password" placeholder="Введите ключ владельца" autocomplete="off">
+            <button class="btn btn-owner btn-sm" type="button" id="owner-key-save" style="padding:11px 18px;font-size:.85rem">Проверить ключ</button>
+            <span class="owner-key-state" id="owner-key-state" data-s="idle">Не проверен</span>
+          </div>
+          <p class="admin-muted">Ключ подтверждает смену ников, паролей, ролей и удаление на сервере. Хранится только в этом браузере.</p>
+        </div>
+
+        <div class="admin-stats" id="owner-stats"></div>
+
+        <div class="admin-toolbar">
+          <input class="search-input" id="owner-search" type="search" placeholder="Поиск по нику или Minecraft-нику..." aria-label="Поиск пользователя">
+          <button class="mini-btn gold" type="button" id="owner-refresh">Обновить</button>
+          <span class="admin-count" id="owner-count"></span>
+        </div>
+        <div class="owner-list" id="owner-list"></div>
+
+        <div class="owner-guard">
+          <div><b>роль</b><span>Снять роль владельца нельзя: кнопка отсутствует, а триггер в базе отклоняет любую попытку.</span></div>
+          <div><b>бан / мут</b><span>Владелец не может быть заблокирован или замучен — ни админом, ни автомутом за ссылки.</span></div>
+          <div><b>удаление</b><span>Удаление аккаунта владельца запрещено на уровне базы данных.</span></div>
+          <div><b>ник</b><span>Ник Mellik закреплён за владельцем: другой пользователь не сможет его занять.</span></div>
+        </div>
+      </section>
+
       <section class="admin-pane is-active" id="admin-pane-overview" role="tabpanel">
         <div class="admin-stats" id="admin-stats"></div>
         <div class="admin-quick">
@@ -940,7 +1036,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
           <div class="admin-field"><label for="admin-set-minutes">Длительность мута (минут)</label><input class="form-input" id="admin-set-minutes" type="number" min="1" max="240" step="1" value="15"></div>
           <div class="admin-field"><label for="admin-set-slow">Слоу-режим (секунд между сообщениями, 0 = выкл)</label><input class="form-input" id="admin-set-slow" type="number" min="0" max="120" step="1" value="0"></div>
           <label class="admin-check"><input type="checkbox" id="admin-set-lock"><span>Полностью закрыть чат (писать могут только админы)</span></label>
-          <p class="admin-muted">Медиа-авторам в чате разрешены только ссылки funpay.com — это правило встроенное и не отключается.</p>
+          <p class="admin-muted">Медиа-авторам в чате разрешены только ссылки funpay.com. Владелец и админы не ограничены правилами чата.</p>
         </div>
         <div class="admin-block">
           <h4>Анонс на сайте</h4>
@@ -995,6 +1091,9 @@ try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPAB
 let remoteUsers=false, remoteChat=false, remoteSettings=false, remoteModlog=false, remoteCatalog=false;
 const SETUP_TEST_PREFIX = "sv-setup-check ";
 const MEDIA_MAX_PRICE = 30;
+const OWNER_NICK = "mellik";
+function isOwner(u){ return !!u && u.role === "owner"; }
+function isStaff(u){ return !!u && (u.role === "admin" || u.role === "owner"); }
 function isFunpayUrl(u){ return /^https?:\/\/([\w-]+\.)*funpay\.com(\/|$)/i.test(String(u||"").trim()); }
 function extractUrls(t){ return String(t||"").match(/(https?:\/\/[^\s]+|www\.[^\s]+)/gi) || []; }
 function abortAfter(ms){ const c=new AbortController(); const t=setTimeout(()=>c.abort(), ms); return { signal:c.signal, clear:()=>clearTimeout(t) }; }
@@ -1012,19 +1111,20 @@ themeToggleBtn.addEventListener("click",()=>{const c=document.documentElement.ge
 /* ============ DOM ============ */
 const $=id=>document.getElementById(id);
 const modalBackdrop=$("modal-backdrop"),modalImg=$("modal-img"),modalTitle=$("modal-title"),modalTags=$("modal-tags"),modalDesc=$("modal-desc"),modalNote=$("modal-note"),modalDownload=$("modal-download"),modalFav=$("modal-fav");
-const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop");
+const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop"),adminModal=$("admin-modal");
 const authForm=$("auth-form"),authNick=$("auth-nick"),authEmail=$("auth-email"),authPass=$("auth-pass"),authError=$("auth-error"),authSubmit=$("auth-submit"),authHint=$("auth-hint"),authTitle=$("auth-title"),fieldEmail=$("field-email"),authTabs=document.querySelectorAll(".auth-tab"),authClose=$("auth-close");
 const chatScroll=$("chat-scroll"),chatMessagesEl=$("chat-messages"),chatInput=$("chat-input"),chatSendBtn=$("chat-send"),chatMuteNote=$("chat-mute-note"),chatBadge=$("chat-badge"),chatCount=$("chat-count"),chatStatusEl=$("chat-status"),chatStatusText=$("chat-status-text"),chatNewPill=$("chat-new-pill"),chatHint=$("chat-hint"),toastEl=$("toast");
 const accountBtn=$("account-btn"),accountAvatar=$("account-avatar"),accountName=$("account-name");
-const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn"),mediaPanelBtn=$("media-panel-btn");
+const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn"),mediaPanelBtn=$("media-panel-btn"),ownerPanelBtn=$("owner-panel-btn");
 const statsNick=$("stats-nick"),statsVisits=$("stats-visits"),statsTotal=$("stats-total"),statsSession=$("stats-session"),statsStatus=$("stats-status"),statsDot=$("stats-dot"),mcNick=$("mc-nick"),mcSave=$("mc-save");
 const chatOpenBtn=$("chat-open-btn"),chatClose=$("chat-close");
-const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin-mode-note"),adminUsersTable=$("admin-users-table"),adminUsersCount=$("admin-users-count"),adminUsersUpdated=$("admin-users-updated"),adminUserSearch=$("admin-user-search"),adminLogEl=$("admin-log"),adminClose=$("admin-close");
+const adminWho=$("admin-who"),adminStats=$("admin-stats"),adminModeNote=$("admin-mode-note"),adminUsersTable=$("admin-users-table"),adminUsersCount=$("admin-users-count"),adminUsersUpdated=$("admin-users-updated"),adminUserSearch=$("admin-user-search"),adminLogEl=$("admin-log"),adminClose=$("admin-close"),adminTopIcon=$("admin-top-icon");
 const mediaWho=$("media-who"),mediaOwn=$("media-own"),mediaOwnInfo=$("media-own-info"),mediaDeleteOwn=$("media-delete-own"),mediaFormTitle=$("media-form-title"),medError=$("med-error");
 const announceBar=$("announce-bar"),announceText=$("announce-text");
+const ownerTabBtn=$("owner-tab-btn"),ownerNickLabel=$("owner-nick-label"),ownerKeyInput=$("owner-key"),ownerKeySave=$("owner-key-save"),ownerKeyState=$("owner-key-state"),ownerStats=$("owner-stats"),ownerSearch=$("owner-search"),ownerList=$("owner-list"),ownerCount=$("owner-count"),ownerRefresh=$("owner-refresh");
 
 /* ============ УТИЛИТЫ ============ */
-const FAV_KEY="sharkvisuals_favorites_v1",USERS_KEY="sharkvisuals_users_v1",SESSION_KEY="sharkvisuals_session_v1",MODLOG_KEY="sharkvisuals_modlog_v1",SETTINGS_KEY="sharkvisuals_settings_v1",CHAT_LOCAL_KEY="sharkvisuals_chat_v1",MIGRATED_KEY="sharkvisuals_migrated_v1",CATALOG_KEY="sharkvisuals_catalog_local_v2",SEED_KEY="sharkvisuals_seeded_v2";
+const FAV_KEY="sharkvisuals_favorites_v1",USERS_KEY="sharkvisuals_users_v1",SESSION_KEY="sharkvisuals_session_v1",MODLOG_KEY="sharkvisuals_modlog_v1",SETTINGS_KEY="sharkvisuals_settings_v1",CHAT_LOCAL_KEY="sharkvisuals_chat_v1",MIGRATED_KEY="sharkvisuals_migrated_v1",CATALOG_KEY="sharkvisuals_catalog_local_v2",SEED_KEY="sharkvisuals_seeded_v2",OWNER_KEY_STORE="sharkvisuals_owner_key_v1";
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function safeRemove(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -1036,8 +1136,19 @@ function fmtDuration(sec){sec=Math.max(0,Math.floor(sec));const h=String(Math.fl
 function plural(n,f){const a=n%10,b=n%100;if(a===1&&b!==11)return f[0];if(a>=2&&a<=4&&(b<10||b>=20))return f[1];return f[2]}
 function fmtPrice(p){p=Number(p)||0;return p>0?p.toLocaleString("ru-RU")+" ₽":"Бесплатно"}
 let toastTimer=null;
-function showToast(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("is-visible"),2800)}
-async function hashPass(nick,pass){const data=new TextEncoder().encode("sv1:"+String(nick).toLowerCase()+":"+pass);try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",data);return"s:"+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}}catch(e){}let h=0x811c9dc5;for(const b of data){h^=b;h=Math.imul(h,0x01000193)>>>0}return"f:"+h.toString(16)}
+function showToast(msg){if(!toastEl)return;toastEl.textContent=msg;toastEl.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("is-visible"),3000)}
+async function sha256Hex(str){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}}catch(e){}return null}
+function fnvHex(str){const d=new TextEncoder().encode(str);let h=0x811c9dc5;for(const b of d){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
+async function hashPass(pass){const hex=await sha256Hex("sv2:"+pass);return hex?"s2:"+hex:"g2:"+fnvHex("sv2:"+pass)}
+async function legacyHash(salt,pass){const hex=await sha256Hex("sv1:"+salt+":"+pass);return hex?"s:"+hex:"f:"+fnvHex("sv1:"+salt+":"+pass)}
+async function checkPass(u,pass){
+  const st=u.passHash||"";
+  if(st.startsWith("s2:")||st.startsWith("g2:"))return st===await hashPass(pass);
+  if(st.startsWith("s:")||st.startsWith("f:"))return st===await legacyHash(u.passSalt||u.nick.toLowerCase(),pass);
+  if(u.pass)return u.pass===pass;
+  return false;
+}
+function isLegacyHash(u){const st=u.passHash||"";return !!st&&!st.startsWith("s2:")&&!st.startsWith("g2:")}
 function downloadJson(filename,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
 /* ============ КАТАЛОГ ============ */
@@ -1106,22 +1217,29 @@ function updateChatHint(){if(!chatHint)return;const parts=[];if(settings.autoMut
 function updateAnnouncement(){const t=(settings.announcement||"").trim();announceText.textContent=t;announceBar.hidden=!t}
 let modlog=[];
 function loadModlogLocal(){try{const raw=JSON.parse(safeGet(MODLOG_KEY)||"[]");if(Array.isArray(raw))modlog=raw}catch(e){modlog=[]}}
-async function addModlog(text){const entry={time:new Date().toISOString(),actor:account?account.nick:"system",text};modlog.unshift(entry);if(modlog.length>100)modlog.length=100;safeSet(MODLOG_KEY,JSON.stringify(modlog));if(sb&&remoteModlog){try{await sb.from("sv_modlog").insert({actor:entry.actor,text})}catch(e){}}renderAdminLog()}
-async function refreshModlog(){if(sb){const t=abortAfter(8000);try{const{data,error}=await sb.from("sv_modlog").select("*").order("created_at",{ascending:false}).limit(100).abortSignal(t.signal);if(!error&&data){remoteModlog=true;modlog=data.map(r=>({time:r.created_at,actor:r.actor||"system",text:r.text}));safeSet(MODLOG_KEY,JSON.stringify(modlog))}else remoteModlog=false}catch(e){remoteModlog=false}t.clear()}renderAdminLog()}
+async function addModlog(text){const entry={time:new Date().toISOString(),actor:account?account.nick:"system",text};modlog.unshift(entry);if(modlog.length>120)modlog.length=120;safeSet(MODLOG_KEY,JSON.stringify(modlog));if(sb&&remoteModlog){try{await sb.from("sv_modlog").insert({actor:entry.actor,text})}catch(e){}}renderAdminLog()}
+async function refreshModlog(){if(sb){const t=abortAfter(8000);try{const{data,error}=await sb.from("sv_modlog").select("*").order("created_at",{ascending:false}).limit(120).abortSignal(t.signal);if(!error&&data){remoteModlog=true;modlog=data.map(r=>({time:r.created_at,actor:r.actor||"system",text:r.text}));safeSet(MODLOG_KEY,JSON.stringify(modlog))}else remoteModlog=false}catch(e){remoteModlog=false}t.clear()}renderAdminLog()}
 
 /* ============ ПОЛЬЗОВАТЕЛИ ============ */
 let users=[],account=null,session=null;
 let rolesMap=new Map();
-function ensureUserDefaults(u){if(!u)return;if(!u.id)u.id=uid();if(!u.nick)u.nick="Player";if(!u.role)u.role="player";if(!u.createdAt)u.createdAt=new Date().toISOString();if(typeof u.visits!=="number")u.visits=0;if(typeof u.totalSeconds!=="number")u.totalSeconds=0;if(typeof u.mcNick!=="string")u.mcNick="";if(typeof u.mutedUntil!=="number")u.mutedUntil=0;if(typeof u.bannedUntil!=="number")u.bannedUntil=0;if(typeof u.premium!=="boolean")u.premium=false;if(typeof u.bannerTheme!=="number")u.bannerTheme=0;if(typeof u.passHash!=="string")u.passHash="";if(typeof u.pass!=="string")u.pass="";if(typeof u.email!=="string")u.email=""}
-function rowToUser(r){return{id:r.id,nick:r.nick,email:r.email||"",passHash:r.pass_hash||"",role:r.role||"player",createdAt:r.created_at,visits:r.visits||0,totalSeconds:r.total_seconds||0,mcNick:r.mc_nick||"",mutedUntil:Number(r.muted_until)||0,bannedUntil:Number(r.banned_until)||0,premium:!!r.premium,bannerTheme:r.banner_theme||0}}
-function userToRow(u){return{nick:u.nick,nick_lower:u.nick.toLowerCase(),email:u.email||"",pass_hash:u.passHash||"",role:u.role||"player",created_at:u.createdAt,visits:u.visits||0,total_seconds:u.totalSeconds||0,mc_nick:u.mcNick||"",muted_until:u.mutedUntil||0,banned_until:u.bannedUntil||0,premium:!!u.premium,banner_theme:u.bannerTheme||0}}
-function loadUsersLocal(){try{const raw=JSON.parse(safeGet(USERS_KEY)||"[]");if(Array.isArray(raw))users=raw}catch(e){users=[]}users.forEach(ensureUserDefaults);if(users.length&&!users.some(u=>u.role==="admin"))users[0].role="admin"}
+function ensureUserDefaults(u){if(!u)return;if(!u.id)u.id=uid();if(!u.nick)u.nick="Player";if(!u.role)u.role="player";if(!u.createdAt)u.createdAt=new Date().toISOString();if(typeof u.visits!=="number")u.visits=0;if(typeof u.totalSeconds!=="number")u.totalSeconds=0;if(typeof u.mcNick!=="string")u.mcNick="";if(typeof u.mutedUntil!=="number")u.mutedUntil=0;if(typeof u.bannedUntil!=="number")u.bannedUntil=0;if(typeof u.premium!=="boolean")u.premium=false;if(typeof u.bannerTheme!=="number")u.bannerTheme=0;if(typeof u.passHash!=="string")u.passHash="";if(typeof u.passSalt!=="string")u.passSalt="";if(typeof u.pass!=="string")u.pass="";if(typeof u.email!=="string")u.email=""}
+function rowToUser(r){return{id:r.id,nick:r.nick,email:r.email||"",passHash:r.pass_hash||"",passSalt:r.pass_salt||"",role:r.role||"player",createdAt:r.created_at,visits:r.visits||0,totalSeconds:r.total_seconds||0,mcNick:r.mc_nick||"",mutedUntil:Number(r.muted_until)||0,bannedUntil:Number(r.banned_until)||0,premium:!!r.premium,bannerTheme:r.banner_theme||0}}
+function userToRow(u){return{nick:u.nick,nick_lower:u.nick.toLowerCase(),email:u.email||"",pass_hash:u.passHash||"",pass_salt:u.passSalt||"",role:u.role||"player",created_at:u.createdAt,visits:u.visits||0,total_seconds:u.totalSeconds||0,mc_nick:u.mcNick||"",muted_until:u.mutedUntil||0,banned_until:u.bannedUntil||0,premium:!!u.premium,banner_theme:u.bannerTheme||0}}
+function enforceLocalOwner(){
+  const mel=users.find(u=>u.nick.toLowerCase()===OWNER_NICK);
+  const own=users.find(u=>u.role==="owner");
+  if(mel&&(!own||own.id===mel.id)){users.forEach(u=>{if(u.role==="owner"&&u.id!==mel.id)u.role="admin"});mel.role="owner"}
+  else if(own){users.forEach(u=>{if(u.role==="owner"&&u.id!==own.id)u.role="admin"})}
+}
+function loadUsersLocal(){try{const raw=JSON.parse(safeGet(USERS_KEY)||"[]");if(Array.isArray(raw))users=raw}catch(e){users=[]}users.forEach(ensureUserDefaults);enforceLocalOwner();if(users.length&&!users.some(isStaff))users[0].role="admin"}
 function saveUsersLocal(){safeSet(USERS_KEY,JSON.stringify(users))}
 function upsertLocalUser(u){const i=users.findIndex(x=>x.id===u.id||x.nick.toLowerCase()===u.nick.toLowerCase());if(i>=0)users[i]=u;else users.push(u);saveUsersLocal()}
 function loadSessionLocal(){try{const raw=JSON.parse(safeGet(SESSION_KEY)||"null");if(raw&&raw.nick){session=raw;account=users.find(u=>u.nick.toLowerCase()===raw.nick.toLowerCase())||null;if(account)ensureUserDefaults(account)}}catch(e){session=null;account=null}}
 function saveSession(){if(account){session={nick:account.nick,id:account.id};safeSet(SESSION_KEY,JSON.stringify(session))}else{session=null;safeRemove(SESSION_KEY)}}
-function isBanned(u){return u&&u.bannedUntil&&u.bannedUntil>Date.now()}
-function roleLabel(r){return r==="admin"?"Админ":r==="media"?"Медиа":"Игрок"}
+function isBanned(u){return !!u&&u.role!=="owner"&&u.bannedUntil&&u.bannedUntil>Date.now()}
+function roleLabel(r){return r==="owner"?"Владелец":r==="admin"?"Админ":r==="media"?"Медиа":"Игрок"}
+function rolePill(r){const cls=r==="owner"?"role-owner":r==="admin"?"role-admin":r==="media"?"role-media":"";return `<span class="role-pill ${cls}">${roleLabel(r)}</span>`}
 function seedRolesFromUsers(){users.forEach(u=>rolesMap.set(u.nick.toLowerCase(),u.role))}
 async function refreshRoles(){if(!sb||!remoteUsers)return;try{const{data,error}=await sb.from("sv_users").select("nick,role");if(!error&&data){rolesMap=new Map(data.map(r=>[r.nick.toLowerCase(),r.role]));if(account)rolesMap.set(account.nick.toLowerCase(),account.role);if(isChatOpen())renderChat(false)}}catch(e){}}
 async function loadSelf(){
@@ -1137,16 +1255,15 @@ async function loadSelf(){
       if(error){remoteUsers=false}
       else{
         remoteUsers=true;
-        if(!data){
-          if(safeGet(MIGRATED_KEY)){forceLogoutDeleted()}
-        }else{
+        if(!data){ if(safeGet(MIGRATED_KEY))forceLogoutDeleted() }
+        else{
           const fresh=rowToUser(data);
           fresh.totalSeconds=Math.max(fresh.totalSeconds,account.totalSeconds||0);
           fresh.visits=Math.max(fresh.visits,account.visits||0);
           account=fresh;saveSession();upsertLocalUser(fresh);
           rolesMap.set(fresh.nick.toLowerCase(),fresh.role);
           updateAccountUI();
-          if(isBanned(account)){forceLogoutBanned()}else renderProfile();
+          if(isBanned(account))forceLogoutBanned();else renderProfile();
         }
       }
     }catch(e){remoteUsers=false}
@@ -1164,13 +1281,15 @@ async function migrateLocalUsers(){
   if(!local.length)return;
   await Promise.all(local.map(async u=>{
     ensureUserDefaults(u);
-    const ph=u.passHash||await hashPass(u.nick,u.pass||"");
-    try{await sb.from("sv_users").upsert(userToRow(Object.assign({},u,{passHash:ph})),{onConflict:"nick_lower",ignoreDuplicates:true})}catch(e){}
+    let ph=u.passHash, salt=u.passSalt||"";
+    if(!ph&&u.pass){ph=await hashPass(u.pass);salt=""}
+    else if(ph&&!ph.startsWith("s2:")&&!ph.startsWith("g2:")&&!salt){salt=u.nick.toLowerCase()}
+    try{await sb.from("sv_users").upsert(userToRow(Object.assign({},u,{passHash:ph,passSalt:salt})),{onConflict:"nick_lower",ignoreDuplicates:true})}catch(e){}
   }));
   if(account)await loadSelf();
 }
 async function refreshUsers(){
-  if(!remoteUsers||!sb){renderAdminOverview();renderAdminUsers();return}
+  if(!remoteUsers||!sb){renderAdminOverview();renderAdminUsers();renderOwnerPanel();return}
   commitSession();
   const lt=account?{id:account.id,total:account.totalSeconds,visits:account.visits}:null;
   const t=abortAfter(10000);
@@ -1178,19 +1297,19 @@ async function refreshUsers(){
     const{data,error}=await sb.from("sv_users").select("*").order("created_at",{ascending:true}).abortSignal(t.signal);
     if(error)throw error;
     users=(data||[]).map(rowToUser);
-    if(users.length&&!users.some(u=>u.role==="admin")){users[0].role="admin";try{await sb.from("sv_users").update({role:"admin"}).eq("id",users[0].id)}catch(e){}}
+    if(users.length&&!users.some(isStaff)){users[0].role="admin";try{await sb.from("sv_users").update({role:"admin"}).eq("id",users[0].id)}catch(e){}}
     if(lt){const f=users.find(u=>u.id===lt.id);if(f){f.totalSeconds=Math.max(f.totalSeconds,lt.total);f.visits=Math.max(f.visits,lt.visits);account=f;saveSession()}else if(account){forceLogoutDeleted()}}
     seedRolesFromUsers();saveUsersLocal();
   }catch(e){console.warn("refreshUsers:",e)}
   t.clear();
-  renderAdminOverview();renderAdminUsers();updateAccountUI();if(account)renderProfile();
+  renderAdminOverview();renderAdminUsers();renderOwnerPanel();updateAccountUI();if(account)renderProfile();
   if(adminUsersUpdated)adminUsersUpdated.textContent="обновлено "+fmtTime(new Date().toISOString());
 }
-async function updateUserRemote(u,fields){if(remoteUsers&&u&&u.id){try{await sb.from("sv_users").update(fields).eq("id",u.id)}catch(e){console.warn("updateUser:",e)}}saveUsersLocal()}
+async function updateUserRemote(u,fields){if(remoteUsers&&u&&u.id){try{const{error}=await sb.from("sv_users").update(fields).eq("id",u.id);if(error)throw error}catch(e){console.warn("updateUser:",e);showToast("Сервер: "+(e.message||"действие отклонено"));return false}}saveUsersLocal();return true}
 function ensureFirstAdmin(u){
-  if(!sb||!remoteUsers)return;
+  if(!sb||!remoteUsers||isOwner(u))return;
   (async()=>{try{
-    const{count,error}=await sb.from("sv_users").select("id",{count:"exact",head:true}).eq("role","admin");
+    const{count,error}=await sb.from("sv_users").select("id",{count:"exact",head:true}).in("role",["admin","owner"]);
     if(!error&&count===0){
       const{error:e2}=await sb.from("sv_users").update({role:"admin"}).eq("id",u.id);
       if(!e2){u.role="admin";upsertLocalUser(u);rolesMap.set(u.nick.toLowerCase(),"admin");if(account&&account.id===u.id){account.role="admin";renderProfile();showToast("Вы первый пользователь — выданы права админа")}}
@@ -1264,6 +1383,14 @@ function openAuth(){authForm.reset();authError.textContent="";setAuthMode("regis
 authTabs.forEach(t=>t.addEventListener("click",()=>setAuthMode(t.dataset.authTab)));
 authClose.addEventListener("click",()=>closeBackdrop(authBackdrop));
 function finishLogin(u,g){account=u;saveSession();upsertLocalUser(u);rolesMap.set(u.nick.toLowerCase(),u.role);closeBackdrop(authBackdrop);showToast(g+u.nick+"!");updateAccountUI();beginSession();renderProfile();refreshRoles()}
+async function upgradeHashIfNeeded(u,pass){
+  if(!u.passHash||isLegacyHash(u)||u.pass){
+    const ph=await hashPass(pass);
+    u.passHash=ph;u.passSalt="";u.pass="";
+    upsertLocalUser(u);
+    if(remoteUsers&&u.id){try{await sb.from("sv_users").update({pass_hash:ph,pass_salt:""}).eq("id",u.id)}catch(e){}}
+  }
+}
 authForm.addEventListener("submit",async e=>{e.preventDefault();if(authBusy)return;authError.textContent="";const nick=authNick.value.trim(),email=authEmail.value.trim(),pass=authPass.value;
   if(nick.length<2){authError.textContent="Ник слишком короткий (мин. 2 символа)";return}
   if(!/^[A-Za-zА-Яа-яЁё0-9_\- ]+$/.test(nick)){authError.textContent="Ник: только буквы, цифры, _ и -";return}
@@ -1273,47 +1400,49 @@ authForm.addEventListener("submit",async e=>{e.preventDefault();if(authBusy)retu
   try{
     if(remoteUsers){const nl=nick.toLowerCase();
       if(authMode==="register"){
-        const ph=await hashPass(nick,pass);
-        const nu={nick,email,passHash:ph,role:"player",createdAt:new Date().toISOString(),visits:0,totalSeconds:0,mcNick:"",mutedUntil:0,bannedUntil:0,premium:false,bannerTheme:0};
+        const ph=await hashPass(pass);
+        const nu={nick,email,passHash:ph,passSalt:"",role:"player",createdAt:new Date().toISOString(),visits:0,totalSeconds:0,mcNick:"",mutedUntil:0,bannedUntil:0,premium:false,bannerTheme:0};
         const t=abortAfter(12000);let data,error;
         try{({data,error}=await sb.from("sv_users").insert(userToRow(nu)).select().single().abortSignal(t.signal))}finally{t.clear()}
         if(error){
           if(error.code==="23505"||/duplicate/i.test(error.message||""))authError.textContent="Ник уже занят";
-          else authError.textContent=isAbortErr(error)?"Сервер не отвечает — попробуйте ещё раз":"Ошибка: "+(error.message||"неизвестно");
+          else authError.textContent=isAbortErr(error)?"Сервер не отвечает — попробуйте ещё раз":(error.message||"Ошибка");
           return;
         }
         const u=rowToUser(data);finishLogin(u,"Аккаунт создан! Добро пожаловать, ");ensureFirstAdmin(u);
+        if(isOwner(u))showToast("Владелец проекта вошёл в систему");
       }else{
         const t=abortAfter(12000);let data,error;
         try{({data,error}=await sb.from("sv_users").select("*").eq("nick_lower",nl).maybeSingle().abortSignal(t.signal))}finally{t.clear()}
-        if(error){authError.textContent=isAbortErr(error)?"Сервер не отвечает — попробуйте ещё раз":"Ошибка: "+(error.message||"неизвестно");return}
+        if(error){authError.textContent=isAbortErr(error)?"Сервер не отвечает — попробуйте ещё раз":(error.message||"Ошибка");return}
         if(!data){authError.textContent="Пользователь не найден";return}
         const u=rowToUser(data);
         if(isBanned(u)){authError.textContent="Аккаунт заблокирован "+(u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil));return}
-        if(u.passHash!==(await hashPass(u.nick,pass))){authError.textContent="Неверный пароль";return}
+        if(!(await checkPass(u,pass))){authError.textContent="Неверный пароль";return}
+        await upgradeHashIfNeeded(u,pass);
         finishLogin(u,"Добро пожаловать, ");
       }
     }else{
       if(authMode==="register"){
         if(users.some(u=>u.nick.toLowerCase()===nick.toLowerCase())){authError.textContent="Ник уже занят";return}
-        const ph=await hashPass(nick,pass);
-        const nu={id:uid(),nick,email,passHash:ph,role:users.length===0?"admin":"player",createdAt:new Date().toISOString(),visits:0,totalSeconds:0,mcNick:"",mutedUntil:0,bannedUntil:0,premium:false,bannerTheme:0};
+        const ph=await hashPass(pass);
+        const hasOwner=users.some(isOwner);
+        const role=(nick.toLowerCase()===OWNER_NICK&&!hasOwner)?"owner":(users.length===0?"admin":"player");
+        const nu={id:uid(),nick,email,passHash:ph,passSalt:"",role,createdAt:new Date().toISOString(),visits:0,totalSeconds:0,mcNick:"",mutedUntil:0,bannedUntil:0,premium:false,bannerTheme:0};
         finishLogin(nu,"Аккаунт создан! Добро пожаловать, ");
       }else{
         const u=users.find(x=>x.nick.toLowerCase()===nick.toLowerCase());
         if(!u){authError.textContent="Пользователь не найден";return}
         if(isBanned(u)){authError.textContent="Аккаунт заблокирован";return}
-        let ok=false;
-        if(u.passHash){ok=u.passHash===await hashPass(u.nick,pass)}
-        else if(u.pass){ok=u.pass===pass;if(ok){u.passHash=await hashPass(u.nick,pass);u.pass="";saveUsersLocal()}}
-        if(!ok){authError.textContent="Неверный пароль";return}
+        if(!(await checkPass(u,pass))){authError.textContent="Неверный пароль";return}
+        await upgradeHashIfNeeded(u,pass);
         finishLogin(u,"Добро пожаловать, ");
       }
     }
   }catch(err){authError.textContent=netErrMsg(err)}
   finally{authBusy=false;authSubmit.disabled=false;authSubmit.classList.remove("is-loading");authSubmit.textContent=prev}
 });
-function updateAccountUI(){if(account){accountName.textContent=account.nick;accountAvatar.textContent=account.nick.slice(0,1).toUpperCase()}else{accountName.textContent="Войти";accountAvatar.textContent="?"}}
+function updateAccountUI(){if(account){accountName.textContent=account.nick;accountAvatar.textContent=account.nick.slice(0,1).toUpperCase();accountBtn.classList.toggle("is-owner",isOwner(account))}else{accountName.textContent="Войти";accountAvatar.textContent="?";accountBtn.classList.remove("is-owner")}}
 accountBtn.addEventListener("click",()=>{if(account)openProfile();else openAuth()});
 
 /* ============ СТАТИСТИКА ============ */
@@ -1328,7 +1457,20 @@ window.addEventListener("beforeunload",()=>{if(!account)return;commitSession();s
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")pushStats()});
 
 /* ============ ПРОФИЛЬ ============ */
-function renderProfile(){if(!account)return;profileAvatar.textContent=account.nick.slice(0,1).toUpperCase();profileNick.textContent=account.nick;profileRole.textContent=roleLabel(account.role);profileRole.classList.toggle("role-admin",account.role==="admin");profileRole.classList.toggle("role-media",account.role==="media");profileDate.textContent=new Date(account.createdAt).toLocaleDateString("ru-RU");profileSub.textContent=account.role==="admin"?"Администратор":(account.premium?"Premium ★":"Бесплатный доступ");statsNick.textContent=account.mcNick||account.nick;statsVisits.textContent=account.visits||0;mcNick.value=account.mcNick||"";applyBannerTheme(account.bannerTheme||0);adminPanelBtn.hidden=account.role!=="admin";mediaPanelBtn.hidden=account.role!=="media";updateStats()}
+function renderProfile(){if(!account)return;
+  profileAvatar.textContent=account.nick.slice(0,1).toUpperCase();
+  profileAvatar.classList.toggle("is-owner",isOwner(account));
+  profileNick.textContent=account.nick;
+  profileRole.textContent=roleLabel(account.role);
+  profileRole.className="role-pill "+(account.role==="owner"?"role-owner":account.role==="admin"?"role-admin":account.role==="media"?"role-media":"");
+  profileDate.textContent=new Date(account.createdAt).toLocaleDateString("ru-RU");
+  profileSub.textContent=isOwner(account)?"Владелец проекта":account.role==="admin"?"Администратор":(account.premium?"Premium ★":"Бесплатный доступ");
+  statsNick.textContent=account.mcNick||account.nick;statsVisits.textContent=account.visits||0;mcNick.value=account.mcNick||"";
+  applyBannerTheme(account.bannerTheme||0);
+  ownerPanelBtn.hidden=!isOwner(account);
+  adminPanelBtn.hidden=isOwner(account)||account.role!=="admin";
+  mediaPanelBtn.hidden=account.role!=="media";
+  updateStats()}
 function openProfile(){if(!account){openAuth();return}renderProfile();openBackdrop(profileBackdrop)}
 $("profile-close").addEventListener("click",()=>closeBackdrop(profileBackdrop));
 $("profile-theme-btn").addEventListener("click",()=>{if(!account)return;account.bannerTheme=((account.bannerTheme||0)+1)%3;applyBannerTheme(account.bannerTheme);updateUserRemote(account,{banner_theme:account.bannerTheme});showToast("Оформление изменено")});
@@ -1399,7 +1541,7 @@ function loadLocalChat(){try{const raw=JSON.parse(safeGet(CHAT_LOCAL_KEY)||"[]")
 function saveLocalChat(){safeSet(CHAT_LOCAL_KEY,JSON.stringify(chatMessages.slice(-200)))}
 function isSetupTest(m){return m&&m.isSystem&&typeof m.text==="string"&&m.text.indexOf(SETUP_TEST_PREFIX)===0}
 function normalizeRow(m){return{id:String(m.id),nick:m.nick||"Аноним",text:m.text||"",isAdmin:!!m.is_admin,isSystem:!!m.is_system,createdAt:m.created_at||new Date().toISOString()}}
-function setChatStatus(s,l){if(!chatStatusEl)return;chatStatusEl.dataset.state=s;chatStatusText.textContent=l;chatStatusEl.title=s==="local"?"Нет связи с сервером — нажмите для подсказки":"Состояние подключения к чату"}
+function setChatStatus(s,l){if(!chatStatusEl)return;chatStatusEl.dataset.state=s;chatStatusText.textContent=l;chatStatusEl.title=s==="local"?"Нет связи с сервером — нажмите для переподключения":"Состояние подключения к чату"}
 function isChatOpen(){return chatBackdrop.classList.contains("is-open")}
 function nearBottom(){return chatScroll.scrollHeight-chatScroll.scrollTop-chatScroll.clientHeight<90}
 function scrollChatToBottom(){chatScroll.scrollTop=chatScroll.scrollHeight}
@@ -1425,22 +1567,29 @@ async function connectChat(){
 function initChat(){if(chatInitialized)return;chatInitialized=true;loadLocalChat();renderChat(true);setChatStatus("local","Локально");connectChat()}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(remoteChat)pollChat();autoReconnect()}});
 function renderMessageHTML(m){const self=account&&m.nick&&m.nick.toLowerCase()===account.nick.toLowerCase()&&!m.isSystem;const cls=["chat-msg"];if(self)cls.push("is-self");if(m.isAdmin)cls.push("is-admin");if(m.isSystem)cls.push("is-system");if(m.pending&&!m.failed)cls.push("is-pending");if(m.failed)cls.push("is-failed");
-  const aRole=m.isAdmin?"admin":authorRole(m);
-  if(aRole==="media"&&!m.isSystem)cls.push("is-media-msg");
-  const canDel=account&&account.role==="admin"&&!m.pending;
+  const aRole=authorRole(m);
+  if(aRole==="owner"&&!m.isSystem)cls.push("is-owner-msg");
+  else if(aRole==="media"&&!m.isSystem)cls.push("is-media-msg");
+  const canDel=account&&isStaff(account)&&!m.pending&&aRole!=="owner";
   const del=canDel?`<button class="msg-del" data-delmsg="${m.id}" title="Удалить сообщение у всех">✕</button>`:"";
   if(m.isSystem){return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-text"><span class="chat-msg-time">${fmtTime(m.createdAt)}</span>${escapeHtml(m.text)}</div></div>`}
   let st="";if(m.pending&&!m.failed)st=`<div class="chat-msg-state">Отправляется…</div>`;if(m.failed)st=`<div class="chat-msg-state">Не отправлено <button class="chat-retry" type="button" data-retry="${m.id}">Повторить</button></div>`;
-  const pill=m.isAdmin?'<span class="chat-role">Админ</span>':(aRole==="media"?'<span class="chat-role is-media">Медиа</span>':"");
+  const pill=aRole==="owner"?'<span class="chat-role is-owner">Владелец</span>':aRole==="media"?'<span class="chat-role is-media">Медиа</span>':(m.isAdmin||aRole==="admin")?'<span class="chat-role">Админ</span>':"";
   return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-head"><b>${escapeHtml(m.nick)}</b>${pill}<span class="chat-msg-time">${fmtTime(m.createdAt)}</span></div><div class="chat-msg-text">${escapeHtml(m.text)}</div>${st}</div>`}
 function renderChat(forceBottom){if(!chatMessagesEl)return;const wasNear=nearBottom();if(!chatMessages.length){chatMessagesEl.innerHTML=`<div class="chat-empty">Пока нет сообщений. Будьте первым!</div>`;chatCount.textContent="";updateChatBadge();return}chatMessagesEl.innerHTML=chatMessages.map(renderMessageHTML).join("");chatCount.textContent=chatMessages.length+" "+plural(chatMessages.length,["сообщение","сообщения","сообщений"]);if(forceBottom||wasNear){scrollChatToBottom();newWhileUp=0;updateNewPill()}updateChatBadge()}
 function updateNewPill(){if(!chatNewPill)return;if(newWhileUp>0&&isChatOpen()){chatNewPill.hidden=false;chatNewPill.textContent=`↓ Новые сообщения (${newWhileUp})`}else chatNewPill.hidden=true}
 chatNewPill.addEventListener("click",()=>{newWhileUp=0;updateNewPill();scrollChatToBottom()});
 chatScroll.addEventListener("scroll",()=>{if(nearBottom()){newWhileUp=0;updateNewPill()}});
 function updateChatBadge(){if(chatUnread>0){chatBadge.textContent=chatUnread>99?"99+":String(chatUnread);chatBadge.hidden=false}else chatBadge.hidden=true}
-async function refreshSelfMute(){if(!account||!remoteUsers)return;try{const{data}=await sb.from("sv_users").select("muted_until,role,banned_until,premium").eq("id",account.id).maybeSingle();if(data){account.mutedUntil=Number(data.muted_until)||0;account.bannedUntil=Number(data.banned_until)||0;account.premium=!!data.premium;if(data.role&&data.role!==account.role){account.role=data.role;rolesMap.set(account.nick.toLowerCase(),data.role);renderProfile();showToast(data.role==="admin"?"Вам выдана роль админа":data.role==="media"?"Вам выдана роль медиа":"Роль изменена администратором")}if(isBanned(account)){forceLogoutBanned();return}updateMuteNote();renderProfile()}}catch(e){}}
+async function refreshSelfMute(){if(!account||!remoteUsers)return;try{const{data}=await sb.from("sv_users").select("nick,muted_until,role,banned_until,premium").eq("id",account.id).maybeSingle();if(data){
+  if(data.nick&&data.nick!==account.nick){account.nick=data.nick;saveSession();updateAccountUI()}
+  account.mutedUntil=Number(data.muted_until)||0;account.bannedUntil=Number(data.banned_until)||0;account.premium=!!data.premium;
+  if(data.role&&data.role!==account.role){account.role=data.role;rolesMap.set(account.nick.toLowerCase(),data.role);renderProfile();showToast(data.role==="owner"?"Вам переданы права владельца":data.role==="admin"?"Вам выдана роль админа":data.role==="media"?"Вам выдана роль медиа":"Роль изменена администратором")}
+  if(isBanned(account)){forceLogoutBanned();return}
+  updateMuteNote();renderProfile()}}catch(e){}}
 function updateMuteNote(){if(!chatMuteNote)return;clearTimeout(muteUITimer);
   if(!account){chatMuteNote.hidden=false;chatMuteNote.className="chat-mute-note is-info";chatMuteNote.textContent="Войдите, чтобы отправлять сообщения";chatInput.disabled=true;chatSendBtn.disabled=true;return}
+  if(isOwner(account)){chatMuteNote.hidden=true;chatInput.disabled=false;chatSendBtn.disabled=false;return}
   if(isBanned(account)){chatMuteNote.hidden=false;chatMuteNote.className="chat-mute-note is-danger";chatMuteNote.textContent="Вы заблокированы "+(account.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(account.bannedUntil));chatInput.disabled=true;chatSendBtn.disabled=true;return}
   if(settings.chatLocked&&account.role!=="admin"){chatMuteNote.hidden=false;chatMuteNote.className="chat-mute-note is-info";chatMuteNote.textContent="Чат закрыт администрацией";chatInput.disabled=true;chatSendBtn.disabled=true;return}
   if(account.mutedUntil&&account.mutedUntil>Date.now()){const min=Math.ceil((account.mutedUntil-Date.now())/60000);chatMuteNote.hidden=false;chatMuteNote.className="chat-mute-note is-danger";chatMuteNote.textContent=`Вы в муте ещё ${min} мин.`;chatInput.disabled=true;chatSendBtn.disabled=true;muteUITimer=setTimeout(()=>{updateMuteNote();refreshSelfMute()},account.mutedUntil-Date.now()+400);return}
@@ -1453,9 +1602,10 @@ document.querySelectorAll("[data-open-chat]").forEach(el=>el.addEventListener("c
 async function deliverMessage(m){if(remoteChat){try{const{data,error}=await sb.from("messages").insert({nick:m.nick,text:m.text,is_admin:m.isAdmin,is_system:false}).select().single();if(error)throw error;if(data)addServerMessage(normalizeRow(data));const i=chatMessages.findIndex(x=>x.id===m.id);if(i>=0&&chatMessages[i].pending){chatMessages.splice(i,1);renderChat(false)}}catch(e){m.failed=true;renderChat(false);showToast("Не отправлено: "+(e.message||"ошибка сети")+". Нажмите «Повторить».")}}else{const i=chatMessages.findIndex(x=>x.id===m.id);if(i>=0){chatMessages[i]={id:uid(),nick:m.nick,text:m.text,isAdmin:m.isAdmin,isSystem:false,createdAt:m.createdAt};saveLocalChat();renderChat(true)}}}
 async function sendChat(){const text=chatInput.value.trim();if(!text)return;if(!account){showToast("Войдите, чтобы отправлять сообщения");return}
   if(isBanned(account)){showToast("Вы заблокированы — писать нельзя");forceLogoutBanned();return}
-  if(settings.chatLocked&&account.role!=="admin"){showToast("Чат закрыт администрацией");return}
-  if(account.mutedUntil&&account.mutedUntil>Date.now()){showToast(`Вы в муте ещё ${Math.ceil((account.mutedUntil-Date.now())/60000)} мин.`);updateMuteNote();return}
-  if(settings.autoMute&&account.role!=="admin"){
+  const staff=isStaff(account);
+  if(settings.chatLocked&&!staff){showToast("Чат закрыт администрацией");return}
+  if(!staff&&account.mutedUntil&&account.mutedUntil>Date.now()){showToast(`Вы в муте ещё ${Math.ceil((account.mutedUntil-Date.now())/60000)} мин.`);updateMuteNote();return}
+  if(settings.autoMute&&!staff){
     const urls=extractUrls(text);
     if(urls.length){
       const bad=account.role==="media"?urls.some(u=>!isFunpayUrl(u)):true;
@@ -1469,9 +1619,9 @@ async function sendChat(){const text=chatInput.value.trim();if(!text)return;if(!
     }
   }
   const now=Date.now();
-  if(settings.slowMode>0&&account.role!=="admin"&&now-lastSentAt<settings.slowMode*1000){showToast(`Слоу-режим: подождите ${Math.ceil((settings.slowMode*1000-(now-lastSentAt))/1000)} с.`);return}
+  if(settings.slowMode>0&&!staff&&now-lastSentAt<settings.slowMode*1000){showToast(`Слоу-режим: подождите ${Math.ceil((settings.slowMode*1000-(now-lastSentAt))/1000)} с.`);return}
   chatInput.value="";lastSentAt=now;
-  const m={id:"p"+(++pendingSeq)+uid(),nick:account.nick,text,isAdmin:account.role==="admin",isSystem:false,createdAt:new Date().toISOString(),pending:true,failed:false};
+  const m={id:"p"+(++pendingSeq)+uid(),nick:account.nick,text,isAdmin:staff,isSystem:false,createdAt:new Date().toISOString(),pending:true,failed:false};
   chatMessages.push(m);if(chatMessages.length>200)chatMessages=chatMessages.slice(-200);renderChat(true);deliverMessage(m);
   if(remoteUsers)refreshSelfMute();
 }
@@ -1481,30 +1631,188 @@ chatMessagesEl.addEventListener("click",async e=>{
   const retry=e.target.closest("[data-retry]");
   if(retry){const m=chatMessages.find(x=>x.id===retry.dataset.retry);if(m&&m.failed){m.failed=false;renderChat(false);deliverMessage(m)}return}
   const del=e.target.closest("[data-delmsg]");
-  if(del&&account&&account.role==="admin"){const id=del.dataset.delmsg;
+  if(del&&account&&isStaff(account)){const id=del.dataset.delmsg;
     if(remoteChat){try{await sb.from("messages").delete().eq("id",id)}catch(err){showToast("Ошибка удаления");return}}
     chatMessages=chatMessages.filter(x=>x.id!==id);renderChat(false);addModlog(`Удалено сообщение #${id}`);showToast("Сообщение удалено у всех")}});
 
+/* ============ ВЛАДЕЛЕЦ: RPC + ПАНЕЛЬ ============ */
+let ownerRpcMode="unknown"; // unknown | rpc | direct
+function getOwnerKey(){return safeGet(OWNER_KEY_STORE)||""}
+function setOwnerKeyState(s,text){ownerKeyState.dataset.s=s;ownerKeyState.textContent=text}
+function rpcMissing(e){const m=(e&&e.message)||"";return e&&(e.code==="PGRST202"||/Could not find the function|does not exist|schema cache/i.test(m))}
+async function ownerRpc(action,target,value){
+  const t=abortAfter(12000);
+  try{
+    const{data,error}=await sb.rpc("sv_owner_action",{p_token:getOwnerKey(),p_action:action,p_target:target,p_value:value}).abortSignal(t.signal);
+    if(error)throw error;
+    ownerRpcMode="rpc";
+    return data;
+  }finally{t.clear()}
+}
+async function ownerAction(action,u,value){
+  if(!account||!isOwner(account))throw new Error("Только владелец");
+  if(isOwner(u)&&(action==="role"||action==="delete"))throw new Error("Владельца нельзя изменить или удалить");
+  if(remoteUsers&&sb){
+    try{
+      const res=await ownerRpc(action,u.id,value);
+      setOwnerKeyState("ok","Ключ принят");
+      return res||"Готово";
+    }catch(e){
+      if(rpcMissing(e)){ownerRpcMode="direct";setOwnerKeyState("direct","Прямой режим")}
+      else throw e;
+    }
+  }
+  // прямой / локальный режим
+  if(action==="nick"){
+    const nn=String(value).trim();
+    if(nn.length<2)throw new Error("Ник слишком короткий");
+    if(users.some(x=>x.id!==u.id&&x.nick.toLowerCase()===nn.toLowerCase()))throw new Error("Ник уже занят");
+    if(nn.toLowerCase()===OWNER_NICK&&!isOwner(u))throw new Error("Ник Mellik закреплён за владельцем");
+    const salt=(isLegacyHash(u)&&!u.passSalt)?u.nick.toLowerCase():u.passSalt;
+    u.nick=nn;u.passSalt=salt;
+    if(remoteUsers){const ok=await updateUserRemote(u,{nick:nn,nick_lower:nn.toLowerCase(),pass_salt:salt});if(!ok)throw new Error("Сервер отклонил смену ника")}
+    return "Ник изменён на "+nn;
+  }
+  if(action==="pass"){
+    if(String(value).length<4)throw new Error("Пароль слишком короткий");
+    const ph=await hashPass(value);
+    u.passHash=ph;u.passSalt="";u.pass="";
+    if(remoteUsers){const ok=await updateUserRemote(u,{pass_hash:ph,pass_salt:""});if(!ok)throw new Error("Сервер отклонил смену пароля")}
+    return "Пароль обновлён";
+  }
+  if(action==="role"){
+    if(!["player","media","admin"].includes(value))throw new Error("Недопустимая роль");
+    u.role=value;
+    if(remoteUsers){const ok=await updateUserRemote(u,{role:value});if(!ok)throw new Error("Сервер отклонил смену роли")}
+    return "Роль обновлена";
+  }
+  if(action==="delete"){
+    if(remoteUsers){try{const{error}=await sb.from("sv_users").delete().eq("id",u.id);if(error)throw error}catch(e){throw new Error(e.message||"Ошибка удаления")}}
+    users=users.filter(x=>x.id!==u.id);saveUsersLocal();
+    return "Пользователь удалён";
+  }
+  throw new Error("Неизвестное действие");
+}
+ownerKeySave.addEventListener("click",async()=>{
+  const key=ownerKeyInput.value.trim();
+  if(!key){setOwnerKeyState("bad","Ключ не задан");showToast("Введите ключ владельца");return}
+  safeSet(OWNER_KEY_STORE,key);
+  ownerKeySave.disabled=true;ownerKeySave.classList.add("is-loading");
+  try{
+    if(remoteUsers&&sb){
+      await ownerRpc("ping",null,"");
+      setOwnerKeyState("ok","Ключ принят");showToast("Ключ владельца подтверждён");
+    }else{ownerRpcMode="direct";setOwnerKeyState("direct","Локальный режим");showToast("Ключ сохранён локально")}
+  }catch(e){
+    if(rpcMissing(e)){ownerRpcMode="direct";setOwnerKeyState("direct","Прямой режим");showToast("SQL-функция не установлена — работаю напрямую")}
+    else{setOwnerKeyState("bad","Ключ отклонён");showToast(e.message||"Ключ отклонён")}
+  }finally{ownerKeySave.disabled=false;ownerKeySave.classList.remove("is-loading")}
+});
+ownerKeyInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ownerKeySave.click()}});
+function renderOwnerPanel(){
+  if(!ownerList)return;
+  if(!account||!isOwner(account)){ownerList.innerHTML="";return}
+  ownerNickLabel.textContent=account.nick;
+  if(!ownerKeyInput.value)ownerKeyInput.value=getOwnerKey();
+  if(ownerKeyState.dataset.s==="idle"){
+    if(ownerRpcMode==="direct")setOwnerKeyState("direct","Прямой режим");
+    else if(getOwnerKey())setOwnerKeyState("idle","Ключ сохранён");
+    else setOwnerKeyState("idle","Не проверен");
+  }
+  const total=users.length,admins=users.filter(u=>u.role==="admin").length,media=users.filter(u=>u.role==="media").length,players=users.filter(u=>u.role==="player").length;
+  ownerStats.innerHTML=`
+    <div class="admin-stat gold"><span>Владелец</span><b>${escapeHtml(account.nick)}</b></div>
+    <div class="admin-stat"><span>Аккаунтов</span><b>${total}</b></div>
+    <div class="admin-stat"><span>Админов</span><b>${admins}</b></div>
+    <div class="admin-stat"><span>Медиа</span><b>${media}</b></div>
+    <div class="admin-stat"><span>Игроков</span><b>${players}</b></div>`;
+  const q=(ownerSearch.value||"").trim().toLowerCase();
+  const list=users.filter(u=>!q||u.nick.toLowerCase().includes(q)||(u.mcNick||"").toLowerCase().includes(q))
+    .sort((a,b)=>(a.role==="owner"?-1:b.role==="owner"?1:a.nick.localeCompare(b.nick,"ru")));
+  ownerCount.textContent=list.length+" "+plural(list.length,["аккаунт","аккаунта","аккаунтов"]);
+  if(!list.length){ownerList.innerHTML=`<div class="admin-empty">${users.length?"Никто не найден по запросу":"Аккаунтов пока нет"}</div>`;return}
+  ownerList.innerHTML=list.map(u=>{
+    const own=isOwner(u),self=account.id===u.id,banned=isBanned(u),muted=u.mutedUntil&&u.mutedUntil>Date.now();
+    return `<div class="owner-user ${own?"is-owner":""}" data-uid="${u.id}">
+      <div class="owner-user-head">
+        <b>${escapeHtml(u.nick)}</b>${rolePill(u.role)}
+        ${self?'<span class="role-pill">Это вы</span>':""}
+        ${u.premium?'<span class="role-pill" style="color:var(--amber)">★ Premium</span>':""}
+        ${banned?'<span class="role-pill" style="color:var(--violet)">Бан</span>':muted?'<span class="role-pill" style="color:var(--red)">Мут</span>':""}
+        <span class="owner-user-meta">${u.visits||0} заходов · ${fmtDuration(u.totalSeconds||0)}${u.mcNick?" · MC: "+escapeHtml(u.mcNick):""}</span>
+      </div>
+      <div class="owner-fields">
+        <div class="owner-field"><label>Ник</label><div class="owner-inline"><input class="form-input" data-f="nick" value="${escapeHtml(u.nick)}" maxlength="24" autocomplete="off"><button class="mini-btn gold" type="button" data-oa="nick">Сменить</button></div></div>
+        <div class="owner-field"><label>Новый пароль</label><div class="owner-inline"><input class="form-input" data-f="pass" type="text" placeholder="Минимум 4 символа" autocomplete="off"><button class="mini-btn gold" type="button" data-oa="pass">Задать</button></div></div>
+      </div>
+      <div class="owner-actions">
+        ${own?'<span class="role-pill role-owner">Роль закреплена</span>':`
+          <select data-f="role" aria-label="Роль пользователя">
+            <option value="player"${u.role==="player"?" selected":""}>Игрок</option>
+            <option value="media"${u.role==="media"?" selected":""}>Медиа</option>
+            <option value="admin"${u.role==="admin"?" selected":""}>Админ</option>
+          </select>
+          <button class="mini-btn" type="button" data-oa="role">Применить роль</button>
+          ${banned?'<button class="mini-btn" type="button" data-oa="unban">Разбанить</button>':'<button class="mini-btn danger" type="button" data-oa="ban">Бан 24ч</button>'}
+          ${muted?'<button class="mini-btn" type="button" data-oa="unmute">Размутить</button>':""}
+          ${self?"":'<button class="mini-btn danger" type="button" data-oa="delete">Удалить</button>'}`}
+      </div>
+      ${own?'<div class="owner-note">🔒 Владельца нельзя разжаловать, заблокировать, замутить или удалить — защита действует и в базе данных.</div>':""}
+    </div>`}).join("");
+}
+ownerSearch.addEventListener("input",renderOwnerPanel);
+ownerRefresh.addEventListener("click",async()=>{await refreshUsers();showToast("Список аккаунтов обновлён")});
+ownerList.addEventListener("click",async e=>{
+  const btn=e.target.closest("[data-oa]");if(!btn)return;
+  if(!account||!isOwner(account)){showToast("Доступ только у владельца");return}
+  const card=btn.closest(".owner-user");const u=users.find(x=>x.id===card.dataset.uid);if(!u)return;
+  const act=btn.dataset.oa;
+  const nickInput=card.querySelector('[data-f="nick"]'),passInput=card.querySelector('[data-f="pass"]'),roleSel=card.querySelector('[data-f="role"]');
+  if(isOwner(u)&&["role","delete","ban"].includes(act)){showToast("Владелец защищён от этого действия");return}
+  if(act==="delete"&&!confirm(`Удалить аккаунт ${u.nick}? Действие необратимо.`))return;
+  if(act==="pass"&&passInput.value.trim().length<4){showToast("Пароль минимум 4 символа");passInput.focus();return}
+  if(act==="nick"&&nickInput.value.trim().length<2){showToast("Ник минимум 2 символа");nickInput.focus();return}
+  btn.disabled=true;
+  const label=btn.textContent;btn.textContent="…";
+  try{
+    let msg="";
+    if(act==="nick")msg=await ownerAction("nick",u,nickInput.value.trim());
+    else if(act==="pass"){msg=await ownerAction("pass",u,passInput.value.trim());passInput.value=""}
+    else if(act==="role")msg=await ownerAction("role",u,roleSel.value);
+    else if(act==="delete")msg=await ownerAction("delete",u,"");
+    else if(act==="ban"){u.bannedUntil=Date.now()+24*3600*1000;const ok=await updateUserRemote(u,{banned_until:u.bannedUntil});if(!ok)throw new Error("Сервер отклонил блокировку");msg=`Бан ${u.nick} на 24 ч.`}
+    else if(act==="unban"){u.bannedUntil=0;await updateUserRemote(u,{banned_until:0});msg=`Разбанен ${u.nick}`}
+    else if(act==="unmute"){u.mutedUntil=0;await updateUserRemote(u,{muted_until:0});msg=`Размучен ${u.nick}`}
+    addModlog(`Владелец: ${msg}`);
+    showToast(msg);
+    await refreshUsers();
+    if(account&&u.id===account.id){saveSession();updateAccountUI();renderProfile();rolesMap.set(account.nick.toLowerCase(),account.role)}
+  }catch(err){
+    showToast(err.message||"Действие отклонено");
+    btn.disabled=false;btn.textContent=label;
+  }
+});
+
 /* ============ АДМИН-ПАНЕЛЬ ============ */
-function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==="admin").length,tm=users.filter(u=>u.mutedUntil&&u.mutedUntil>Date.now()).length,tb=users.filter(u=>isBanned(u)).length,tmed=users.filter(u=>u.role==="media").length,ts=users.reduce((s,u)=>s+(u.totalSeconds||0),0);
-  adminStats.innerHTML=`<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>Медиа</span><b>${tmed}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
+function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==="admin").length,to=users.filter(isOwner).length,tm=users.filter(u=>u.mutedUntil&&u.mutedUntil>Date.now()).length,tb=users.filter(u=>isBanned(u)).length,tmed=users.filter(u=>u.role==="media").length,ts=users.reduce((s,u)=>s+(u.totalSeconds||0),0);
+  adminStats.innerHTML=`${to?`<div class="admin-stat gold"><span>Владелец</span><b>${escapeHtml((users.find(isOwner)||{}).nick||"—")}</b></div>`:""}<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>Медиа</span><b>${tmed}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
   if(remoteChat&&sb){sb.from("messages").select("id",{count:"exact",head:true}).then(({count})=>{const el=$("admin-stat-msgs");if(el&&typeof count==="number")el.textContent=count}).catch(()=>{})}
-  if(adminModeNote){if(remoteUsers){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Список обновляется автоматически каждые 8 секунд."}else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent="Supabase недоступен или таблица sv_users не создана — показаны только локальные пользователи этого браузера."}}}
+  if(adminModeNote){if(remoteUsers){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Владелец защищён триггерами базы: снять роль, забанить или удалить его невозможно."}else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent="Supabase недоступен — показаны только локальные пользователи этого браузера."}}}
 function renderAdminUsers(){const q=(adminUserSearch.value||"").trim().toLowerCase();const f=users.filter(u=>!q||u.nick.toLowerCase().includes(q)||(u.mcNick||"").toLowerCase().includes(q));adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
   if(!f.length){adminUsersTable.innerHTML=`<tr><td colspan="5" class="admin-empty">${users.length?"Никто не найден по запросу":"Пользователей пока нет"}</td></tr>`;return}
-  const ac=users.filter(u=>u.role==="admin").length;
-  adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===account.id;const lastAdmin=u.role==="admin"&&ac<=1;
-    return`<tr><td><b>${escapeHtml(u.nick)}</b>${u.role==="admin"?' <span class="role-pill role-admin">Админ</span>':""}${u.role==="media"?' <span class="role-pill role-media">Медиа</span>':""}${u.premium?' <span class="role-pill" style="color:var(--amber)">★ Premium</span>':""}${self?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
-    <td>${u.visits||0}</td><td>${fmtDuration(u.totalSeconds||0)}</td>
-    <td>${banned?`<span class="status-ban">Бан ${u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil)}</span>`:muted?`<span class="status-muted">Мут до ${fmtTime(new Date(u.mutedUntil).toISOString())}</span>`:'<span class="status-ok">Активен</span>'}</td>
-    <td><div class="admin-actions">
+  const staffCount=users.filter(isStaff).length;
+  adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===account.id;const own=isOwner(u);const lastStaff=isStaff(u)&&staffCount<=1;
+    const status=own?'<span class="status-owner">🔒 Защищён</span>':banned?`<span class="status-ban">Бан ${u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil)}</span>`:muted?`<span class="status-muted">Мут до ${fmtTime(new Date(u.mutedUntil).toISOString())}</span>`:'<span class="status-ok">Активен</span>';
+    const actions=own?'<span class="admin-mc">Доступно только владельцу</span>':`
       ${muted?`<button class="mini-btn" type="button" data-a="unmute" data-id="${u.id}">Размутить</button>`:`<button class="mini-btn warn" type="button" data-a="mute" data-id="${u.id}">Мут ${settings.muteMinutes}м</button>`}
       ${banned?`<button class="mini-btn" type="button" data-a="unban" data-id="${u.id}">Разбанить</button>`:`<button class="mini-btn danger" type="button" data-a="ban" data-id="${u.id}">Бан 24ч</button>`}
       <button class="mini-btn star ${u.premium?"on":""}" type="button" data-a="prem" data-id="${u.id}" title="Премиум">★</button>
-      ${u.role!=="admin"?`<button class="mini-btn" type="button" data-a="promote" data-id="${u.id}">В админы</button>`:`<button class="mini-btn" type="button" data-a="demote" data-id="${u.id}" ${lastAdmin?'disabled title="Последний админ"':""}>Снять админа</button>`}
+      ${u.role!=="admin"?`<button class="mini-btn" type="button" data-a="promote" data-id="${u.id}">В админы</button>`:`<button class="mini-btn" type="button" data-a="demote" data-id="${u.id}" ${lastStaff?'disabled title="Последний админ"':""}>Снять админа</button>`}
       ${u.role!=="media"?`<button class="mini-btn violet" type="button" data-a="tomedia" data-id="${u.id}">В медиа</button>`:`<button class="mini-btn violet" type="button" data-a="unmedia" data-id="${u.id}">Снять медиа</button>`}
-      ${(!self&&!lastAdmin)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}
-    </div></td></tr>`}).join("")}
+      ${(!self&&!lastStaff)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}`;
+    return`<tr class="${own?"row-owner":""}"><td><b>${escapeHtml(u.nick)}</b> ${rolePill(u.role)}${u.premium?' <span class="role-pill" style="color:var(--amber)">★ Premium</span>':""}${self?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
+    <td>${u.visits||0}</td><td>${fmtDuration(u.totalSeconds||0)}</td><td>${status}</td>
+    <td><div class="admin-actions">${actions}</div></td></tr>`}).join("")}
 function renderAdminLog(){if(!adminLogEl)return;if(!modlog.length){adminLogEl.innerHTML=`<div class="admin-empty">Журнал пуст</div>`;return}adminLogEl.innerHTML=modlog.map(e=>`<div class="log-row"><span class="log-time">${fmtTime(e.time)}</span>${e.actor?`<span class="log-actor">${escapeHtml(e.actor)}</span>`:""}<span>${escapeHtml(e.text)}</span></div>`).join("")}
 let catEditId=null;
 const catF={name:$("cat-f-name"),type:$("cat-f-type"),perf:$("cat-f-perf"),price:$("cat-f-price"),funpay:$("cat-f-funpay"),version:$("cat-f-version"),client:$("cat-f-client"),extra:$("cat-f-extra"),img:$("cat-f-img"),c1:$("cat-f-c1"),c2:$("cat-f-c2"),desc:$("cat-f-desc")};
@@ -1528,31 +1836,66 @@ $("cat-save").addEventListener("click",async()=>{const name=catF.name.value.trim
   catFormClose();renderCatalog();renderAdminCatalog();paintCatalogCounts();addModlog(`Каталог: сохранён конфиг «${name}» (${fmtPrice(price)})`);showToast("Конфиг сохранён")});
 $("admin-cat-table").addEventListener("click",async e=>{const ed=e.target.closest("[data-catedit]");if(ed){const it=catalog.find(x=>x.id===ed.dataset.catedit);if(it)catFormOpen(it);return}
   const dl=e.target.closest("[data-catdel]");if(dl){const it=catalog.find(x=>x.id===dl.dataset.catdel);if(!it)return;if(!confirm(`Удалить конфиг «${it.name}» из витрины?`))return;catalog=catalog.filter(x=>x.id!==it.id);saveCatalogLocal();if(remoteCatalog){try{await sb.from("sv_catalog").delete().eq("id",it.id)}catch(err){}}renderCatalog();renderAdminCatalog();paintCatalogCounts();addModlog(`Каталог: удалён конфиг «${it.name}»${it.ownerNick?" (автор: "+it.ownerNick+")":""}`);showToast("Конфиг удалён")}});
-document.querySelectorAll(".admin-tab").forEach(tab=>tab.addEventListener("click",()=>{const t=tab.dataset.adminTab;document.querySelectorAll(".admin-tab").forEach(x=>{const a=x===tab;x.classList.toggle("is-active",a);x.setAttribute("aria-selected",a?"true":"false")});document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("is-active",p.id==="admin-pane-"+t));if(t==="overview")renderAdminOverview();if(t==="users")refreshUsers();if(t==="log")refreshModlog();if(t==="catalog")renderAdminCatalog();if(t==="settings"){adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||""}}));
-async function openAdmin(){if(!account||account.role!=="admin")return;adminWho.textContent=account.nick;adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||"";openBackdrop(adminBackdrop);renderAdminOverview();renderAdminUsers();renderAdminCatalog();renderAdminLog();refreshUsers();loadRemoteSettings();refreshModlog();if(adminTimer)clearInterval(adminTimer);adminTimer=setInterval(()=>{if(!adminBackdrop.classList.contains("is-open"))return;const active=document.querySelector(".admin-pane.is-active");if(active&&(active.id==="admin-pane-users"||active.id==="admin-pane-overview"))refreshUsers();if(active&&active.id==="admin-pane-log")refreshModlog()},8000)}
+function activateAdminTab(target){
+  document.querySelectorAll(".admin-tab").forEach(x=>{const a=x.dataset.adminTab===target;x.classList.toggle("is-active",a);x.setAttribute("aria-selected",a?"true":"false")});
+  document.querySelectorAll(".admin-pane").forEach(p=>p.classList.toggle("is-active",p.id==="admin-pane-"+target));
+  if(target==="owner")renderOwnerPanel();
+  if(target==="overview")renderAdminOverview();
+  if(target==="users")refreshUsers();
+  if(target==="log")refreshModlog();
+  if(target==="catalog")renderAdminCatalog();
+  if(target==="settings"){adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||""}
+}
+document.querySelectorAll(".admin-tab").forEach(tab=>tab.addEventListener("click",()=>activateAdminTab(tab.dataset.adminTab)));
+async function openAdmin(){
+  if(!account||!isStaff(account))return;
+  const own=isOwner(account);
+  adminModal.classList.toggle("is-owner",own);
+  ownerTabBtn.hidden=!own;
+  adminWho.textContent=own?account.nick+" · Владелец":account.nick;
+  adminTopIcon.innerHTML=own?'<path d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-2 10H5L3 8z"/><path d="M5 20h14"/>':'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>';
+  adminSetAutomute.checked=!!settings.autoMute;adminSetMinutes.value=settings.muteMinutes;adminSetSlow.value=settings.slowMode;adminSetLock.checked=!!settings.chatLocked;adminSetAnnounce.value=settings.announcement||"";
+  openBackdrop(adminBackdrop);
+  activateAdminTab(own?"owner":"overview");
+  renderAdminOverview();renderAdminUsers();renderAdminCatalog();renderAdminLog();renderOwnerPanel();
+  refreshUsers();loadRemoteSettings();refreshModlog();
+  if(adminTimer)clearInterval(adminTimer);
+  adminTimer=setInterval(()=>{
+    if(!adminBackdrop.classList.contains("is-open"))return;
+    const active=document.querySelector(".admin-pane.is-active");if(!active)return;
+    if(active.id==="admin-pane-users"||active.id==="admin-pane-overview")refreshUsers();
+    else if(active.id==="admin-pane-log")refreshModlog();
+  },8000);
+}
 adminPanelBtn.addEventListener("click",()=>{closeBackdrop(profileBackdrop);openAdmin()});
+ownerPanelBtn.addEventListener("click",()=>{closeBackdrop(profileBackdrop);openAdmin()});
 adminClose.addEventListener("click",()=>closeBackdrop(adminBackdrop));
 adminUserSearch.addEventListener("input",renderAdminUsers);
 $("admin-refresh-users").addEventListener("click",async()=>{await refreshUsers();showToast("Список обновлён")});
 $("admin-refresh-all").addEventListener("click",async()=>{await refreshUsers();await refreshModlog();await loadRemoteSettings();await loadCatalog();showToast("Данные обновлены")});
 $("admin-refresh-log").addEventListener("click",async()=>{await refreshModlog();showToast("Журнал обновлён")});
-adminUsersTable.addEventListener("click",async e=>{const btn=e.target.closest("[data-a]");if(!btn||btn.disabled)return;const u=users.find(x=>x.id===btn.dataset.id);if(!u)return;const a=btn.dataset.a;btn.disabled=true;
+adminUsersTable.addEventListener("click",async e=>{const btn=e.target.closest("[data-a]");if(!btn||btn.disabled)return;const u=users.find(x=>x.id===btn.dataset.id);if(!u)return;
+  if(isOwner(u)){showToast("Владелец защищён — действие недоступно");return}
+  const a=btn.dataset.a;btn.disabled=true;
+  const staffCount=users.filter(isStaff).length;
   if(a==="unmute"){u.mutedUntil=0;await updateUserRemote(u,{muted_until:0});addModlog(`Размучен ${u.nick}`);showToast("Размучен "+u.nick)}
   else if(a==="mute"){u.mutedUntil=Date.now()+settings.muteMinutes*60000;await updateUserRemote(u,{muted_until:u.mutedUntil});addModlog(`Мут ${u.nick} на ${settings.muteMinutes} мин.`);showToast(`Мут: ${u.nick}`)}
   else if(a==="ban"){u.bannedUntil=Date.now()+24*3600*1000;await updateUserRemote(u,{banned_until:u.bannedUntil});addModlog(`Бан ${u.nick} на 24 ч.`);showToast("Забанен на 24ч: "+u.nick)}
   else if(a==="unban"){u.bannedUntil=0;await updateUserRemote(u,{banned_until:0});addModlog(`Разбанен ${u.nick}`);showToast("Разбанен: "+u.nick)}
   else if(a==="prem"){u.premium=!u.premium;await updateUserRemote(u,{premium:u.premium});addModlog(`${u.premium?"Выдан":"Снят"} премиум: ${u.nick}`);showToast(u.premium?"Премиум выдан: "+u.nick:"Премиум снят: "+u.nick);if(account&&u.id===account.id)renderProfile()}
   else if(a==="promote"){u.role="admin";await updateUserRemote(u,{role:"admin"});addModlog(`${u.nick} назначен админом`);showToast(u.nick+" теперь админ");if(account&&u.id===account.id)renderProfile()}
-  else if(a==="demote"){const ac=users.filter(x=>x.role==="admin").length;if(ac<=1){showToast("Нельзя снять последнего админа");btn.disabled=false;return}u.role="player";await updateUserRemote(u,{role:"player"});addModlog(`С ${u.nick} снята роль админа`);showToast("Роль админа снята: "+u.nick);if(account&&u.id===account.id){renderProfile();closeBackdrop(adminBackdrop)}}
-  else if(a==="tomedia"){const ac=users.filter(x=>x.role==="admin").length;if(u.role==="admin"&&ac<=1){showToast("Нельзя лишить последнего админа роли");btn.disabled=false;return}u.role="media";await updateUserRemote(u,{role:"media"});addModlog(`${u.nick} назначен медиа-автором`);showToast(u.nick+" теперь медиа");if(account&&u.id===account.id)renderProfile()}
+  else if(a==="demote"){if(staffCount<=1){showToast("Нельзя снять последнего админа");btn.disabled=false;return}u.role="player";await updateUserRemote(u,{role:"player"});addModlog(`С ${u.nick} снята роль админа`);showToast("Роль админа снята: "+u.nick);if(account&&u.id===account.id){renderProfile();closeBackdrop(adminBackdrop)}}
+  else if(a==="tomedia"){if(isStaff(u)&&staffCount<=1){showToast("Нельзя лишить последнего админа роли");btn.disabled=false;return}u.role="media";await updateUserRemote(u,{role:"media"});addModlog(`${u.nick} назначен медиа-автором`);showToast(u.nick+" теперь медиа");if(account&&u.id===account.id)renderProfile()}
   else if(a==="unmedia"){u.role="player";await updateUserRemote(u,{role:"player"});addModlog(`С ${u.nick} снята роль медиа`);showToast("Роль медиа снята: "+u.nick);if(account&&u.id===account.id){renderProfile();closeBackdrop(mediaBackdrop)}}
-  else if(a==="del"){if(account&&u.id===account.id){showToast("Нельзя удалить себя");btn.disabled=false;return}if(!confirm(`Удалить пользователя ${u.nick}?`)){btn.disabled=false;return}if(remoteUsers){try{const{error}=await sb.from("sv_users").delete().eq("id",u.id);if(error)throw error}catch(err){showToast("Ошибка удаления");btn.disabled=false;return}}users=users.filter(x=>x.id!==u.id);saveUsersLocal();addModlog(`Удалён ${u.nick}`);showToast("Удалён "+u.nick)}
+  else if(a==="del"){if(account&&u.id===account.id){showToast("Нельзя удалить себя");btn.disabled=false;return}if(!confirm(`Удалить пользователя ${u.nick}?`)){btn.disabled=false;return}
+    if(remoteUsers){try{const{error}=await sb.from("sv_users").delete().eq("id",u.id);if(error)throw error}catch(err){showToast("Ошибка удаления: "+(err.message||""));btn.disabled=false;return}}
+    users=users.filter(x=>x.id!==u.id);saveUsersLocal();addModlog(`Удалён ${u.nick}`);showToast("Удалён "+u.nick)}
   await refreshUsers()});
-$("admin-unmute-all").addEventListener("click",async()=>{users.forEach(u=>{u.mutedUntil=0});saveUsersLocal();if(remoteUsers){try{await sb.from("sv_users").update({muted_until:0}).gt("muted_until",0)}catch(e){}}await refreshUsers();addModlog("Все размучены");showToast("Все размучены")});
-$("admin-unban-all").addEventListener("click",async()=>{users.forEach(u=>{u.bannedUntil=0});saveUsersLocal();if(remoteUsers){try{await sb.from("sv_users").update({banned_until:0}).gt("banned_until",0)}catch(e){}}await refreshUsers();addModlog("Все разбанены");showToast("Все разбанены")});
+$("admin-unmute-all").addEventListener("click",async()=>{users.forEach(u=>{if(!isOwner(u))u.mutedUntil=0});saveUsersLocal();if(remoteUsers){try{await sb.from("sv_users").update({muted_until:0}).gt("muted_until",0)}catch(e){}}await refreshUsers();addModlog("Все размучены");showToast("Все размучены")});
+$("admin-unban-all").addEventListener("click",async()=>{users.forEach(u=>{if(!isOwner(u))u.bannedUntil=0});saveUsersLocal();if(remoteUsers){try{await sb.from("sv_users").update({banned_until:0}).gt("banned_until",0)}catch(e){}}await refreshUsers();addModlog("Все разбанены");showToast("Все разбанены")});
 $("admin-open-chat").addEventListener("click",()=>{closeBackdrop(adminBackdrop);openChat()});
-$("admin-go-broadcast").addEventListener("click",()=>{const t=document.querySelector('.admin-tab[data-admin-tab="broadcast"]');if(t)t.click()});
-$("admin-export-users").addEventListener("click",()=>{downloadJson("sharkvisuals_users.json",users);showToast("Файл с пользователями скачан")});
+$("admin-go-broadcast").addEventListener("click",()=>activateAdminTab("broadcast"));
+$("admin-export-users").addEventListener("click",()=>{downloadJson("sharkvisuals_users.json",users.map(u=>({id:u.id,nick:u.nick,role:u.role,visits:u.visits,totalSeconds:u.totalSeconds,mcNick:u.mcNick,createdAt:u.createdAt})));showToast("Файл с пользователями скачан")});
 $("admin-export-msgs").addEventListener("click",async()=>{let msgs=chatMessages;if(remoteChat){try{const{data,error}=await sb.from("messages").select("*").order("id",{ascending:true}).limit(1000);if(!error&&data)msgs=data.map(normalizeRow)}catch(e){}}downloadJson("sharkvisuals_chat.json",msgs);showToast("Файл чата скачан")});
 $("admin-broadcast-send").addEventListener("click",async()=>{const text=$("admin-broadcast-input").value.trim();if(!text){showToast("Введите текст");return}if(!account)return;$("admin-broadcast-send").disabled=true;
   if(remoteChat){try{const{error}=await sb.from("messages").insert({nick:account.nick,text,is_admin:true,is_system:true});if(error)throw error}catch(e){showToast("Ошибка: "+(e.message||""));$("admin-broadcast-send").disabled=false;return}}
@@ -1602,6 +1945,7 @@ async function autoReconnect(){
 async function init(){
   const y=$("year");if(y)y.textContent=new Date().getFullYear();
   loadUsersLocal();loadSettingsLocal();loadModlogLocal();loadSessionLocal();
+  if(account&&account.nick.toLowerCase()===OWNER_NICK&&!users.some(u=>isOwner(u)&&u.id!==account.id)){account.role="owner";upsertLocalUser(account);saveSession()}
   syncChips();updateAccountUI();updateChatHint();updateAnnouncement();
   if(!loadCatalogLocal())catalog=SEED_CONFIGS.map(x=>Object.assign({},x));
   paintCatalogCounts();renderCatalog();renderAdminCatalog();
