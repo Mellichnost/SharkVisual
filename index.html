@@ -7,9 +7,9 @@
 <meta name="description" content="SharkVisuals — визуальный клиент для Minecraft от создателей SharkGrief: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, роли админа и медиа, чат сообщества">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" id="meta-theme-color" content="#0a1523">
-<link rel="icon" type="image/png" href="sv_logo.png?v=2">
-<link rel="shortcut icon" type="image/png" href="sv_logo.png?v=2">
-<link rel="apple-touch-icon" href="sv_logo.png?v=2">
+<link rel="icon" id="sv-favicon-svg" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e2036'/%3E%3Cstop offset='1' stop-color='%230a1424'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='5.5' fill='url(%23g)'/%3E%3Cpath d='M2 20L14 4l3 6 5 2-6 3-4 5H2z' fill='%235fe0ff' transform='translate(-1.2 -1.3) scale(1.12)'/%3E%3C/svg%3E">
+<link rel="icon" id="sv-favicon" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" id="sv-apple-icon">
 <link rel="preconnect" href="https://pmentofiqhesltvpragi.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://pmentofiqhesltvpragi.supabase.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -818,7 +818,7 @@ html{scroll-behavior:auto}
             </defs>
             <circle cx="235" cy="205" r="190" fill="url(#glowBg)"/>
             <circle cx="235" cy="205" r="158" stroke="rgba(150,214,255,.3)" stroke-dasharray="6 8"/>
-            <circle cx="235" cy="205" r="118" stroke="rgba(150,214,255,.28)"/>
+            <circle cx="235" cy="205" r="118" stroke="rgba(169,139,255,.28)"/>
             <circle cx="235" cy="205" r="208" stroke="rgba(63,240,178,.18)"/>
             <g transform="translate(78 70)">
               <polygon points="42,148 112,58 170,34 226,52 252,102 206,142 148,196 64,212 16,182" fill="url(#bodyGrad)" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
@@ -1401,77 +1401,83 @@ html{scroll-behavior:auto}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ═══════════ FAVICON: автообрезка пустых полей sv_logo.png ═══════════
-   Причина «маленькой» иконки: в png вокруг логотипа широкие прозрачные
-   поля, браузер сжимает весь квадрат до 16px — видимая часть крошечная.
-   Скрипт находит границы непрозрачных пикселей, обрезает поля,
-   центрирует логотип в квадрате и пересоздаёт иконки 16/32/48/96 + 180.
-   Если логотип уже занимает ≥92% квадрата — ничего не трогаем.        */
+/* ═══════════ FAVICON: авто-обрезка sv_logo.png по контенту, знак на всю вкладку ═══════════ */
 (function(){
-  var SRC="sv_logo.png?v=2";
-  var SIZES=[16,32,48,96];
-  var APPLE=180;
-  function install(urls){
-    var head=document.head||document.getElementsByTagName("head")[0];
-    var old=head.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"]');
-    for(var i=0;i<old.length;i++)old[i].parentNode.removeChild(old[i]);
-    for(var k=0;k<SIZES.length;k++){
-      var s=SIZES[k];
-      var l=document.createElement("link");
-      l.rel="icon";l.type="image/png";l.sizes=s+"x"+s;l.href=urls[s];
-      head.appendChild(l);
-    }
-    var a=document.createElement("link");
-    a.rel="apple-touch-icon";a.href=urls.apple;
-    head.appendChild(a);
+  function tile(g,s){
+    var r=s*0.22;
+    var gr=g.createLinearGradient(0,0,s,s);
+    gr.addColorStop(0,"#0e2036");gr.addColorStop(1,"#0a1424");
+    g.beginPath();
+    g.moveTo(r,0);g.arcTo(s,0,s,s,r);g.arcTo(s,s,0,s,r);g.arcTo(0,s,0,0,r);g.arcTo(0,0,s,0,r);g.closePath();
+    g.fillStyle=gr;g.fill();
+    g.strokeStyle="rgba(95,224,255,.45)";g.lineWidth=Math.max(1,s/32);g.stroke();
   }
-  function downscale(src,side,target){
-    var oc=document.createElement("canvas");
-    oc.width=oc.height=target;
-    var og=oc.getContext("2d");
-    og.imageSmoothingEnabled=true;
-    if("imageSmoothingQuality" in og)og.imageSmoothingQuality="high";
-    og.drawImage(src,0,0,side,side,0,0,target,target);
-    return oc.toDataURL("image/png");
+  function shark(g,s){
+    var k=s/24*1.06;
+    g.save();g.translate(s/2,s/2);g.scale(k,k);g.translate(-12,-12.2);
+    g.fillStyle="#5fe0ff";
+    g.beginPath();g.moveTo(2,20);g.lineTo(14,4);g.lineTo(17,10);g.lineTo(22,12);g.lineTo(16,15);g.lineTo(12,20);g.closePath();g.fill();
+    g.restore();
+  }
+  function publish(c64,c180){
+    var l=document.getElementById("sv-favicon");
+    if(l)l.href=c64.toDataURL("image/png");
+    var a=document.getElementById("sv-apple-icon");
+    if(a)a.href=(c180||c64).toDataURL("image/png");
+    var svg=document.getElementById("sv-favicon-svg");
+    if(svg)svg.remove();
+  }
+  function fallback(){
+    try{
+      var c=document.createElement("canvas");c.width=c.height=64;
+      var g=c.getContext("2d");tile(g,64);shark(g,64);
+      var b=document.createElement("canvas");b.width=b.height=180;
+      var gb=b.getContext("2d");tile(gb,180);shark(gb,180);
+      publish(c,b);
+    }catch(e){}
+  }
+  function drawTile(size,src,sx,sy,sw,sh){
+    var c=document.createElement("canvas");c.width=c.height=size;
+    var g=c.getContext("2d");
+    tile(g,size);
+    var pad=size*0.07,box=size-pad*2;
+    var k=Math.min(box/sw,box/sh),dw=sw*k,dh=sh*k;
+    g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+    g.drawImage(src,sx,sy,sw,sh,(size-dw)/2,(size-dh)/2,dw,dh);
+    return c;
+  }
+  function bbox(data,w,h,skipWhite){
+    var minX=w,minY=h,maxX=-1,maxY=-1;
+    for(var y=0;y<h;y++){
+      for(var x=0;x<w;x++){
+        var i=(y*w+x)*4;
+        if(data[i+3]<20)continue;
+        if(skipWhite&&data[i]>242&&data[i+1]>242&&data[i+2]>242)continue;
+        if(x<minX)minX=x;if(x>maxX)maxX=x;
+        if(y<minY)minY=y;if(y>maxY)maxY=y;
+      }
+    }
+    return maxX<0?null:{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1};
   }
   var img=new Image();
+  img.decoding="async";
   img.onload=function(){
     try{
       var w=img.naturalWidth,h=img.naturalHeight;
-      if(!w||!h)return;
+      if(!w||!h){fallback();return;}
       var c=document.createElement("canvas");c.width=w;c.height=h;
-      var g=c.getContext("2d",{willReadFrequently:true});
-      g.drawImage(img,0,0);
-      var d=g.getImageData(0,0,w,h).data;
-      var minX=w,minY=h,maxX=-1,maxY=-1;
-      for(var y=0;y<h;y++){
-        var row=y*w;
-        for(var x=0;x<w;x++){
-          if(d[(row+x)*4+3]>10){
-            if(x<minX)minX=x;
-            if(x>maxX)maxX=x;
-            if(y<minY)minY=y;
-            if(y>maxY)maxY=y;
-          }
-        }
-      }
-      if(maxX<0)return;
-      var cw=maxX-minX+1,ch=maxY-minY+1;
-      if(cw>=w*0.92&&ch>=h*0.92)return;
-      var pad=Math.max(1,Math.round(Math.max(cw,ch)*0.04));
-      var side=Math.max(cw,ch)+pad*2;
-      var sq=document.createElement("canvas");sq.width=sq.height=side;
-      var sg=sq.getContext("2d");
-      sg.imageSmoothingEnabled=true;
-      if("imageSmoothingQuality" in sg)sg.imageSmoothingQuality="high";
-      sg.drawImage(c,minX,minY,cw,ch,(side-cw)/2,(side-ch)/2,cw,ch);
-      var urls={};
-      for(var i=0;i<SIZES.length;i++)urls[SIZES[i]]=downscale(sq,side,SIZES[i]);
-      urls.apple=downscale(sq,side,APPLE);
-      install(urls);
-    }catch(e){/* file:// или CORS — остаётся исходный favicon */}
+      var g=c.getContext("2d");g.drawImage(img,0,0);
+      var data=g.getImageData(0,0,w,h).data;
+      var box=bbox(data,w,h,true)||bbox(data,w,h,false);
+      if(!box){fallback();return;}
+      var m=Math.max(1,Math.round(Math.min(box.w,box.h)*0.02));
+      box.x=Math.max(0,box.x-m);box.y=Math.max(0,box.y-m);
+      box.w=Math.min(w-box.x,box.w+m*2);box.h=Math.min(h-box.y,box.h+m*2);
+      publish(drawTile(64,c,box.x,box.y,box.w,box.h),drawTile(180,c,box.x,box.y,box.w,box.h));
+    }catch(e){fallback();}
   };
-  img.src=SRC;
+  img.onerror=fallback;
+  img.src="sv_logo.png?v=2";
 })();
 </script>
 <script>
@@ -1483,7 +1489,7 @@ try{const raw=JSON.parse(localStorage.getItem(WINTER_KEY)||"null");if(raw&&typeo
 function saveWinter(){try{localStorage.setItem(WINTER_KEY,JSON.stringify(winter));}catch(e){}}
 const reducedMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ═══════════ СНЕГ ═══════════ */
+/* ═══════════ СНЕГ: мягкие спрайты, один rAF ═══════════ */
 const Snow=(function(){
   const cv=document.getElementById("snow");
   const ctx=cv.getContext("2d",{alpha:true});
@@ -1604,7 +1610,7 @@ const Snow=(function(){
   return{refresh:sync,burst:burst,start:start,stop:stop};
 })();
 
-/* ═══════════ ГИРЛЯНДА ═══════════ */
+/* ═══════════ ГИРЛЯНДА: гладкая косинусная волна ═══════════ */
 (function buildGarland(){
   const svg=document.getElementById("garland-svg");
   if(!svg)return;
@@ -1669,7 +1675,6 @@ const SUPABASE_KEY="sb_publishable_F47FA7QRn0hM8uJPjvyxsA_u-6SWuoX";
 let sb=null;
 try{if(window.supabase)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){console.warn("Supabase init:",e);}
 let remoteUsers=false,remoteChat=false,remoteSettings=false,remoteModlog=false,remoteCatalog=false;
-const SETUP_TEST_PREFIX="sv-setup-check ";
 const MEDIA_MAX_PRICE=30;
 const OWNER_NICK="mellik";
 function isOwner(u){return !!u&&u.role==="owner";}
@@ -2657,7 +2662,7 @@ let chatMessages=[],chatUnread=0,chatInitialized=false,chatConnected=false,chatC
 const seenIds=new Set();
 function loadLocalChat(){try{const raw=JSON.parse(safeGet(CHAT_LOCAL_KEY)||"[]");if(Array.isArray(raw))chatMessages=raw;}catch(e){chatMessages=[];}}
 function saveLocalChat(){safeSet(CHAT_LOCAL_KEY,JSON.stringify(chatMessages.slice(-200)));}
-function isSetupTest(m){return m&&m.isSystem&&typeof m.text==="string"&&m.text.indexOf(SETUP_TEST_PREFIX)===0;}
+function isSetupTest(m){return m&&m.isSystem&&typeof m.text==="string"&&m.text.indexOf("sv-setup-check ")===0;}
 function normalizeRow(m){return{id:String(m.id),nick:m.nick||"Аноним",text:m.text||"",isAdmin:!!m.is_admin,isSystem:!!m.is_system,createdAt:m.created_at||new Date().toISOString()};}
 function setChatStatus(s,l){
   if(!chatStatusEl)return;
@@ -2974,8 +2979,7 @@ async function ownerAction(action,u,value){
       const ok=await updateUserRemote(u,{role:value});
       if(!ok)throw new Error("Сервер отклонил смену роли");
     }
-    u.role=value;
-    rolesMap.set(u.nick.toLowerCase(),value);
+    u.role=value;rolesMap.set(u.nick.toLowerCase(),value);
     upsertLocalUser(u);scheduleTicker();
     return "Роль обновлена";
   }
@@ -2997,16 +3001,10 @@ ownerKeySave.addEventListener("click",async function(){
   safeSet(OWNER_KEY_STORE,key);
   ownerKeySave.disabled=true;ownerKeySave.classList.add("is-loading");
   try{
-    if(remoteUsers&&sb){
-      await ownerRpc("ping",null,"");
-      ownerRpcMode="rpc";
-      setOwnerKeyState("ok","Ключ принят");showToast("Ключ владельца подтверждён");
-    }else{ownerRpcMode="direct";setOwnerKeyState("direct","Локальный режим");showToast("Ключ сохранён локально");}
-  }catch(e){
-    ownerRpcMode="direct";
-    setOwnerKeyState("direct","Прямой режим");
-    showToast("Ключ не подошёл — панель продолжает работать напрямую");
-  }finally{ownerKeySave.disabled=false;ownerKeySave.classList.remove("is-loading");}
+    if(remoteUsers&&sb){await ownerRpc("ping",null,"");ownerRpcMode="rpc";setOwnerKeyState("ok","Ключ принят");showToast("Ключ владельца подтверждён");}
+    else{ownerRpcMode="direct";setOwnerKeyState("direct","Локальный режим");showToast("Ключ сохранён локально");}
+  }catch(e){ownerRpcMode="direct";setOwnerKeyState("direct","Прямой режим");showToast("Ключ не подошёл — панель продолжает работать напрямую");}
+  finally{ownerKeySave.disabled=false;ownerKeySave.classList.remove("is-loading");}
 });
 ownerKeyInput.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ownerKeySave.click();}});
 function renderOwnerPanel(){
@@ -3016,7 +3014,10 @@ function renderOwnerPanel(){
   ownerNickLabel.textContent=account.nick;
   if(!ownerKeyInput.value)ownerKeyInput.value=getOwnerKey();
   if(ownerRpcMode==="rpc")setOwnerKeyState("ok","Ключ принят");else setOwnerKeyState("direct","Прямой режим");
-  const total=users.length,admins=users.filter(function(u){return u.role==="admin";}).length,media=users.filter(function(u){return u.role==="media";}).length,players=users.filter(function(u){return u.role==="player";}).length;
+  const total=users.length;
+  const admins=users.filter(function(u){return u.role==="admin";}).length;
+  const media=users.filter(function(u){return u.role==="media";}).length;
+  const players=users.filter(function(u){return u.role==="player";}).length;
   ownerStats.innerHTML=
     '<div class="admin-stat gold"><span>Владелец</span><b>'+escapeHtml(account.nick)+'</b></div>'+
     '<div class="admin-stat"><span>Аккаунтов</span><b>'+total+'</b></div>'+
@@ -3380,7 +3381,7 @@ $("admin-save-settings").addEventListener("click",async function(){
   showToast(remoteSettings?"Настройки сохранены для всех":"Сохранено локально");
 });
 
-/* ═══════════ ЛЕНТА НИКОВ ═══════════ */
+/* ═══════════ ЛЕНТА НИКОВ (только просмотр) ═══════════ */
 let tkTimer=0;
 function tkRoleTag(r){return r==="owner"?"ВЛАДЕЛЕЦ":r==="admin"?"АДМИН":r==="media"?"МЕДИА":"";}
 function tkRank(u){return isOwner(u)?0:u.role==="admin"?1:u.role==="media"?2:3;}
@@ -3428,7 +3429,7 @@ if(tkToggle){
   });
 }
 
-/* ═══════════ ЗВУК ═══════════ */
+/* ═══════════ ЗВУК: кнопка в шапке ═══════════ */
 function renderSoundBtn(){
   soundBtn.classList.toggle("on",!!winter.sound);
   soundBtn.setAttribute("aria-pressed",winter.sound?"true":"false");
