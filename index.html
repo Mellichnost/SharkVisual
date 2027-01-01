@@ -22,8 +22,7 @@
 --gold:#ffc247;--gold-2:#ff8a3d;--on-gold:#2a1600;
 --on-bright:#04121a;--grid:rgba(125,205,235,.05);--hi:rgba(255,255,255,.045);
 --shadow:0 30px 70px -30px rgba(0,0,0,.95);--glow:0 0 40px -10px rgba(45,225,255,.55);
---scrim:rgba(2,5,10,.76);--a1:rgba(45,225,255,.20);--a2:rgba(76,111,255,.20);--a3:rgba(168,85,247,.15);--grain:.055;
---head-h:150px}
+--scrim:rgba(2,5,10,.76);--a1:rgba(45,225,255,.20);--a2:rgba(76,111,255,.20);--a3:rgba(168,85,247,.15);--grain:.055}
 html[data-theme="light"]{
 --abyss:#f3efe6;--abyss-2:#fbf8f2;--abyss-3:#e8e3d6;
 --surface:rgba(255,255,255,.84);--surface-solid:#fff;--surface-2:#f1eee5;--surface-3:#e6f3f8;
@@ -59,7 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:74px 74px;-webkit-mask-image:radial-gradient(85% 65% at 50% 28%,#000 15%,transparent 92%);mask-image:radial-gradient(85% 65% at 50% 28%,#000 15%,transparent 92%)}
 #ambient{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none;opacity:.8}
 .bg-grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* ===== живой halftone-фон ===== */
+/* ===== живой halftone-фон (голубой поток) ===== */
 #flow-bg{position:fixed;inset:0;z-index:-4;width:100%;height:100%;display:none;pointer-events:none}
 .flow-scrim{position:fixed;inset:0;z-index:-3;pointer-events:none;display:none;background:linear-gradient(100deg,rgba(2,6,14,.5),rgba(2,6,14,.1) 46%,rgba(2,6,14,.28)),radial-gradient(130% 100% at 50% 115%,rgba(2,6,14,.5),transparent 62%)}
 html.gl-on #flow-bg{display:block}
@@ -109,40 +108,36 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
 .announce-bar{pointer-events:auto;max-width:1280px;margin:10px auto 0;display:flex;gap:12px;align-items:flex-start;padding:11px 16px;border-radius:14px;font-size:.85rem;font-weight:600;background:linear-gradient(100deg,color-mix(in srgb,var(--amber) 16%,transparent),transparent);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent)}
 .announce-bar b{color:var(--amber);flex:none;font-weight:800}
-/* ===== ЛЕНТА НИКОВ (бегущая строка) ===== */
-.ticker-band{--foam:#e9f6ff;--foam-dim:#bad4e5;--muted:#8099ad;--cyan:#2de1ff;--teal:#22e0c5;--gold:#ffc247;--lime:#b8ff3c;--violet:#c4b5fd;--line:rgba(125,205,235,.16);--on-bright:#04121a;
-pointer-events:auto;position:relative;display:flex;align-items:stretch;height:46px;margin:10px -20px 0;background:linear-gradient(180deg,#060d16,#03070e);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 20px 44px -32px rgba(0,0,0,.95);overflow:hidden;color:#e9f6ff}
-.ticker-band::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(45,225,255,.075) 0 1px,transparent 1px 15px);pointer-events:none}
-.ticker-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--lime),var(--cyan),transparent);opacity:.55;pointer-events:none}
-.ticker-band.is-inline{margin:26px 0 0;height:52px}
-.tk-side{position:relative;z-index:2;display:flex;align-items:center;gap:9px;padding:0 15px;flex:none;background:linear-gradient(90deg,#03070e 72%,rgba(3,7,14,0));border-right:1px solid var(--line)}
-.tk-live{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.24em;color:var(--lime)}
-.tk-live i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2s ease-in-out infinite}
-.tk-count{font-family:"JetBrains Mono",monospace;font-size:.64rem;color:var(--muted);white-space:nowrap}
-.tk-view{position:relative;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tk-track{display:flex;width:max-content;height:100%;align-items:center;animation:tkrun var(--tk-dur,44s) linear infinite;will-change:transform}
-.tk-track.rev{animation-direction:reverse}
+/* ===== ЛЕНТА НИКОВ · только просмотр, без кликов ===== */
+.ticker-band{--tk-foam:#e9f6ff;--tk-muted:#8099ad;--tk-cyan:#2de1ff;--tk-teal:#22e0c5;--tk-gold:#ffc247;--tk-lime:#b8ff3c;--tk-violet:#c4b5fd;--tk-line:rgba(125,205,235,.16);
+position:relative;display:flex;align-items:stretch;height:54px;margin:30px 0 0;background:linear-gradient(180deg,#060d16,#03070e);border-top:1px solid var(--tk-line);border-bottom:1px solid var(--tk-line);overflow:hidden;color:var(--tk-foam);box-shadow:0 22px 46px -34px rgba(0,0,0,.95)}
+.ticker-band::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(45,225,255,.07) 0 1px,transparent 1px 15px);pointer-events:none}
+.ticker-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--tk-cyan),var(--tk-lime),var(--tk-cyan),transparent);opacity:.5;pointer-events:none}
+.tk-side{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:0 16px;flex:none;background:linear-gradient(90deg,#03070e 74%,rgba(3,7,14,0));border-right:1px solid var(--tk-line)}
+.tk-live{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.24em;color:var(--tk-lime)}
+.tk-live i{width:6px;height:6px;border-radius:50%;background:var(--tk-lime);box-shadow:0 0 10px var(--tk-lime);animation:pulse 2s ease-in-out infinite}
+.tk-count{font-family:"JetBrains Mono",monospace;font-size:.63rem;color:var(--tk-muted);white-space:nowrap}
+.tk-view{position:relative;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tk-track{display:flex;width:max-content;height:100%;align-items:center;animation:tkrun var(--tk-dur,48s) linear infinite;will-change:transform;pointer-events:none;user-select:none;-webkit-user-select:none}
 @keyframes tkrun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-.ticker-band:hover .tk-track,.ticker-band.paused .tk-track{animation-play-state:paused}
+.ticker-band.paused .tk-track{animation-play-state:paused}
 .tk-group{display:flex;align-items:center;height:100%}
-.tk-item{display:inline-flex;align-items:center;gap:9px;height:100%;padding:0 3px;background:none;border:0;cursor:pointer}
-.tk-nick{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--foam);text-shadow:0 0 18px rgba(45,225,255,.22);transition:color .18s,text-shadow .18s,transform .18s;white-space:nowrap}
-.tk-item:hover .tk-nick{color:var(--cyan);text-shadow:0 0 24px rgba(45,225,255,.75);transform:translateY(-1px)}
-.tk-item.owner .tk-nick{color:var(--gold);text-shadow:0 0 20px rgba(255,194,71,.4)}
-.tk-item.owner:hover .tk-nick{color:#fff0c9}
-.tk-item.admin .tk-nick{color:var(--cyan)}
-.tk-item.media .tk-nick{color:var(--violet)}
-.tk-tag{font-family:"JetBrains Mono",monospace;font-size:.53rem;font-weight:700;letter-spacing:.16em;padding:2px 7px;border-radius:99px;border:1px solid currentColor;color:var(--muted);opacity:.9;white-space:nowrap}
-.tk-item.owner .tk-tag{color:var(--gold)}
-.tk-item.admin .tk-tag{color:var(--cyan)}
-.tk-item.media .tk-tag{color:var(--violet)}
-.tk-ava{position:relative;overflow:hidden;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,var(--cyan),#4c6fff);color:#04121a;font-size:.55rem;font-weight:800;text-transform:uppercase;box-shadow:0 0 0 1px rgba(125,205,235,.35)}
+.tk-item{display:inline-flex;align-items:center;gap:9px;height:100%;padding:0 3px;pointer-events:none;cursor:default}
+.tk-nick{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--tk-foam);text-shadow:0 0 18px rgba(45,225,255,.2);white-space:nowrap}
+.tk-item.owner .tk-nick{color:var(--tk-gold);text-shadow:0 0 20px rgba(255,194,71,.38)}
+.tk-item.admin .tk-nick{color:var(--tk-cyan)}
+.tk-item.media .tk-nick{color:var(--tk-violet)}
+.tk-tag{font-family:"JetBrains Mono",monospace;font-size:.53rem;font-weight:700;letter-spacing:.16em;padding:2px 7px;border-radius:99px;border:1px solid currentColor;color:var(--tk-muted);opacity:.9;white-space:nowrap}
+.tk-item.owner .tk-tag{color:var(--tk-gold)}
+.tk-item.admin .tk-tag{color:var(--tk-cyan)}
+.tk-item.media .tk-tag{color:var(--tk-violet)}
+.tk-ava{position:relative;overflow:hidden;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,var(--tk-cyan),#4c6fff);color:#04121a;box-shadow:0 0 0 1px rgba(125,205,235,.32)}
+.tk-ava i{font-style:normal;font-size:.55rem;font-weight:800;text-transform:uppercase;line-height:1}
 .tk-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tk-item.owner .tk-ava{background:linear-gradient(140deg,var(--gold),#ff8a3d);color:#2a1600}
-.tk-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);margin:0 20px;flex:none}
-.tk-token{font-family:"JetBrains Mono",monospace;font-size:.71rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);opacity:.92;padding:0 3px;white-space:nowrap}
-.tk-ctl{position:relative;z-index:2;flex:none;width:46px;display:grid;place-items:center;color:var(--muted);background:linear-gradient(270deg,#03070e 72%,rgba(3,7,14,0));border-left:1px solid var(--line);font-size:.68rem;letter-spacing:.05em;transition:color .18s,background .18s}
-.tk-ctl:hover{color:var(--cyan)}
+.tk-item.owner .tk-ava{background:linear-gradient(140deg,var(--tk-gold),#ff8a3d);color:#2a1600}
+.tk-dot{width:6px;height:6px;border-radius:50%;background:var(--tk-lime);box-shadow:0 0 10px var(--tk-lime);margin:0 20px;flex:none}
+.tk-ctl{position:relative;z-index:2;flex:none;width:48px;display:grid;place-items:center;color:var(--tk-muted);background:linear-gradient(270deg,#03070e 74%,rgba(3,7,14,0));border-left:1px solid var(--tk-line);transition:color .18s}
+.tk-ctl:hover{color:var(--tk-cyan)}
 .tk-ctl svg{width:14px;height:14px}
 .view{display:none}.view.is-active{display:block}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -160,7 +155,7 @@ pointer-events:auto;position:relative;display:flex;align-items:stretch;height:46
 .view.is-active .bento-tile:nth-child(4){animation-delay:.4s}
 .view.is-active .catalog-toolbar{animation-delay:.06s}
 .view.is-active .filters{animation-delay:.12s}
-.hero{padding:calc(var(--head-h) + 46px) 0 34px;position:relative}
+.hero{padding:132px 0 34px;position:relative}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 32%,transparent)}
 .hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
@@ -201,7 +196,7 @@ pointer-events:auto;position:relative;display:flex;align-items:stretch;height:46
 .sonar i:nth-child(3){width:96%;aspect-ratio:1;border-color:color-mix(in srgb,var(--violet) 18%,transparent);animation:rot 60s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 .hero-art>svg{position:relative;width:100%;max-width:470px;height:auto;filter:drop-shadow(0 26px 46px rgba(0,0,0,.5));transition:transform .12s ease-out;will-change:transform}
-.bento-section{padding:10px 0 70px}
+.bento-section{padding:10px 0 44px}
 .bento{display:grid;grid-template-columns:1.45fr .95fr;gap:18px}
 .bento-main{position:relative;min-height:270px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(140deg,var(--surface-2),var(--surface-solid));display:flex;flex-direction:column;justify-content:flex-end;padding:26px;cursor:pointer;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s}
 .bento-main:hover{transform:translateY(-5px);border-color:var(--line-2);box-shadow:0 40px 80px -34px rgba(0,0,0,.95),var(--glow)}
@@ -223,7 +218,7 @@ html[data-theme="light"] .bento-overlay{background:linear-gradient(180deg,transp
 .bento-tile p{font-size:.8rem;color:var(--muted);font-weight:500}
 .tile-arrow{color:var(--cyan);font-size:1.15rem;flex:none;transition:transform .2s}
 .bento-tile:hover .tile-arrow{transform:translate(3px,-3px)}
-.catalog-view{padding:calc(var(--head-h) + 40px) 0 80px}
+.catalog-view{padding:118px 0 44px}
 .catalog-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
 .back-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:700;color:var(--muted);border:1px solid var(--line);background:var(--hi);transition:.18s}
 .back-btn:hover{color:var(--cyan);border-color:var(--cyan)}
@@ -289,8 +284,8 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .empty button{margin-top:16px}
 .modal-backdrop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s;overflow-y:auto}
 .modal-backdrop.is-open{opacity:1;visibility:visible}
-.modal,.auth-modal,.avatar-modal,.pass-modal,.user-modal,.profile-modal,.chat-modal,.admin-modal,.media-modal{position:relative;background:var(--surface-solid);border:1px solid var(--line-2);box-shadow:0 40px 90px -30px rgba(0,0,0,.95);transform:translateY(14px) scale(.985);transition:transform .26s cubic-bezier(.2,.8,.3,1),background .35s}
-.modal-backdrop.is-open .modal,.modal-backdrop.is-open .auth-modal,.modal-backdrop.is-open .avatar-modal,.modal-backdrop.is-open .pass-modal,.modal-backdrop.is-open .user-modal,.modal-backdrop.is-open .profile-modal,.modal-backdrop.is-open .chat-modal,.modal-backdrop.is-open .admin-modal,.modal-backdrop.is-open .media-modal{transform:none}
+.modal,.auth-modal,.avatar-modal,.profile-modal,.chat-modal,.admin-modal,.media-modal{position:relative;background:var(--surface-solid);border:1px solid var(--line-2);box-shadow:0 40px 90px -30px rgba(0,0,0,.95);transform:translateY(14px) scale(.985);transition:transform .26s cubic-bezier(.2,.8,.3,1),background .35s}
+.modal-backdrop.is-open .modal,.modal-backdrop.is-open .auth-modal,.modal-backdrop.is-open .avatar-modal,.modal-backdrop.is-open .profile-modal,.modal-backdrop.is-open .chat-modal,.modal-backdrop.is-open .admin-modal,.modal-backdrop.is-open .media-modal{transform:none}
 .modal{width:100%;max-width:580px;border-radius:22px;overflow:hidden}
 .modal-media{position:relative;aspect-ratio:16/7;background:var(--surface-2)}
 .modal-media img{width:100%;height:100%;object-fit:cover}
@@ -305,7 +300,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .modal-note{padding:13px 15px;border-radius:14px;font-size:.83rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);margin-bottom:18px}
 .modal-note b{color:var(--cyan)}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px}.modal-actions .btn{flex:1}
-/* ===== АВТОРИЗАЦИЯ ===== */
+/* ===== АВТОРИЗАЦИЯ: сплит-карточка ===== */
 .auth-modal{width:min(960px,100%);max-width:960px;min-height:560px;padding:0;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#0b0716;border:1px solid rgba(168,139,250,.22);box-shadow:0 50px 110px -40px rgba(0,0,0,.95),0 0 90px -30px rgba(139,92,246,.35)}
 .auth-media{position:relative;overflow:hidden;background:linear-gradient(160deg,#221641,#0d0819 55%,#171029)}
 .auth-media::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(196,181,253,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.06) 1px,transparent 1px);background-size:26px 26px}
@@ -377,45 +372,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .chat-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .chat-msg-head .chat-ava{width:24px;height:24px}
 .admin-table .chat-ava{margin-right:7px}
-/* ===== СМЕНА ПАРОЛЯ ===== */
-#pass-backdrop{z-index:99}
-.pass-modal{width:100%;max-width:440px;border-radius:22px;padding:24px}
-.pass-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.pass-head h3{font-size:1.15rem}
-.pass-target{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.85rem;color:var(--muted);margin-bottom:16px}
-.pass-target b{color:var(--foam);font-family:"Unbounded",sans-serif;font-size:.9rem}
-.pass-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.pass-tools .mini-btn{padding:7px 12px}
-.pass-note{margin-top:12px;font-size:.75rem;color:var(--muted);text-align:center}
-.pass-save{width:100%;padding:14px 20px;border-radius:14px;background:linear-gradient(100deg,var(--cyan),var(--teal));color:var(--on-bright);font-weight:800;box-shadow:0 16px 34px -16px rgba(45,225,255,.7)}
-.pass-save:hover{transform:translateY(-2px)}
-/* ===== КАРТОЧКА УЧАСТНИКА ===== */
-#user-backdrop{z-index:98}
-.user-modal{width:100%;max-width:470px;border-radius:22px;overflow:hidden}
-.user-cover{position:relative;height:104px;background:radial-gradient(80% 130% at 50% 120%,color-mix(in srgb,var(--cyan) 36%,transparent),transparent 70%),linear-gradient(120deg,var(--surface-3),var(--surface-2));border-bottom:1px solid var(--line)}
-.user-cover::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 16px);opacity:.9}
-.user-cover.owner{background:radial-gradient(80% 130% at 50% 120%,color-mix(in srgb,var(--gold) 40%,transparent),transparent 70%),linear-gradient(120deg,var(--surface-3),var(--surface-2))}
-.user-cover.media{background:radial-gradient(80% 130% at 50% 120%,color-mix(in srgb,var(--violet) 40%,transparent),transparent 70%),linear-gradient(120deg,var(--surface-3),var(--surface-2))}
-.user-close{position:absolute;top:12px;right:12px;z-index:2}
-.user-body{padding:0 22px 22px;margin-top:-46px;position:relative;z-index:1}
-.user-ava{position:relative;overflow:hidden;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-family:"Unbounded",sans-serif;font-size:1.8rem;font-weight:800;text-transform:uppercase;color:var(--on-bright);background:linear-gradient(140deg,var(--cyan),var(--blue));box-shadow:0 0 0 4px var(--surface-solid),0 0 0 6px color-mix(in srgb,var(--cyan) 45%,transparent),var(--glow)}
-.user-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.user-ava.owner{background:linear-gradient(140deg,var(--gold),var(--gold-2));color:var(--on-gold);box-shadow:0 0 0 4px var(--surface-solid),0 0 0 6px color-mix(in srgb,var(--gold) 55%,transparent),0 0 40px -10px rgba(255,170,60,.7)}
-.user-ava.media{background:linear-gradient(140deg,var(--violet),#6d28d9);color:#fff}
-.user-name{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
-.user-name h3{font-size:1.3rem}
-.user-sub{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);margin-bottom:14px}
-.user-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
-.user-stat{padding:11px 12px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line)}
-.user-stat span{display:block;font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.user-stat b{font-family:"JetBrains Mono",monospace;font-size:.92rem;color:var(--foam)}
-.user-sec{font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.user-cfg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:8px}
-.user-cfg b{font-size:.86rem}
-.user-cfg span{display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--muted)}
-.user-empty{padding:14px;border-radius:12px;border:1px dashed var(--line-2);color:var(--muted);font-size:.82rem;text-align:center;margin-bottom:12px}
-.user-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.user-actions .btn{flex:1;padding:12px 16px;font-size:.86rem}
 .profile-modal{width:100%;max-width:980px;border-radius:22px;overflow:hidden;max-height:calc(100vh - 36px);display:flex;flex-direction:column}
 .profile-topbar,.chat-topbar,.admin-topbar,.media-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex:none;background:var(--surface-2)}
 .profile-topbar-left,.chat-topbar-left,.admin-topbar-left,.media-topbar-left{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.96rem;flex-wrap:wrap;min-width:0}
@@ -500,8 +456,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .chat-msg.is-failed{border-color:var(--red);opacity:1}
 .chat-msg-head{display:flex;align-items:center;gap:8px;font-size:.73rem;color:var(--muted);margin-bottom:4px}
 .chat-msg-head b{color:var(--cyan);font-size:.8rem;font-weight:800}
-.chat-msg-head .nick-btn{color:inherit;font:inherit;font-weight:800;transition:.15s}
-.chat-msg-head .nick-btn:hover{color:var(--foam);text-decoration:underline}
 .chat-msg.is-owner-msg .chat-msg-head b{color:var(--gold)}
 .chat-role{padding:2px 8px;border-radius:99px;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:linear-gradient(100deg,var(--magenta),#f43f5e)}
 .chat-role.is-media{background:linear-gradient(100deg,var(--violet),#6d28d9)}
@@ -557,7 +511,7 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .admin-count{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--muted);font-weight:700}
 .admin-updated{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
 .admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
-.admin-table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:760px}
+.admin-table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:720px}
 .admin-table th{text-align:left;font-family:"JetBrains Mono",monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px;border-bottom:1px solid var(--line);background:var(--surface-3);position:sticky;top:0;z-index:1}
 .admin-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--muted)}
 .admin-table tbody tr{transition:background .15s}
@@ -565,9 +519,6 @@ html[data-theme="light"] .fav-btn{background:rgba(255,255,255,.86)}
 .admin-table tbody tr.row-owner{background:color-mix(in srgb,var(--gold) 8%,transparent)}
 .admin-table tr:last-child td{border-bottom:0}
 .admin-table td b{color:var(--foam)}
-.admin-nick{display:inline-flex;align-items:center;gap:8px}
-.admin-nick button{font:inherit;font-weight:800;color:var(--foam);transition:.15s}
-.admin-nick button:hover{color:var(--cyan);text-decoration:underline}
 .admin-mc{display:block;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:3px}
 .admin-actions{display:flex;flex-wrap:wrap;gap:6px}
 .mini-btn{padding:6px 11px;border-radius:9px;font-size:.73rem;font-weight:800;border:1px solid var(--line);background:var(--surface-solid);color:var(--muted);transition:.16s}
@@ -657,7 +608,7 @@ border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);position:relativ
 .owner-guard{display:grid;gap:8px;margin-top:14px}
 .owner-guard div{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.79rem;color:var(--foam-dim)}
 .owner-guard b{color:var(--gold);flex:none;font-family:"JetBrains Mono",monospace;font-size:.72rem}
-.site-footer{position:relative;padding:52px 0 34px;margin-top:24px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,var(--surface))}
+.site-footer{position:relative;padding:52px 0 34px;margin-top:0;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,var(--surface))}
 .site-footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent)}
 .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-bottom:26px;border-bottom:1px solid var(--line)}
 .footer-brand{max-width:44ch}
@@ -680,14 +631,14 @@ border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);position:relativ
 .nav.is-open{transform:none;opacity:1;visibility:visible}
 .nav a,.nav button.nav-link{padding:12px;font-size:.94rem}
 .nav button.nav-link.is-active::after{left:12px;right:auto;width:20px;bottom:6px}
-.ticker-band{margin:8px -12px 0;height:42px}
-.tk-side{padding:0 11px}.tk-count{display:none}
-.tk-nick{font-size:.68rem;letter-spacing:.2em}.tk-dot{margin:0 15px}
-.hero{padding-bottom:26px}.catalog-view{padding-bottom:56px}
+.hero{padding:112px 0 26px}.catalog-view{padding:104px 0 40px}
 .chat-modal,.admin-modal,.media-modal{height:calc(100vh - 32px);max-width:100%;border-radius:18px}
 .chat-msg{max-width:88%}
 .owner-fields{grid-template-columns:1fr}
-.owner-hero{flex-wrap:wrap}.owner-lock{align-self:flex-start}}
+.owner-hero{flex-wrap:wrap}.owner-lock{align-self:flex-start}
+.ticker-band{height:48px;margin-top:24px}
+.tk-side{padding:0 12px}.tk-count{display:none}
+.tk-nick{font-size:.68rem;letter-spacing:.2em}.tk-dot{margin:0 15px}}
 @media (max-width:560px){
 .wrap{padding:0 16px}.grid{grid-template-columns:1fr}
 .btn,.btn-discord-footer{width:100%}.hero-actions{width:100%}.card-actions{grid-template-columns:1fr}
@@ -701,13 +652,10 @@ border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);position:relativ
 .owner-inline{flex-wrap:wrap}.owner-inline .mini-btn{width:100%}
 .owner-user-meta{margin-left:0;width:100%}
 .avatar-actions{flex-direction:column}.avatar-actions .btn{width:100%}
-.user-stats{grid-template-columns:1fr 1fr}
-.user-actions{flex-direction:column}.user-actions .btn{width:100%}
-.tk-ctl{width:40px}}
+.tk-ctl{width:42px}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 #ambient,.bg i{display:none}
-.tk-view{overflow-x:auto}
 .tk-track{animation:none!important}
 }
 </style>
@@ -719,8 +667,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 <canvas id="ambient" aria-hidden="true"></canvas>
 <div class="bg-grain" aria-hidden="true"></div>
 <div class="flow-scrim" aria-hidden="true"></div>
-
-<div class="header-shell" id="header-shell">
+<div class="header-shell">
 <header class="navbar" aria-label="Главная навигация">
 <a class="logo" href="#" id="logo-home" aria-label="SharkVisuals — на главную">
 <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2 20L14 4l3 6 5 2-6 3-4 5H2z" fill="#ffffff"/></svg></span>
@@ -749,16 +696,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </header>
 <div class="announce-bar" id="announce-bar" hidden><b>📢 Анонс:</b><span id="announce-text"></span></div>
-
-<div class="ticker-band" id="ticker-top" aria-label="Лента ников сообщества">
-<div class="tk-side"><span class="tk-live"><i></i>LIVE</span><span class="tk-count" id="tk-count">0 НИКОВ</span></div>
-<div class="tk-view"><div class="tk-track" id="tk-track"></div></div>
-<button class="tk-ctl" type="button" id="tk-toggle" aria-label="Пауза ленты" aria-pressed="false" title="Пауза / продолжить">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg>
-</button>
 </div>
-</div>
-
 <main>
 <section class="view is-active" id="view-home">
 <div class="hero">
@@ -856,7 +794,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </section>
-
 <section class="view catalog-view" id="view-catalog">
 <div class="wrap">
 <div class="catalog-topbar">
@@ -904,15 +841,14 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </section>
 
-<div class="ticker-band is-inline" id="ticker-bottom" aria-label="Участники SharkVisuals">
-<div class="tk-side"><span class="tk-live"><i></i>ROSTER</span></span></div>
-<div class="tk-view"><div class="tk-track rev" id="tk-track-2"></div></div>
-<button class="tk-ctl" type="button" id="tk-toggle-2" aria-label="Пауза нижней ленты" aria-pressed="false" title="Пауза / продолжить">
+<div class="ticker-band" id="ticker-band" aria-label="Лента ников сообщества" aria-readonly="true">
+<div class="tk-side"><span class="tk-live"><i aria-hidden="true"></i>LIVE</span><span class="tk-count" id="tk-count">0 НИКОВ</span></div>
+<div class="tk-view"><div class="tk-track" id="tk-track" aria-hidden="true"></div></div>
+<button class="tk-ctl" type="button" id="tk-toggle" aria-label="Пауза ленты" aria-pressed="false" title="Пауза / продолжить">
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg>
 </button>
 </div>
 </main>
-
 <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
 <div class="modal">
 <div class="modal-media"><img id="modal-img" src="" alt=""><button class="modal-close" id="modal-close" type="button" aria-label="Закрыть окно">✕</button></div>
@@ -928,7 +864,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true">
 <div class="auth-modal">
 <div class="auth-media" aria-hidden="true">
@@ -965,7 +900,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="avatar-backdrop" role="dialog" aria-modal="true" aria-labelledby="avatar-title" aria-hidden="true">
 <div class="avatar-modal">
 <div class="avatar-head">
@@ -993,55 +927,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 <p class="avatar-note">Аватар виден в чате, ленте ников, профиле и панелях администрации.</p>
 </div>
 </div>
-
-<div class="modal-backdrop" id="pass-backdrop" role="dialog" aria-modal="true" aria-labelledby="pass-title" aria-hidden="true">
-<div class="pass-modal">
-<div class="pass-head">
-<h3 id="pass-title">Смена пароля</h3>
-<button class="profile-close" id="pass-close" type="button" aria-label="Закрыть">✕</button>
-</div>
-<div class="pass-target" id="pass-target"></div>
-<form id="pass-form" novalidate>
-<div class="form-field">
-<label for="pass-new">Новый пароль</label>
-<input class="form-input" id="pass-new" type="password" autocomplete="new-password" placeholder="Минимум 4 символа" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-<div class="pass-tools">
-<button class="mini-btn" type="button" id="pass-toggle">Показать</button>
-<button class="mini-btn gold" type="button" id="pass-gen">Сгенерировать</button>
-<button class="mini-btn" type="button" id="pass-copy">Скопировать</button>
-</div>
-</div>
-<div class="form-field">
-<label for="pass-confirm">Повторите пароль</label>
-<input class="form-input" id="pass-confirm" type="password" autocomplete="new-password" placeholder="Ещё раз" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-</div>
-<div class="form-error" id="pass-error" role="alert"></div>
-<button class="btn pass-save" type="submit" id="pass-submit">Сохранить пароль</button>
-<p class="pass-note" id="pass-note">Пользователь войдёт с новым паролем со следующего входа.</p>
-</form>
-</div>
-</div>
-
-<div class="modal-backdrop" id="user-backdrop" role="dialog" aria-modal="true" aria-labelledby="user-title" aria-hidden="true">
-<div class="user-modal">
-<div class="user-cover" id="user-cover">
-<button class="profile-close user-close" id="user-close" type="button" aria-label="Закрыть">✕</button>
-</div>
-<div class="user-body">
-<div class="user-ava" id="user-ava">?</div>
-<div class="user-name"><h3 id="user-title">—</h3><span id="user-role"></span></div>
-<p class="user-sub" id="user-sub">—</p>
-<div class="user-stats" id="user-stats"></div>
-<p class="user-sec">Конфиги автора</p>
-<div id="user-configs"></div>
-<div class="user-actions">
-<button class="btn btn-ghost" type="button" id="user-copy">Скопировать ник</button>
-<button class="btn btn-owner" type="button" id="user-pass" hidden>Сменить пароль</button>
-</div>
-</div>
-</div>
-</div>
-
 <div class="modal-backdrop" id="profile-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-title" aria-hidden="true">
 <div class="profile-modal">
 <div class="profile-topbar">
@@ -1109,7 +994,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="chat-backdrop" role="dialog" aria-modal="true" aria-labelledby="chat-title" aria-hidden="true">
 <div class="chat-modal">
 <div class="chat-topbar">
@@ -1133,7 +1017,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="media-backdrop" role="dialog" aria-modal="true" aria-labelledby="media-title" aria-hidden="true">
 <div class="media-modal">
 <div class="media-topbar">
@@ -1176,7 +1059,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-title" aria-hidden="true">
 <div class="admin-modal" id="admin-modal">
 <div class="admin-topbar">
@@ -1227,10 +1109,9 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 <div><b>бан / мут</b><span>Владелец не может быть заблокирован или замучен — ни админом, ни автомутом за ссылки.</span></div>
 <div><b>удаление</b><span>Удаление аккаунта владельца запрещено на уровне базы данных.</span></div>
 <div><b>ник</b><span>Ник Mellik закреплён за владельцем: другой пользователь не сможет его занять.</span></div>
-<div><b>лента</b><span>Ники всех аккаунтов автоматически попадают в бегущую строку под шапкой сайта.</span></div>
+<div><b>лента</b><span>Ники всех аккаунтов крутятся в ленте над футером. Лента только для просмотра: ники не нажимаются и профили не открываются.</span></div>
 </div>
 </section>
-
 <section class="admin-pane is-active" id="admin-pane-overview" role="tabpanel">
 <div class="admin-stats" id="admin-stats"></div>
 <div class="admin-quick">
@@ -1249,12 +1130,11 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 <div class="admin-note" id="admin-mode-note"></div>
 </section>
-
 <section class="admin-pane" id="admin-pane-users" role="tabpanel">
 <div class="admin-toolbar">
 <button class="mini-btn" type="button" id="admin-refresh-users">Обновить</button>
 <span class="admin-count" id="admin-users-count"></span>
-<span class="admin-updated" id="admin-users-updated" style="margin-left:auto"></span>
+<span class="admin-updated" id="admin-users-updated"></span>
 </div>
 <div class="admin-table-wrap">
 <table class="admin-table">
@@ -1263,7 +1143,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </table>
 </div>
 </section>
-
 <section class="admin-pane" id="admin-pane-catalog" role="tabpanel">
 <div class="admin-toolbar">
 <button class="btn btn-primary" type="button" id="cat-add" style="padding:10px 16px;font-size:.86rem">+ Добавить конфиг</button>
@@ -1298,7 +1177,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </table>
 </div>
 </section>
-
 <section class="admin-pane" id="admin-pane-broadcast" role="tabpanel">
 <div class="admin-block">
 <h4>Рассылка в чат</h4>
@@ -1310,7 +1188,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </section>
-
 <section class="admin-pane" id="admin-pane-settings" role="tabpanel">
 <div class="admin-block">
 <h4>Правила чата</h4>
@@ -1327,7 +1204,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 <div class="admin-actions-row"><button class="btn btn-primary" type="button" id="admin-save-settings">Сохранить настройки</button></div>
 </section>
-
 <section class="admin-pane" id="admin-pane-log" role="tabpanel">
 <div class="admin-block">
 <h4>Журнал модерации</h4>
@@ -1338,7 +1214,6 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </div>
-
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-top">
@@ -1360,9 +1235,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div>
 </div>
 </footer>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ============ ЖИВОЙ ФОН: голубой halftone-поток ============ */
@@ -1451,10 +1324,10 @@ else{document.documentElement.classList.remove("gl-on");stop();}
 }
 cv.addEventListener("webglcontextlost",function(e){e.preventDefault();lost=true;stop();document.documentElement.classList.remove("gl-on");},false);
 new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")stop();else if(isDark())start();});
-if(!reduce)addEventListener("pointermove",function(e){mouseT.x=e.clientX/innerWidth;mouseT.y=1-e.clientY/innerHeight;},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")stop();else if(isDark())start();});
+if(!reduce)addEventListener("pointermove",e=>{mouseT.x=e.clientX/innerWidth;mouseT.y=1-e.clientY/innerHeight;},{passive:true});
 let rzT=null;
-addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(resize,140);});
+addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(resize,140);});
 addEventListener("beforeunload",stop);
 syncTheme();
 })();
@@ -1486,13 +1359,10 @@ function applyTheme(theme,save=true){const next=theme==="dark"?"dark":"light";do
 themeToggleBtn.addEventListener("click",()=>{const c=document.documentElement.getAttribute("data-theme");const n=c==="dark"?"light":"dark";applyTheme(n,true);showToast(n==="dark"?"Включена тёмная тема":"Включена светлая тема")});
 /* ============ DOM ============ */
 const $=id=>document.getElementById(id);
-const headerShell=$("header-shell");
 const modalBackdrop=$("modal-backdrop"),modalImg=$("modal-img"),modalTitle=$("modal-title"),modalTags=$("modal-tags"),modalDesc=$("modal-desc"),modalNote=$("modal-note"),modalDownload=$("modal-download"),modalFav=$("modal-fav");
-const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop"),adminModal=$("admin-modal"),avatarBackdrop=$("avatar-backdrop"),passBackdrop=$("pass-backdrop"),userBackdrop=$("user-backdrop");
+const authBackdrop=$("auth-backdrop"),profileBackdrop=$("profile-backdrop"),chatBackdrop=$("chat-backdrop"),adminBackdrop=$("admin-backdrop"),mediaBackdrop=$("media-backdrop"),adminModal=$("admin-modal"),avatarBackdrop=$("avatar-backdrop");
 const authForm=$("auth-form"),authNick=$("auth-nick"),authEmail=$("auth-email"),authPass=$("auth-pass"),authError=$("auth-error"),authSubmit=$("auth-submit"),authHint=$("auth-hint"),authTitle=$("auth-title"),fieldEmail=$("field-email"),authSwitch=$("auth-switch"),authForgot=$("auth-forgot"),authRecover=$("auth-recover"),authClose=$("auth-close");
 const avatarOpenBtn=$("avatar-open"),avatarClose=$("avatar-close"),avatarPreview=$("avatar-preview"),avatarFile=$("avatar-file"),avatarUrlInput=$("avatar-url"),avatarApply=$("avatar-apply"),avatarError=$("avatar-error"),avatarSave=$("avatar-save"),avatarRemove=$("avatar-remove");
-const passForm=$("pass-form"),passNew=$("pass-new"),passConfirm=$("pass-confirm"),passError=$("pass-error"),passSubmit=$("pass-submit"),passTargetEl=$("pass-target"),passClose=$("pass-close"),passToggle=$("pass-toggle"),passGen=$("pass-gen"),passCopy=$("pass-copy"),passNote=$("pass-note");
-const userCover=$("user-cover"),userAva=$("user-ava"),userTitle=$("user-title"),userRoleEl=$("user-role"),userSub=$("user-sub"),userStats=$("user-stats"),userConfigs=$("user-configs"),userClose=$("user-close"),userCopy=$("user-copy"),userPass=$("user-pass");
 const chatScroll=$("chat-scroll"),chatMessagesEl=$("chat-messages"),chatInput=$("chat-input"),chatSendBtn=$("chat-send"),chatMuteNote=$("chat-mute-note"),chatBadge=$("chat-badge"),chatCount=$("chat-count"),chatStatusEl=$("chat-status"),chatStatusText=$("chat-status-text"),chatNewPill=$("chat-new-pill"),chatHint=$("chat-hint"),toastEl=$("toast");
 const accountBtn=$("account-btn"),accountAvatar=$("account-avatar"),accountName=$("account-name");
 const profileAvatar=$("profile-avatar"),profileNick=$("profile-nick"),profileRole=$("profile-role"),profileDate=$("profile-date"),profileSub=$("profile-sub"),logoutBtn=$("logout-btn"),adminPanelBtn=$("admin-panel-btn"),mediaPanelBtn=$("media-panel-btn"),ownerPanelBtn=$("owner-panel-btn");
@@ -1503,8 +1373,7 @@ const mediaWho=$("media-who"),mediaOwn=$("media-own"),mediaOwnInfo=$("media-own-
 const announceBar=$("announce-bar"),announceText=$("announce-text");
 const ownerTabBtn=$("owner-tab-btn"),ownerNickLabel=$("owner-nick-label"),ownerKeyInput=$("owner-key"),ownerKeySave=$("owner-key-save"),ownerKeyState=$("owner-key-state"),ownerStats=$("owner-stats"),ownerSearch=$("owner-search"),ownerList=$("owner-list"),ownerCount=$("owner-count"),ownerRefresh=$("owner-refresh");
 const ownerSyncBox=$("owner-sync"),ownerSyncText=$("owner-sync-text"),ownerSyncRetry=$("owner-sync-retry");
-const tickerTop=$("ticker-top"),tkTrack=$("tk-track"),tkCountEl=$("tk-count"),tkToggle=$("tk-toggle");
-const tickerBottom=$("ticker-bottom"),tkTrack2=$("tk-track-2"),tkToggle2=$("tk-toggle-2");
+const tickerBand=$("ticker-band"),tkTrack=$("tk-track"),tkCountEl=$("tk-count"),tkToggle=$("tk-toggle");
 /* ============ УТИЛИТЫ ============ */
 const FAV_KEY="sharkvisuals_favorites_v1",USERS_KEY="sharkvisuals_users_v1",SESSION_KEY="sharkvisuals_session_v1",MODLOG_KEY="sharkvisuals_modlog_v1",SETTINGS_KEY="sharkvisuals_settings_v1",CHAT_LOCAL_KEY="sharkvisuals_chat_v1",MIGRATED_KEY="sharkvisuals_migrated_v1",CATALOG_KEY="sharkvisuals_catalog_local_v2",SEED_KEY="sharkvisuals_seeded_v2",OWNER_KEY_STORE="sharkvisuals_owner_key_v1";
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -1532,26 +1401,7 @@ return false;
 }
 function isLegacyHash(u){const st=u.passHash||"";return !!st&&!st.startsWith("s2:")&&!st.startsWith("g2:")}
 function downloadJson(filename,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-async function copyToClipboard(text){
-try{await navigator.clipboard.writeText(text);return true}catch(e){}
-try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}catch(e){return false}
-}
-function generatePassword(){
-const abc="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%";
-const arr=new Uint32Array(12);
-if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(arr);
-else for(let i=0;i<12;i++)arr[i]=Math.floor(Math.random()*4294967295);
-let s="";for(let i=0;i<12;i++)s+=abc[arr[i]%abc.length];
-return s;
-}
-function canChangePass(u){
-if(!account||!isStaff(account)||!u)return false;
-if(isOwner(account))return true;
-if(isOwner(u))return false;
-if(u.id===account.id)return true;
-return !isStaff(u);
-}
-/* ============ АВАТАРЫ ============ */
+/* ============ АВАТАРЫ: карта и рендер ============ */
 let avatarMap=new Map();
 function avatarFor(nick){
 const n=String(nick||"").toLowerCase();
@@ -1567,124 +1417,62 @@ function avatarInner(nick,url){
 const letter=escapeHtml(String(nick||"?").trim().slice(0,1).toUpperCase()||"?");
 return letter+(url?`<img src="${escapeHtml(url)}" alt="" onerror="this.remove()">`:"");
 }
-/* ============ ВЫСОТА ШАПКИ ============ */
-function syncHeadHeight(){
-if(!headerShell)return;
-const h=Math.ceil(headerShell.getBoundingClientRect().height);
-document.documentElement.style.setProperty("--head-h",h+"px");
-}
-/* ============ ЛЕНТА НИКОВ ============ */
-const TK_TOKENS=["SHARKVISUALS","КОНФИГИ 1.21","PVP READY","FPS BOOST","ОПЛАТА FUNPAY","ЧАТ СООБЩЕСТВА","МЕДИА-АВТОРЫ","SHARKGRIEF.PW"];
-let tkScheduled=0;
+/* ============ ЛЕНТА НИКОВ · только просмотр ============ */
+let tkTimer=0;
 function tkRoleTag(r){return r==="owner"?"ВЛАДЕЛЕЦ":r==="admin"?"АДМИН":r==="media"?"МЕДИА":""}
-function tickerItems(){
-const list=users.slice().sort((a,b)=>{
-const rank=u=>isOwner(u)?0:u.role==="admin"?1:u.role==="media"?2:3;
-return rank(a)-rank(b)||a.nick.localeCompare(b.nick,"ru");
-});
-const items=list.map(u=>({kind:"user",nick:u.nick,role:u.role}));
-let i=0;
-while(items.length<10){items.push({kind:"token",text:TK_TOKENS[i%TK_TOKENS.length]});i++}
-return items;
+function tkRank(u){return isOwner(u)?0:u.role==="admin"?1:u.role==="media"?2:3}
+function tickerGroupHTML(){
+const sorted=users.slice().sort((a,b)=>tkRank(a)-tkRank(b)||a.nick.localeCompare(b.nick,"ru"));
+let items=sorted.map(u=>({nick:u.nick,role:u.role}));
+if(!items.length){
+items=[{nick:"SharkVisuals",role:""},{nick:"mc.SharkGrief.pw",role:""},{nick:"Конфиги 1.21",role:""},{nick:"FunPay",role:""}];
 }
-function tickerGroupHTML(items){
+const base=items.slice();
+let guard=0;
+while(items.length<16&&guard++<40)items=items.concat(base);
 return items.map(it=>{
-if(it.kind==="token")return `<span class="tk-token">${escapeHtml(it.text)}</span><span class="tk-dot" aria-hidden="true"></span>`;
 const url=avatarFor(it.nick);
 const letter=escapeHtml(String(it.nick||"?").trim().slice(0,1).toUpperCase()||"?");
 const tag=tkRoleTag(it.role);
-return `<button class="tk-item ${it.role}" type="button" data-nick="${escapeHtml(it.nick)}" title="Карточка участника ${escapeHtml(it.nick)}">`+
-`<span class="tk-ava">${letter}${url?`<img src="${escapeHtml(url)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span>`+
-`<span class="tk-nick">${escapeHtml(it.nick)}</span>`+
-(tag?`<span class="tk-tag">${tag}</span>`:"")+
-`</button><span class="tk-dot" aria-hidden="true"></span>`;
+const cls=it.role==="owner"?"owner":it.role==="admin"?"admin":it.role==="media"?"media":"";
+return '<span class="tk-item '+cls+'">'+
+'<span class="tk-ava"><i>'+letter+'</i>'+(url?'<img src="'+escapeHtml(url)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>'+
+'<span class="tk-nick">'+escapeHtml(it.nick)+'</span>'+
+(tag?'<span class="tk-tag">'+tag+'</span>':'')+
+'</span><span class="tk-dot"></span>';
 }).join("");
 }
-function measureTicker(track,speed){
-const group=track.firstElementChild;
-if(!group)return;
-const w=group.getBoundingClientRect().width;
+function measureTicker(){
+if(!tkTrack)return;
+const g=tkTrack.firstElementChild;
+if(!g)return;
+const w=g.getBoundingClientRect().width;
 if(w<40)return;
-const dur=Math.max(16,Math.min(220,w/speed));
-track.style.setProperty("--tk-dur",dur.toFixed(1)+"s");
+const dur=Math.max(20,Math.min(260,w/68));
+tkTrack.style.setProperty("--tk-dur",dur.toFixed(1)+"s");
 }
 function buildTicker(){
-const items=tickerItems();
-const html=`<div class="tk-group">${tickerGroupHTML(items)}</div>`;
+if(!tkTrack)return;
+const html='<div class="tk-group">'+tickerGroupHTML()+'</div>';
 tkTrack.innerHTML=html+html;
-tkTrack2.innerHTML=html+html;
 const n=users.length;
-tkCountEl.textContent=n+" "+plural(n,["НИК","НИКА","НИКОВ"]);
-requestAnimationFrame(()=>{measureTicker(tkTrack,72);measureTicker(tkTrack2,54)});
+if(tkCountEl)tkCountEl.textContent=n+" "+plural(n,["НИК","НИКА","НИКОВ"]);
+requestAnimationFrame(measureTicker);
 }
 function scheduleTicker(){
-if(tkScheduled)return;
-tkScheduled=setTimeout(()=>{tkScheduled=0;buildTicker()},120);
+if(tkTimer)return;
+tkTimer=setTimeout(()=>{tkTimer=0;buildTicker()},120);
 }
-function wireTicker(band,track,btn){
-btn.addEventListener("click",()=>{
-const paused=band.classList.toggle("paused");
-btn.setAttribute("aria-pressed",paused?"true":"false");
-btn.setAttribute("aria-label",paused?"Продолжить ленту":"Пауза ленты");
-btn.innerHTML=paused
+if(tkToggle){
+tkToggle.addEventListener("click",()=>{
+const paused=tickerBand.classList.toggle("paused");
+tkToggle.setAttribute("aria-pressed",paused?"true":"false");
+tkToggle.setAttribute("aria-label",paused?"Продолжить ленту":"Пауза ленты");
+tkToggle.innerHTML=paused
 ?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>'
 :'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg>';
 });
-track.addEventListener("click",e=>{
-const it=e.target.closest("[data-nick]");
-if(!it)return;
-openUserCard(it.dataset.nick);
-});
 }
-/* ============ КАРТОЧКА УЧАСТНИКА ============ */
-let userCardNick="";
-function findUser(nick){const n=String(nick||"").toLowerCase();return users.find(u=>u.nick.toLowerCase()===n)||null}
-function renderUserCard(){
-const u=findUser(userCardNick);
-if(!u){userBackdrop.classList.contains("is-open")&&closeBackdrop(userBackdrop);return}
-const role=u.role;
-userCover.className="user-cover"+(role==="owner"?" owner":role==="media"?" media":"");
-userAva.className="user-ava"+(role==="owner"?" owner":role==="media"?" media":"");
-userAva.innerHTML=avatarInner(u.nick,u.avatarUrl);
-userTitle.textContent=u.nick;
-userRoleEl.innerHTML=rolePill(u.role);
-const cfgs=catalog.filter(i=>i.ownerId===u.id);
-userSub.textContent=`в проекте с ${new Date(u.createdAt).toLocaleDateString("ru-RU")}${u.mcNick?" · MC: "+u.mcNick:""}`;
-const status=isOwner(u)?"Защищён":isBanned(u)?"Бан":(u.mutedUntil>Date.now()?"Мут":"Активен");
-userStats.innerHTML=
-`<div class="user-stat"><span>Заходы</span><b>${u.visits||0}</b></div>`+
-`<div class="user-stat"><span>Наиграно</span><b>${fmtDuration(u.totalSeconds||0)}</b></div>`+
-`<div class="user-stat"><span>Статус</span><b>${status}</b></div>`;
-userConfigs.innerHTML=cfgs.length
-?cfgs.map(i=>`<div class="user-cfg"><div><b>${escapeHtml(i.name)}</b><span>${TYPE_LABEL[i.type]||i.type} · ${fmtPrice(i.price)}</span></div><button class="mini-btn gold" type="button" data-cfg="${escapeHtml(i.id)}">FunPay ↗</button></div>`).join("")
-:`<div class="user-empty">${u.role==="media"?"Автор ещё не выложил конфиг":"Участник не публикует конфиги"}</div>`;
-userPass.hidden=!canChangePass(u);
-}
-function openUserCard(nick){
-const u=findUser(nick);
-if(!u){showToast("Аккаунт не найден в текущем списке");return}
-userCardNick=u.nick;
-renderUserCard();
-openBackdrop(userBackdrop);
-}
-userClose.addEventListener("click",()=>closeBackdrop(userBackdrop));
-userCopy.addEventListener("click",async()=>{
-const ok=await copyToClipboard(userCardNick);
-showToast(ok?"Ник скопирован: "+userCardNick:"Не удалось скопировать");
-});
-userPass.addEventListener("click",()=>{
-const u=findUser(userCardNick);
-if(!u)return;
-closeBackdrop(userBackdrop);
-openPassModal(u);
-});
-userConfigs.addEventListener("click",e=>{
-const b=e.target.closest("[data-cfg]");
-if(!b)return;
-const it=catalog.find(x=>x.id===b.dataset.cfg);
-if(it&&it.funpayUrl){window.open(it.funpayUrl,"_blank","noopener");showToast("Открываю лот FunPay: "+it.name)}
-else showToast("Ссылка на FunPay не указана");
-});
 /* ============ КАТАЛОГ ============ */
 const TYPE_LABEL={pvp:"PvP-конфиг",fps:"FPS-конфиг",server:"Под сервер",visual:"Визуальный"};
 const PERF_LABEL={low:"Низкая",medium:"Средняя",high:"Высокая"};
@@ -1723,7 +1511,6 @@ t2.clear();
 if(list&&list.length){catalog=list.map(normCatItem);saveCatalogLocal()}
 else if(!loadCatalogLocal()){catalog=SEED_CONFIGS.map(x=>Object.assign({},x));saveCatalogLocal()}
 paintCatalogCounts();renderCatalog();renderAdminCatalog();
-if(userBackdrop.classList.contains("is-open"))renderUserCard();
 }
 /* ============ ИЗБРАННОЕ ============ */
 let favorites=new Set();
@@ -1747,7 +1534,7 @@ t.clear();
 updateChatHint();updateAnnouncement();
 }
 function updateChatHint(){if(!chatHint)return;const parts=[];if(settings.autoMute)parts.push(`ссылки → мут ${settings.muteMinutes} мин.`);if(settings.slowMode>0)parts.push(`слоу-режим ${settings.slowMode} с.`);if(settings.chatLocked)parts.push("чат закрыт администрацией");parts.push("медиа: только ссылки funpay.com");chatHint.textContent="Правила: "+parts.join(" ")}
-function updateAnnouncement(){const t=(settings.announcement||"").trim();announceText.textContent=t;announceBar.hidden=!t;syncHeadHeight()}
+function updateAnnouncement(){const t=(settings.announcement||"").trim();announceText.textContent=t;announceBar.hidden=!t}
 let modlog=[];
 function loadModlogLocal(){try{const raw=JSON.parse(safeGet(MODLOG_KEY)||"[]");if(Array.isArray(raw))modlog=raw}catch(e){modlog=[]}}
 async function addModlog(text){const entry={time:new Date().toISOString(),actor:account?account.nick:"system",text};modlog.unshift(entry);if(modlog.length>120)modlog.length=120;safeSet(MODLOG_KEY,JSON.stringify(modlog));if(sb&&remoteModlog){try{await sb.from("sv_modlog").insert({actor:entry.actor,text})}catch(e){}}renderAdminLog()}
@@ -1786,6 +1573,7 @@ if(isChatOpen())renderChat(false);
 scheduleTicker();
 }
 }catch(e){}}
+/* Надёжная загрузка списка: 3 попытки, растущий таймаут, без потери данных при сбое */
 async function fetchRemoteUsers(){
 const waits=[12000,18000,26000];
 let lastErr="";
@@ -1881,7 +1669,6 @@ usersSync={ok:false,at:usersSync.at,err:res.err,count:null,partial:false,busy:fa
 }
 renderAdminOverview();renderAdminUsers();renderOwnerPanel();updateAccountUI();if(account)renderProfile();
 if(isChatOpen())renderChat(false);
-if(userBackdrop.classList.contains("is-open"))renderUserCard();
 scheduleTicker();
 if(adminUsersUpdated)adminUsersUpdated.textContent=usersSync.ok?("обновлено "+fmtTime(new Date(usersSync.at).toISOString())):"нет связи с сервером";
 }
@@ -1898,7 +1685,7 @@ if(!e2){u.role="admin";upsertLocalUser(u);rolesMap.set(u.nick.toLowerCase(),"adm
 }
 /* ============ НАВИГАЦИЯ ============ */
 const nav=$("nav"),burger=$("burger");
-function setView(view){state.view=view;document.querySelectorAll(".view").forEach(v=>v.classList.remove("is-active"));const t=$("view-"+view);if(t)t.classList.add("is-active");document.querySelectorAll(".nav-link[data-view]").forEach(b=>b.classList.toggle("is-active",b.dataset.view===view));nav.classList.remove("is-open");burger.setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"smooth"});if(view==="catalog")renderCatalog();syncHeadHeight()}
+function setView(view){state.view=view;document.querySelectorAll(".view").forEach(v=>v.classList.remove("is-active"));const t=$("view-"+view);if(t)t.classList.add("is-active");document.querySelectorAll(".nav-link[data-view]").forEach(b=>b.classList.toggle("is-active",b.dataset.view===view));nav.classList.remove("is-open");burger.setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"smooth"});if(view==="catalog")renderCatalog();requestAnimationFrame(measureTicker)}
 document.querySelectorAll(".nav-link[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 $("logo-home").addEventListener("click",e=>{e.preventDefault();setView("home")});
 $("footer-logo").addEventListener("click",e=>{e.preventDefault();setView("home");window.scrollTo({top:0,behavior:"smooth"})});
@@ -1916,7 +1703,7 @@ if(heroArt){const svg=heroArt.querySelector("svg");heroArt.addEventListener("mou
 let adminTimer=null;
 function openBackdrop(el){el.classList.add("is-open");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function closeBackdrop(el){el.classList.remove("is-open");el.setAttribute("aria-hidden","true");if(el===adminBackdrop&&adminTimer){clearInterval(adminTimer);adminTimer=null}if(!document.querySelector(".modal-backdrop.is-open"))document.body.style.overflow=""}
-[modalBackdrop,authBackdrop,avatarBackdrop,passBackdrop,userBackdrop,profileBackdrop,chatBackdrop,adminBackdrop,mediaBackdrop].forEach(b=>b.addEventListener("click",e=>{if(e.target===b)closeBackdrop(b)}));
+[modalBackdrop,authBackdrop,avatarBackdrop,profileBackdrop,chatBackdrop,adminBackdrop,mediaBackdrop].forEach(b=>b.addEventListener("click",e=>{if(e.target===b)closeBackdrop(b)}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const open=[...document.querySelectorAll(".modal-backdrop.is-open")];if(open.length){closeBackdrop(open[open.length-1])}}});
 /* ============ КАТАЛОГ: РЕНДЕР ============ */
 const catalogGrid=$("catalog-grid"),statVisible=$("stat-visible"),searchInput=$("search-input"),sortSelect=$("sort-select");
@@ -2037,7 +1824,7 @@ finally{authBusy=false;authSubmit.disabled=false;authSubmit.classList.remove("is
 });
 function updateAccountUI(){if(account){accountName.textContent=account.nick;accountAvatar.innerHTML=avatarInner(account.nick,account.avatarUrl);accountBtn.classList.toggle("is-owner",isOwner(account))}else{accountName.textContent="Войти";accountAvatar.textContent="?";accountBtn.classList.remove("is-owner")}}
 accountBtn.addEventListener("click",()=>{if(account)openProfile();else openAuth()});
-/* ============ АВАТАР ============ */
+/* ============ АВАТАР: модалка и сохранение ============ */
 let avatarDraft="";
 function renderAvatarPreview(){avatarPreview.innerHTML=avatarInner(account?account.nick:"?",avatarDraft)}
 function openAvatar(){
@@ -2106,7 +1893,6 @@ upsertLocalUser(account);
 updateAccountUI();renderProfile();
 if(isChatOpen())renderChat(false);
 renderOwnerPanel();renderAdminUsers();scheduleTicker();
-if(userBackdrop.classList.contains("is-open"))renderUserCard();
 if(remoteUsers&&account.id){
 const ok=await updateUserRemote(account,{avatar_url:val});
 if(!ok){
@@ -2138,65 +1924,6 @@ const ok=await saveAvatar("");
 avatarRemove.disabled=false;
 if(ok){avatarDraft="";renderAvatarPreview();closeBackdrop(avatarBackdrop);showToast("Аватар убран")}
 });
-/* ============ СМЕНА ПАРОЛЯ ============ */
-let passTargetId=null,passBusy=false;
-function openPassModal(u){
-if(!canChangePass(u)){showToast("Недостаточно прав для смены пароля");return}
-passTargetId=u.id;
-passTargetEl.innerHTML=`${avaHTML(u.nick)}<b>${escapeHtml(u.nick)}</b>${rolePill(u.role)}${account&&u.id===account.id?'<span class="role-pill">Это вы</span>':""}`;
-passForm.reset();passError.textContent="";
-passNew.type="password";passConfirm.type="password";passToggle.textContent="Показать";
-passNote.textContent=isOwner(account)
-?"Владелец меняет пароль сразу на сервере. Передай новый пароль игроку — старый перестанет работать."
-:"Админ может менять пароли игроков и медиа. Свой пароль тоже можно сменить здесь.";
-openBackdrop(passBackdrop);
-setTimeout(()=>passNew.focus(),110);
-}
-passClose.addEventListener("click",()=>closeBackdrop(passBackdrop));
-passToggle.addEventListener("click",()=>{
-const show=passNew.type==="password";
-passNew.type=show?"text":"password";passConfirm.type=show?"text":"password";
-passToggle.textContent=show?"Скрыть":"Показать";
-});
-passGen.addEventListener("click",()=>{
-const p=generatePassword();
-passNew.value=p;passConfirm.value=p;
-passNew.type="text";passConfirm.type="text";passToggle.textContent="Скрыть";
-passError.textContent="";
-showToast("Пароль сгенерирован — скопируй и передай игроку");
-});
-passCopy.addEventListener("click",async()=>{
-if(!passNew.value){showToast("Сначала введи или сгенерируй пароль");return}
-const ok=await copyToClipboard(passNew.value);
-showToast(ok?"Пароль скопирован в буфер обмена":"Не удалось скопировать — выдели вручную");
-});
-passForm.addEventListener("submit",async e=>{
-e.preventDefault();
-if(passBusy)return;
-passError.textContent="";
-const u=users.find(x=>x.id===passTargetId);
-if(!u){passError.textContent="Аккаунт не найден — обнови список";return}
-if(!canChangePass(u)){passError.textContent="Недостаточно прав для смены пароля";return}
-const v=passNew.value.trim(),c=passConfirm.value.trim();
-if(v.length<4){passError.textContent="Пароль слишком короткий (мин. 4 символа)";return}
-if(v!==c){passError.textContent="Пароли не совпадают";return}
-passBusy=true;passSubmit.disabled=true;passSubmit.classList.add("is-loading");
-const prev=passSubmit.textContent;passSubmit.textContent="Сохраняем…";
-try{
-if(isOwner(account)){await ownerAction("pass",u,v)}
-else{
-const ph=await hashPass(v);
-const ok=await updateUserRemote(u,{pass_hash:ph,pass_salt:""});
-if(!ok)throw new Error("Сервер отклонил смену пароля");
-u.passHash=ph;u.passSalt="";u.pass="";upsertLocalUser(u);
-}
-addModlog(`Смена пароля: ${u.nick}`);
-closeBackdrop(passBackdrop);
-showToast(`Пароль обновлён для ${u.nick}`);
-await refreshUsers();
-}catch(err){passError.textContent=err.message||"Не удалось сменить пароль"}
-finally{passBusy=false;passSubmit.disabled=false;passSubmit.classList.remove("is-loading");passSubmit.textContent=prev}
-});
 /* ============ СТАТИСТИКА ============ */
 let statsTimer=null,statsSyncTimer=null,sessionStart=0;
 function commitSession(){if(account&&sessionStart){account.totalSeconds=(account.totalSeconds||0)+Math.floor((Date.now()-sessionStart)/1000);sessionStart=Date.now()}}
@@ -2225,10 +1952,10 @@ updateStats()}
 function openProfile(){if(!account){openAuth();return}renderProfile();openBackdrop(profileBackdrop)}
 $("profile-close").addEventListener("click",()=>closeBackdrop(profileBackdrop));
 $("profile-theme-btn").addEventListener("click",()=>{if(!account)return;account.bannerTheme=((account.bannerTheme||0)+1)%3;applyBannerTheme(account.bannerTheme);updateUserRemote(account,{banner_theme:account.bannerTheme});showToast("Оформление изменено")});
-mcSave.addEventListener("click",()=>{if(!account)return;const n=mcNick.value.trim().slice(0,16);account.mcNick=n;updateUserRemote(account,{mc_nick:n});statsNick.textContent=n||account.nick;showToast(n?"Ник Minecraft сохранён":"Ник Minecraft очищен");scheduleTicker()});
-logoutBtn.addEventListener("click",async()=>{if(!confirm("Выйти из аккаунта?"))return;await pushStats();stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(mediaBackdrop);closeBackdrop(avatarBackdrop);closeBackdrop(passBackdrop);closeBackdrop(userBackdrop);updateAccountUI();scheduleTicker();showToast("Вы вышли из аккаунта")});
-function forceLogoutBanned(){stopStatsTimer();account=null;session=null;saveSession();[profileBackdrop,adminBackdrop,chatBackdrop,mediaBackdrop,avatarBackdrop,passBackdrop,userBackdrop].forEach(closeBackdrop);updateAccountUI();showToast("Ваш аккаунт заблокирован администрацией")}
-function forceLogoutDeleted(){stopStatsTimer();account=null;session=null;saveSession();[profileBackdrop,adminBackdrop,mediaBackdrop,avatarBackdrop,passBackdrop,userBackdrop].forEach(closeBackdrop);updateAccountUI();showToast("Аккаунт был удалён администратором")}
+mcSave.addEventListener("click",()=>{if(!account)return;const n=mcNick.value.trim().slice(0,16);account.mcNick=n;updateUserRemote(account,{mc_nick:n});statsNick.textContent=n||account.nick;showToast(n?"Ник Minecraft сохранён":"Ник Minecraft очищен")});
+logoutBtn.addEventListener("click",async()=>{if(!confirm("Выйти из аккаунта?"))return;await pushStats();stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(mediaBackdrop);closeBackdrop(avatarBackdrop);updateAccountUI();scheduleTicker();showToast("Вы вышли из аккаунта")});
+function forceLogoutBanned(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(chatBackdrop);closeBackdrop(mediaBackdrop);closeBackdrop(avatarBackdrop);updateAccountUI();showToast("Ваш аккаунт заблокирован администрацией")}
+function forceLogoutDeleted(){stopStatsTimer();account=null;session=null;saveSession();closeBackdrop(profileBackdrop);closeBackdrop(adminBackdrop);closeBackdrop(mediaBackdrop);closeBackdrop(avatarBackdrop);updateAccountUI();showToast("Аккаунт был удалён администратором")}
 /* ============ МЕДИА-ПАНЕЛЬ ============ */
 const medF={name:$("med-f-name"),type:$("med-f-type"),perf:$("med-f-perf"),price:$("med-f-price"),funpay:$("med-f-funpay"),version:$("med-f-version"),extra:$("med-f-extra"),img:$("med-f-img"),c1:$("med-f-c1"),c2:$("med-f-c2"),desc:$("med-f-desc")};
 let medEditId=null;
@@ -2314,7 +2041,7 @@ if(!chatPollTimer){chatPollTimer=setInterval(()=>{pollTick++;const open=isChatOp
 t.clear();chatConnecting=false;
 }
 function initChat(){if(chatInitialized)return;chatInitialized=true;loadLocalChat();renderChat(true);setChatStatus("local","Локально");connectChat()}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(remoteChat)pollChat();autoReconnect()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(remoteChat)pollChat();autoReconnect();measureTicker()}});
 function renderMessageHTML(m){const self=account&&m.nick&&m.nick.toLowerCase()===account.nick.toLowerCase()&&!m.isSystem;const cls=["chat-msg"];if(self)cls.push("is-self");if(m.isAdmin)cls.push("is-admin");if(m.isSystem)cls.push("is-system");if(m.pending&&!m.failed)cls.push("is-pending");if(m.failed)cls.push("is-failed");
 const aRole=authorRole(m);
 if(aRole==="owner"&&!m.isSystem)cls.push("is-owner-msg");
@@ -2324,16 +2051,15 @@ const del=canDel?`<button class="msg-del" data-delmsg="${m.id}" title="Удал�
 if(m.isSystem){return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-text"><span class="chat-msg-time">${fmtTime(m.createdAt)}</span>${escapeHtml(m.text)}</div></div>`}
 let st="";if(m.pending&&!m.failed)st=`<div class="chat-msg-state">Отправляется…</div>`;if(m.failed)st=`<div class="chat-msg-state">Не отправлено <button class="chat-retry" type="button" data-retry="${m.id}">Повторить</button></div>`;
 const pill=aRole==="owner"?'<span class="chat-role is-owner">Владелец</span>':aRole==="media"?'<span class="chat-role is-media">Медиа</span>':(m.isAdmin||aRole==="admin")?'<span class="chat-role">Админ</span>':"";
-return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-head">${avaHTML(m.nick)}<b><button class="nick-btn" type="button" data-user="${escapeHtml(m.nick)}">${escapeHtml(m.nick)}</button></b>${pill}<span class="chat-msg-time">${fmtTime(m.createdAt)}</span></div><div class="chat-msg-text">${escapeHtml(m.text)}</div>${st}</div>`}
+return`<div class="${cls.join(" ")}">${del}<div class="chat-msg-head">${avaHTML(m.nick)}<b>${escapeHtml(m.nick)}</b>${pill}<span class="chat-msg-time">${fmtTime(m.createdAt)}</span></div><div class="chat-msg-text">${escapeHtml(m.text)}</div>${st}</div>`}
 function renderChat(forceBottom){if(!chatMessagesEl)return;const wasNear=nearBottom();if(!chatMessages.length){chatMessagesEl.innerHTML=`<div class="chat-empty">Пока нет сообщений. Будьте первым!</div>`;chatCount.textContent="";updateChatBadge();return}chatMessagesEl.innerHTML=chatMessages.map(renderMessageHTML).join("");chatCount.textContent=chatMessages.length+" "+plural(chatMessages.length,["сообщение","сообщения","сообщений"]);if(forceBottom||wasNear){scrollChatToBottom();newWhileUp=0;updateNewPill()}updateChatBadge()}
 function updateNewPill(){if(!chatNewPill)return;if(newWhileUp>0&&isChatOpen()){chatNewPill.hidden=false;chatNewPill.textContent=`↓ Новые сообщения (${newWhileUp})`}else chatNewPill.hidden=true}
 chatNewPill.addEventListener("click",()=>{newWhileUp=0;updateNewPill();scrollChatToBottom()});
 chatScroll.addEventListener("scroll",()=>{if(nearBottom()){newWhileUp=0;updateNewPill()}});
 function updateChatBadge(){if(chatUnread>0){chatBadge.textContent=chatUnread>99?"99+":String(chatUnread);chatBadge.hidden=false}else chatBadge.hidden=true}
-async function refreshSelfMute(){if(!account||!remoteUsers)return;try{const{data}=await sb.from("sv_users").select("nick,muted_until,role,banned_until,premium,avatar_url").eq("id",account.id).maybeSingle();if(data){
+async function refreshSelfMute(){if(!account||!remoteUsers)return;try{const{data}=await sb.from("sv_users").select("nick,muted_until,role,banned_until,premium").eq("id",account.id).maybeSingle();if(data){
 if(data.nick&&data.nick!==account.nick){account.nick=data.nick;saveSession();updateAccountUI();scheduleTicker()}
 account.mutedUntil=Number(data.muted_until)||0;account.bannedUntil=Number(data.banned_until)||0;account.premium=!!data.premium;
-if(typeof data.avatar_url==="string"&&data.avatar_url!==account.avatarUrl){account.avatarUrl=data.avatar_url;avatarMap.set(account.nick.toLowerCase(),data.avatar_url);updateAccountUI();if(isChatOpen())renderChat(false);scheduleTicker()}
 if(data.role&&data.role!==account.role){account.role=data.role;rolesMap.set(account.nick.toLowerCase(),data.role);renderProfile();scheduleTicker();showToast(data.role==="owner"?"Вам переданы права владельца":data.role==="admin"?"Вам выдана роль админа":data.role==="media"?"Вам выдана роль медиа":"Роль изменена администратором")}
 if(isBanned(account)){forceLogoutBanned();return}
 updateMuteNote();renderProfile()}}catch(e){}}
@@ -2378,8 +2104,6 @@ if(remoteUsers)refreshSelfMute();
 chatSendBtn.addEventListener("click",sendChat);
 chatInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
 chatMessagesEl.addEventListener("click",async e=>{
-const nb=e.target.closest("[data-user]");
-if(nb){openUserCard(nb.dataset.user);return}
 const retry=e.target.closest("[data-retry]");
 if(retry){const m=chatMessages.find(x=>x.id===retry.dataset.retry);if(m&&m.failed){m.failed=false;renderChat(false);deliverMessage(m)}return}
 const del=e.target.closest("[data-delmsg]");
@@ -2586,35 +2310,25 @@ function renderAdminOverview(){const tu=users.length,ta=users.filter(u=>u.role==
 adminStats.innerHTML=`${to?`<div class="admin-stat gold"><span>Владелец</span><b>${escapeHtml((users.find(isOwner)||{}).nick||"—")}</b></div>`:""}<div class="admin-stat"><span>Пользователей</span><b>${tu}</b></div><div class="admin-stat"><span>Админов</span><b>${ta}</b></div><div class="admin-stat"><span>Медиа</span><b>${tmed}</b></div><div class="admin-stat"><span>В муте</span><b>${tm}</b></div><div class="admin-stat"><span>В бане</span><b>${tb}</b></div><div class="admin-stat"><span>Конфигов</span><b>${catalog.length}</b></div><div class="admin-stat"><span>Сообщений</span><b id="admin-stat-msgs">${remoteChat?"…":chatMessages.length}</b></div>`;
 if(remoteChat&&sb){sb.from("messages").select("id",{count:"exact",head:true}).then(({count})=>{const el=$("admin-stat-msgs");if(el&&typeof count==="number")el.textContent=count}).catch(()=>{})}
 if(adminModeNote){
-if(usersSync.ok&&!usersSync.partial){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Ники всех аккаунтов автоматически попадают в бегущую строку под шапкой. Владелец защищён триггерами базы."}
+if(usersSync.ok&&!usersSync.partial){adminModeNote.className="admin-note";adminModeNote.textContent="Пользователи, каталог конфигов, муты, баны и настройки хранятся в Supabase и видны на всех ПК. Ники всех аккаунтов автоматически крутятся в ленте над футером — только просмотр, без переходов в профиль. Владелец защищён триггерами базы."}
 else if(usersSync.partial){adminModeNote.className="admin-note is-warn";adminModeNote.textContent=`База сообщает ${usersSync.count} аккаунтов, но отдаёт ${users.length}. Проверьте политику SELECT таблицы sv_users для роли anon — она должна разрешать чтение всех строк.`}
 else{adminModeNote.className="admin-note is-warn";adminModeNote.textContent=(usersSync.err?usersSync.err+". ":"")+"Показаны данные этого браузера. Нажмите «Обновить данные», чтобы повторить запрос к серверу."}
 }}
-function renderAdminUsers(){
-const f=users.slice().sort((a,b)=>(isOwner(a)?-1:isOwner(b)?1:a.nick.localeCompare(b.nick,"ru")));
-adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
+function renderAdminUsers(){const f=users.slice().sort((a,b)=>(isOwner(a)?-1:isOwner(b)?1:a.nick.localeCompare(b.nick,"ru")));adminUsersCount.textContent=f.length+" "+plural(f.length,["пользователь","пользователя","пользователей"]);
 if(!f.length){adminUsersTable.innerHTML=`<tr><td colspan="5" class="admin-empty">Пользователей пока нет</td></tr>`;return}
 const staffCount=users.filter(isStaff).length;
-adminUsersTable.innerHTML=f.map(u=>{
-const muted=u.mutedUntil&&u.mutedUntil>Date.now();
-const banned=isBanned(u);
-const self=account&&u.id===account.id;
-const own=isOwner(u);
-const lastStaff=isStaff(u)&&staffCount<=1;
+adminUsersTable.innerHTML=f.map(u=>{const muted=u.mutedUntil&&u.mutedUntil>Date.now();const banned=isBanned(u);const self=account&&u.id===account.id;const own=isOwner(u);const lastStaff=isStaff(u)&&staffCount<=1;
 const status=own?'<span class="status-owner">🔒 Защищён</span>':banned?`<span class="status-ban">Бан ${u.bannedUntil>Date.now()+365*24*3600*1000?"навсегда":"до "+fmtDateTime(u.bannedUntil)}</span>`:muted?`<span class="status-muted">Мут до ${fmtTime(new Date(u.mutedUntil).toISOString())}</span>`:'<span class="status-ok">Активен</span>';
-const parts=[];
-if(canChangePass(u))parts.push(`<button class="mini-btn gold" type="button" data-a="pass" data-id="${u.id}" title="Сменить пароль">Пароль</button>`);
-if(!own){
-parts.push(muted?`<button class="mini-btn" type="button" data-a="unmute" data-id="${u.id}">Размутить</button>`:`<button class="mini-btn warn" type="button" data-a="mute" data-id="${u.id}">Мут ${settings.muteMinutes}м</button>`);
-parts.push(banned?`<button class="mini-btn" type="button" data-a="unban" data-id="${u.id}">Разбанить</button>`:`<button class="mini-btn danger" type="button" data-a="ban" data-id="${u.id}">Бан 24ч</button>`);
-parts.push(`<button class="mini-btn star ${u.premium?"on":""}" type="button" data-a="prem" data-id="${u.id}" title="Премиум">★</button>`);
-parts.push(u.role!=="admin"?`<button class="mini-btn" type="button" data-a="promote" data-id="${u.id}">В админы</button>`:`<button class="mini-btn" type="button" data-a="demote" data-id="${u.id}" ${lastStaff?'disabled title="Последний админ"':""}>Снять админа</button>`);
-parts.push(u.role!=="media"?`<button class="mini-btn violet" type="button" data-a="tomedia" data-id="${u.id}">В медиа</button>`:`<button class="mini-btn violet" type="button" data-a="unmedia" data-id="${u.id}">Снять медиа</button>`);
-if(!self&&!lastStaff)parts.push(`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`);
-}
-return`<tr class="${own?"row-owner":""}"><td><span class="admin-nick">${avaHTML(u.nick)}<button type="button" data-a="card" data-id="${u.id}">${escapeHtml(u.nick)}</button></span> ${rolePill(u.role)}${u.premium?' <span class="role-pill" style="color:var(--amber)">★ Premium</span>':""}${self?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
+const actions=own?'<span class="admin-mc">Доступно только владельцу</span>':`
+${muted?`<button class="mini-btn" type="button" data-a="unmute" data-id="${u.id}">Размутить</button>`:`<button class="mini-btn warn" type="button" data-a="mute" data-id="${u.id}">Мут ${settings.muteMinutes}м</button>`}
+${banned?`<button class="mini-btn" type="button" data-a="unban" data-id="${u.id}">Разбанить</button>`:`<button class="mini-btn danger" type="button" data-a="ban" data-id="${u.id}">Бан 24ч</button>`}
+<button class="mini-btn star ${u.premium?"on":""}" type="button" data-a="prem" data-id="${u.id}" title="Премиум">★</button>
+${u.role!=="admin"?`<button class="mini-btn" type="button" data-a="promote" data-id="${u.id}">В админы</button>`:`<button class="mini-btn" type="button" data-a="demote" data-id="${u.id}" ${lastStaff?'disabled title="Последний админ"':""}>Снять админа</button>`}
+${u.role!=="media"?`<button class="mini-btn violet" type="button" data-a="tomedia" data-id="${u.id}">В медиа</button>`:`<button class="mini-btn violet" type="button" data-a="unmedia" data-id="${u.id}">Снять медиа</button>`}
+${(!self&&!lastStaff)?`<button class="mini-btn danger" type="button" data-a="del" data-id="${u.id}">Удалить</button>`:""}`;
+return`<tr class="${own?"row-owner":""}"><td>${avaHTML(u.nick)}<b>${escapeHtml(u.nick)}</b> ${rolePill(u.role)}${u.premium?' <span class="role-pill" style="color:var(--amber)">★ Premium</span>':""}${self?' <span class="role-pill">Это вы</span>':""}${u.mcNick?`<span class="admin-mc">MC: ${escapeHtml(u.mcNick)}</span>`:""}</td>
 <td>${u.visits||0}</td><td>${fmtDuration(u.totalSeconds||0)}</td><td>${status}</td>
-<td><div class="admin-actions">${parts.join("")}</div></td></tr>`}).join("")}
+<td><div class="admin-actions">${actions}</div></td></tr>`}).join("")}
 function renderAdminLog(){if(!adminLogEl)return;if(!modlog.length){adminLogEl.innerHTML=`<div class="admin-empty">Журнал пуст</div>`;return}adminLogEl.innerHTML=modlog.map(e=>`<div class="log-row"><span class="log-time">${fmtTime(e.time)}</span>${e.actor?`<span class="log-actor">${escapeHtml(e.actor)}</span>`:""}<span>${escapeHtml(e.text)}</span></div>`).join("")}
 let catEditId=null;
 const catF={name:$("cat-f-name"),type:$("cat-f-type"),perf:$("cat-f-perf"),price:$("cat-f-price"),funpay:$("cat-f-funpay"),version:$("cat-f-version"),client:$("cat-f-client"),extra:$("cat-f-extra"),img:$("cat-f-img"),c1:$("cat-f-c1"),c2:$("cat-f-c2"),desc:$("cat-f-desc")};
@@ -2675,14 +2389,9 @@ adminClose.addEventListener("click",()=>closeBackdrop(adminBackdrop));
 $("admin-refresh-users").addEventListener("click",async()=>{await refreshUsers();showToast(usersSync.ok?"Список обновлён с сервера":"Сервер не отвечает")});
 $("admin-refresh-all").addEventListener("click",async()=>{await refreshUsers();await refreshModlog();await loadRemoteSettings();await loadCatalog();showToast("Данные обновлены")});
 $("admin-refresh-log").addEventListener("click",async()=>{await refreshModlog();showToast("Журнал обновлён")});
-adminUsersTable.addEventListener("click",async e=>{
-const btn=e.target.closest("[data-a]");if(!btn||btn.disabled)return;
-const u=users.find(x=>x.id===btn.dataset.id);if(!u)return;
-const a=btn.dataset.a;
-if(a==="card"){openUserCard(u.nick);return}
-if(a==="pass"){openPassModal(u);return}
+adminUsersTable.addEventListener("click",async e=>{const btn=e.target.closest("[data-a]");if(!btn||btn.disabled)return;const u=users.find(x=>x.id===btn.dataset.id);if(!u)return;
 if(isOwner(u)){showToast("Владелец защищён — действие недоступно");return}
-btn.disabled=true;
+const a=btn.dataset.a;btn.disabled=true;
 const staffCount=users.filter(isStaff).length;
 if(a==="unmute"){u.mutedUntil=0;await updateUserRemote(u,{muted_until:0});addModlog(`Размучен ${u.nick}`);showToast("Размучен "+u.nick)}
 else if(a==="mute"){u.mutedUntil=Date.now()+settings.muteMinutes*60000;await updateUserRemote(u,{muted_until:u.mutedUntil});addModlog(`Мут ${u.nick} на ${settings.muteMinutes} мин.`);showToast(`Мут: ${u.nick}`)}
@@ -2755,20 +2464,16 @@ if(account&&account.nick.toLowerCase()===OWNER_NICK&&!users.some(u=>isOwner(u)&&
 seedRolesFromUsers();
 syncChips();updateAccountUI();updateChatHint();updateAnnouncement();
 if(!loadCatalogLocal())catalog=SEED_CONFIGS.map(x=>Object.assign({},x));
-paintCatalogCounts();renderCatalog();renderAdminCatalog();renderAdminUsers();renderOwnerSync();
+paintCatalogCounts();renderCatalog();renderAdminCatalog();renderOwnerSync();
 buildTicker();
-wireTicker(tickerTop,tkTrack,tkToggle);
-wireTicker(tickerBottom,tkTrack2,tkToggle2);
-syncHeadHeight();
-if(window.ResizeObserver){new ResizeObserver(syncHeadHeight).observe(headerShell)}
-window.addEventListener("resize",()=>{syncHeadHeight();clearTimeout(window.__tkRz);window.__tkRz=setTimeout(()=>{measureTicker(tkTrack,72);measureTicker(tkTrack2,54)},180)});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildTicker();syncHeadHeight()});
+let tkRz=null;
+window.addEventListener("resize",()=>{clearTimeout(tkRz);tkRz=setTimeout(measureTicker,180)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildTicker()});
 if(account){if(isBanned(account))forceLogoutBanned();else{beginSession();renderProfile()}}
 initChat();
 const selfJob=loadSelf().then(async()=>{if(remoteUsers){await migrateLocalUsers();if(isStaff(account))await refreshUsers();else scheduleTicker()}});
 Promise.allSettled([loadCatalog(),loadRemoteSettings(),selfJob]);
 setInterval(autoReconnect,20000);
-setInterval(syncHeadHeight,2000);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 </script>
