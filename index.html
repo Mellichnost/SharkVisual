@@ -7,9 +7,9 @@
 <meta name="description" content="SharkVisuals — визуальный клиент для Minecraft от создателей SharkGrief: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, роли админа и медиа, чат сообщества">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" id="meta-theme-color" content="#0a1523">
-<link rel="icon" type="image/png" href="sv_logo.png?v=1">
-<link rel="shortcut icon" type="image/png" href="sv_logo.png?v=1">
-<link rel="apple-touch-icon" href="sv_logo.png?v=1">
+<link rel="icon" id="sv-favicon-svg" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e2036'/%3E%3Cstop offset='1' stop-color='%230a1424'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='5.5' fill='url(%23g)'/%3E%3Cpath d='M2 20L14 4l3 6 5 2-6 3-4 5H2z' fill='%235fe0ff' transform='translate(-1.2 -1.3) scale(1.12)'/%3E%3C/svg%3E">
+<link rel="icon" id="sv-favicon" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" id="sv-apple-icon">
 <link rel="preconnect" href="https://pmentofiqhesltvpragi.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://pmentofiqhesltvpragi.supabase.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1400,6 +1400,86 @@ html{scroll-behavior:auto}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ═══════════ FAVICON: авто-обрезка sv_logo.png по контенту, знак на всю вкладку ═══════════ */
+(function(){
+  function tile(g,s){
+    var r=s*0.22;
+    var gr=g.createLinearGradient(0,0,s,s);
+    gr.addColorStop(0,"#0e2036");gr.addColorStop(1,"#0a1424");
+    g.beginPath();
+    g.moveTo(r,0);g.arcTo(s,0,s,s,r);g.arcTo(s,s,0,s,r);g.arcTo(0,s,0,0,r);g.arcTo(0,0,s,0,r);g.closePath();
+    g.fillStyle=gr;g.fill();
+    g.strokeStyle="rgba(95,224,255,.45)";g.lineWidth=Math.max(1,s/32);g.stroke();
+  }
+  function shark(g,s){
+    var k=s/24*1.06;
+    g.save();g.translate(s/2,s/2);g.scale(k,k);g.translate(-12,-12.2);
+    g.fillStyle="#5fe0ff";
+    g.beginPath();g.moveTo(2,20);g.lineTo(14,4);g.lineTo(17,10);g.lineTo(22,12);g.lineTo(16,15);g.lineTo(12,20);g.closePath();g.fill();
+    g.restore();
+  }
+  function publish(c64,c180){
+    var l=document.getElementById("sv-favicon");
+    if(l)l.href=c64.toDataURL("image/png");
+    var a=document.getElementById("sv-apple-icon");
+    if(a)a.href=(c180||c64).toDataURL("image/png");
+    var svg=document.getElementById("sv-favicon-svg");
+    if(svg)svg.remove();
+  }
+  function fallback(){
+    try{
+      var c=document.createElement("canvas");c.width=c.height=64;
+      var g=c.getContext("2d");tile(g,64);shark(g,64);
+      var b=document.createElement("canvas");b.width=b.height=180;
+      var gb=b.getContext("2d");tile(gb,180);shark(gb,180);
+      publish(c,b);
+    }catch(e){}
+  }
+  function drawTile(size,src,sx,sy,sw,sh){
+    var c=document.createElement("canvas");c.width=c.height=size;
+    var g=c.getContext("2d");
+    tile(g,size);
+    var pad=size*0.07,box=size-pad*2;
+    var k=Math.min(box/sw,box/sh),dw=sw*k,dh=sh*k;
+    g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+    g.drawImage(src,sx,sy,sw,sh,(size-dw)/2,(size-dh)/2,dw,dh);
+    return c;
+  }
+  function bbox(data,w,h,skipWhite){
+    var minX=w,minY=h,maxX=-1,maxY=-1;
+    for(var y=0;y<h;y++){
+      for(var x=0;x<w;x++){
+        var i=(y*w+x)*4;
+        if(data[i+3]<20)continue;
+        if(skipWhite&&data[i]>242&&data[i+1]>242&&data[i+2]>242)continue;
+        if(x<minX)minX=x;if(x>maxX)maxX=x;
+        if(y<minY)minY=y;if(y>maxY)maxY=y;
+      }
+    }
+    return maxX<0?null:{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1};
+  }
+  var img=new Image();
+  img.decoding="async";
+  img.onload=function(){
+    try{
+      var w=img.naturalWidth,h=img.naturalHeight;
+      if(!w||!h){fallback();return;}
+      var c=document.createElement("canvas");c.width=w;c.height=h;
+      var g=c.getContext("2d");g.drawImage(img,0,0);
+      var data=g.getImageData(0,0,w,h).data;
+      var box=bbox(data,w,h,true)||bbox(data,w,h,false);
+      if(!box){fallback();return;}
+      var m=Math.max(1,Math.round(Math.min(box.w,box.h)*0.02));
+      box.x=Math.max(0,box.x-m);box.y=Math.max(0,box.y-m);
+      box.w=Math.min(w-box.x,box.w+m*2);box.h=Math.min(h-box.y,box.h+m*2);
+      publish(drawTile(64,c,box.x,box.y,box.w,box.h),drawTile(180,c,box.x,box.y,box.w,box.h));
+    }catch(e){fallback();}
+  };
+  img.onerror=fallback;
+  img.src="sv_logo.png?v=2";
+})();
+</script>
 <script>
 /* ═══════════ ЗИМА: состояние ═══════════ */
 const WINTER_KEY="sharkvisuals_winter_v2";
