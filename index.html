@@ -7,8 +7,9 @@
 <meta name="description" content="SharkVisuals — визуальный клиент для Minecraft от создателей SharkGrief: витрина готовых конфигураций (PvP, FPS, под сервер), подбор по нагрузке и цене, покупка в один клик через FunPay, профили, роли админа и медиа, чат сообщества">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" id="meta-theme-color" content="#0a1523">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232de1ff'/%3E%3Cstop offset='1' stop-color='%234c6fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='5.5' fill='url(%23g)'/%3E%3Cpath d='M2 20L14 4l3 6 5 2-6 3-4 5H2z' fill='%23ffffff' transform='translate(-1.4 -1.6) scale(1.12)'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" id="apple-touch-icon">
+<link rel="icon" type="image/png" href="sv_logo.png?v=1">
+<link rel="shortcut icon" type="image/png" href="sv_logo.png?v=1">
+<link rel="apple-touch-icon" href="sv_logo.png?v=1">
 <link rel="preconnect" href="https://pmentofiqhesltvpragi.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://pmentofiqhesltvpragi.supabase.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1399,49 +1400,6 @@ html{scroll-behavior:auto}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* ═══════════ FAVICON: наша акула во вкладке (SVG + PNG fallback + apple-touch) ═══════════ */
-(function(){
-  function roundRect(g,x,y,w,h,r){
-    g.beginPath();
-    g.moveTo(x+r,y);
-    g.arcTo(x+w,y,x+w,y+h,r);
-    g.arcTo(x+w,y+h,x,y+h,r);
-    g.arcTo(x,y+h,x,y,r);
-    g.arcTo(x,y,x+w,y,r);
-    g.closePath();
-  }
-  function render(size){
-    const c=document.createElement("canvas");c.width=c.height=size;
-    const g=c.getContext("2d");
-    const grad=g.createLinearGradient(0,0,size,size);
-    grad.addColorStop(0,"#2de1ff");grad.addColorStop(1,"#4c6fff");
-    roundRect(g,0,0,size,size,size*0.22);
-    g.fillStyle=grad;g.fill();
-    const k=size/24*1.12;
-    g.save();
-    g.translate(size/2,size/2);g.scale(k,k);g.translate(-12,-12);
-    g.fillStyle="#ffffff";
-    if(window.Path2D){g.fill(new Path2D("M2 20L14 4l3 6 5 2-6 3-4 5H2z"));}
-    else{
-      g.beginPath();
-      g.moveTo(2,20);g.lineTo(14,4);g.lineTo(17,10);g.lineTo(22,12);g.lineTo(16,15);g.lineTo(12,20);
-      g.closePath();g.fill();
-    }
-    g.restore();
-    return c.toDataURL("image/png");
-  }
-  try{
-    const png=render(64);
-    const l=document.createElement("link");
-    l.rel="icon";l.type="image/png";l.sizes="64x64";l.href=png;
-    const svgLink=document.querySelector('link[rel="icon"][type="image/svg+xml"]');
-    if(svgLink)document.head.insertBefore(l,svgLink);else document.head.appendChild(l);
-    const at=document.getElementById("apple-touch-icon");
-    if(at)at.href=render(180);
-  }catch(e){}
-})();
-</script>
 <script>
 /* ═══════════ ЗИМА: состояние ═══════════ */
 const WINTER_KEY="sharkvisuals_winter_v2";
